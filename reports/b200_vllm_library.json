@@ -1,0 +1,476 @@
+{
+  "groups": [
+    {
+      "precision": "bf16",
+      "backend": "FlashInfer TRTLLM",
+      "observed_backend": "flashinfer_trtllm",
+      "boundary": "prepared_router_logits_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 48,
+      "phase_counts": {
+        "decode": 24,
+        "prefill": 24
+      },
+      "trace_count": 48,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 181.683998554945,
+        "prefill": 823.1500089168549
+      },
+      "profiled_eager_median_us": {
+        "routing_and_dispatch": 5.231499999999983,
+        "w13": 200.17399999999986,
+        "w2": 102.91100000000006,
+        "weighted_combine": 6.671499999999924
+      },
+      "observed_templates": [
+        {
+          "w13_tile": [
+            8,
+            128,
+            128
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            8,
+            128,
+            128
+          ],
+          "w2_stages": 6,
+          "count": 36
+        },
+        {
+          "w13_tile": [
+            16,
+            128,
+            128
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            16,
+            128,
+            128
+          ],
+          "w2_stages": 6,
+          "count": 2
+        },
+        {
+          "w13_tile": [
+            32,
+            128,
+            128
+          ],
+          "w13_stages": 5,
+          "w2_tile": [
+            32,
+            128,
+            128
+          ],
+          "w2_stages": 5,
+          "count": 6
+        },
+        {
+          "w13_tile": [
+            64,
+            128,
+            128
+          ],
+          "w13_stages": 5,
+          "w2_tile": [
+            64,
+            128,
+            128
+          ],
+          "w2_stages": 5,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "precision": "fp8",
+      "backend": "FLASHINFER_TRTLLM",
+      "observed_backend": "flashinfer_trtllm",
+      "boundary": "prepared_router_logits_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 48,
+      "phase_counts": {
+        "decode": 24,
+        "prefill": 24
+      },
+      "trace_count": 48,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 103.56800071895123,
+        "prefill": 453.685998916626
+      },
+      "profiled_eager_median_us": {
+        "input_quantization": 3.0720000000000027,
+        "routing_and_dispatch": 5.296500000000037,
+        "w13": 104.68650000000014,
+        "w2": 56.799999999999955,
+        "weighted_combine": 7.0564999999999145
+      },
+      "observed_templates": [
+        {
+          "w13_tile": [
+            8,
+            128,
+            256
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            8,
+            128,
+            256
+          ],
+          "w2_stages": 6,
+          "count": 36
+        },
+        {
+          "w13_tile": [
+            16,
+            128,
+            256
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            16,
+            128,
+            256
+          ],
+          "w2_stages": 6,
+          "count": 2
+        },
+        {
+          "w13_tile": [
+            32,
+            128,
+            256
+          ],
+          "w13_stages": 5,
+          "w2_tile": [
+            32,
+            128,
+            256
+          ],
+          "w2_stages": 5,
+          "count": 6
+        },
+        {
+          "w13_tile": [
+            64,
+            128,
+            256
+          ],
+          "w13_stages": 5,
+          "w2_tile": [
+            64,
+            128,
+            128
+          ],
+          "w2_stages": 8,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "precision": "fp8_block",
+      "backend": "FLASHINFER_TRTLLM",
+      "observed_backend": "flashinfer_trtllm",
+      "boundary": "prepared_router_logits_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 48,
+      "phase_counts": {
+        "decode": 24,
+        "prefill": 24
+      },
+      "trace_count": 48,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 116.97600036859512,
+        "prefill": 611.1519932746887
+      },
+      "profiled_eager_median_us": {
+        "input_quantization": 3.6644999999999186,
+        "routing_and_dispatch": 5.519999999999982,
+        "w13": 159.6595000000002,
+        "swiglu_and_intermediate_quantization": 15.59949999999992,
+        "w2": 70.33450000000005,
+        "weighted_combine": 10.22400000000016,
+        "other": 2.3360000000000127
+      },
+      "observed_templates": [
+        {
+          "w13_tile": [
+            8,
+            128,
+            128
+          ],
+          "w13_stages": 8,
+          "w2_tile": [
+            8,
+            128,
+            128
+          ],
+          "w2_stages": 8,
+          "count": 36
+        },
+        {
+          "w13_tile": [
+            16,
+            128,
+            128
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            16,
+            128,
+            128
+          ],
+          "w2_stages": 6,
+          "count": 2
+        },
+        {
+          "w13_tile": [
+            32,
+            128,
+            128
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            32,
+            128,
+            128
+          ],
+          "w2_stages": 6,
+          "count": 6
+        },
+        {
+          "w13_tile": [
+            64,
+            128,
+            128
+          ],
+          "w13_stages": 6,
+          "w2_tile": [
+            64,
+            128,
+            128
+          ],
+          "w2_stages": 6,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "precision": "fp8_dynamic",
+      "backend": "TRITON",
+      "observed_backend": "triton",
+      "boundary": "prepared_routing_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 48,
+      "phase_counts": {
+        "decode": 24,
+        "prefill": 24
+      },
+      "trace_count": 48,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 135.43399795889854,
+        "prefill": 494.54599618911743
+      },
+      "profiled_eager_median_us": {
+        "other": 1.9520000000001119,
+        "input_quantization": 2.7840000000000487,
+        "w13": 135.85450000000003,
+        "swiglu": 4.175500000000056,
+        "intermediate_quantization": 2.576000000000022,
+        "w2": 87.03749999999991,
+        "weighted_combine": 4.2719999999999345
+      },
+      "observed_templates": []
+    },
+    {
+      "precision": "fp8_dynamic",
+      "backend": "VLLM_CUTLASS",
+      "observed_backend": "triton",
+      "boundary": "prepared_routing_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 12,
+      "phase_counts": {
+        "decode": 12
+      },
+      "trace_count": 12,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 68.71400121599436
+      },
+      "profiled_eager_median_us": {
+        "other": 1.3119999999998981,
+        "input_quantization": 2.5599999999999454,
+        "w13": 32.255499999999984,
+        "swiglu": 2.591999999999871,
+        "intermediate_quantization": 2.255999999999972,
+        "w2": 17.775499999999965,
+        "weighted_combine": 3.0240000000001146
+      },
+      "observed_templates": []
+    },
+    {
+      "precision": "fp8_dynamic",
+      "backend": "VLLM_CUTLASS",
+      "observed_backend": "cutlass",
+      "boundary": "prepared_routing_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 36,
+      "phase_counts": {
+        "decode": 12,
+        "prefill": 24
+      },
+      "trace_count": 36,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 348.3240082859993,
+        "prefill": 471.5780094265938
+      },
+      "profiled_eager_median_us": {
+        "other": 2.0,
+        "input_quantization": 3.0399999999999636,
+        "w13": 246.02999999999992,
+        "swiglu": 5.519500000000107,
+        "intermediate_quantization": 3.2314999999999827,
+        "w2": 127.50249999999994,
+        "weighted_combine": 13.039999999999964
+      },
+      "observed_templates": []
+    },
+    {
+      "precision": "nvfp4",
+      "backend": "FLASHINFER_TRTLLM",
+      "observed_backend": "flashinfer_trtllm",
+      "boundary": "prepared_router_logits_to_combined_tokens",
+      "protocol": "single_weight_cuda_graph",
+      "samples": 48,
+      "phase_counts": {
+        "decode": 24,
+        "prefill": 24
+      },
+      "trace_count": 48,
+      "gate": "requires_backend_specific_calibration",
+      "median_graph_us": {
+        "decode": 68.03799979388714,
+        "prefill": 363.2899969816208
+      },
+      "profiled_eager_median_us": {
+        "input_quantization": 2.560000000000173,
+        "routing_and_dispatch": 5.583999999999946,
+        "w13": 69.0870000000001,
+        "w2": 50.57549999999992,
+        "weighted_combine": 8.768000000000029
+      },
+      "observed_templates": [
+        {
+          "w13_tile": [
+            8,
+            128,
+            512
+          ],
+          "w13_stages": 5,
+          "w2_tile": [
+            8,
+            128,
+            512
+          ],
+          "w2_stages": 5,
+          "count": 36
+        },
+        {
+          "w13_tile": [
+            16,
+            128,
+            512
+          ],
+          "w13_stages": 5,
+          "w2_tile": [
+            16,
+            128,
+            512
+          ],
+          "w2_stages": 5,
+          "count": 2
+        },
+        {
+          "w13_tile": [
+            32,
+            128,
+            512
+          ],
+          "w13_stages": 4,
+          "w2_tile": [
+            32,
+            128,
+            512
+          ],
+          "w2_stages": 4,
+          "count": 4
+        },
+        {
+          "w13_tile": [
+            32,
+            128,
+            512
+          ],
+          "w13_stages": 4,
+          "w2_tile": [
+            32,
+            128,
+            512
+          ],
+          "w2_stages": 5,
+          "count": 2
+        },
+        {
+          "w13_tile": [
+            64,
+            128,
+            512
+          ],
+          "w13_stages": 4,
+          "w2_tile": [
+            64,
+            128,
+            512
+          ],
+          "w2_stages": 3,
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "file": "vllm_auto_bf16.jsonl",
+      "sha256": "ea8183df49c216fa700bf2d4558d5a3aeab7857897bf18336f21e7865634607e"
+    },
+    {
+      "file": "vllm_auto_fp8.jsonl",
+      "sha256": "894b7a5a86420eb123d80b236a0ba069d0a18aa670cc4238619e9c35ff5886ba"
+    },
+    {
+      "file": "vllm_auto_fp8_block.jsonl",
+      "sha256": "18b5b208cf10914199f916637edb49cf4f9b38a0579b64341f05d14386d90663"
+    },
+    {
+      "file": "vllm_auto_fp8_dynamic.jsonl",
+      "sha256": "805def6e4caf42a71bad7a5675b2903b18cf92090a1597d4783d5688e1934d27"
+    },
+    {
+      "file": "vllm_auto_fp8_dynamic_cutlass.jsonl",
+      "sha256": "9da9ee60e66f86ffe58b877231322351f9067a3f4a6dcd6bfa20eea1b758a058"
+    },
+    {
+      "file": "vllm_auto_nvfp4.jsonl",
+      "sha256": "f2fe469fe5b18bf639c360e2e9efa4a8042c75cf119851dd2986f14bff4aa46c"
+    }
+  ]
+}

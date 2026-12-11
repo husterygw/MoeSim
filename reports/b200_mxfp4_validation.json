@@ -1,0 +1,2898 @@
+{
+  "scope": "B200 vLLM 0.32 MXFP4×MXFP8 rank-local FlashInfer TRTLLM",
+  "frozen_profile_sha256": "1c50b3c018c1d33161125a1d61e212d4944d3eb0dc4db6c1dbb6ac105d4cb06c",
+  "evidence_sha256": {
+    "local_all.json.gz": "883905f2208a654a804b1c5376384d7ef2879d56e584ed1658b382a442e17be0",
+    "ep8_rank_0.json.gz": "8e8c9d5331066b1441f42cb6c1b369295dd92ddc4593107f38f8ce6350ee6df3",
+    "ep8_rank_1.json.gz": "6fc663c759fc1e80df376a0d01e7abb4fae1c2e5a0e34554c42a67780e93d098",
+    "ep8_rank_2.json.gz": "006ff4612cce450bc60f638ec9365786c3238c0bcf09ed9aa77050f26d401f59",
+    "ep8_rank_3.json.gz": "11d0e0e5430e3f442d980cecdbb3c51b93b45576679d8f7f41b1f836af09b95a",
+    "ep8_rank_4.json.gz": "787f15b4478db142da1ae6e9b9947048004d78128176f000f984b2877fca4c90",
+    "ep8_rank_5.json.gz": "39998e62ff34ece00ca97fb2feb9f2354c66809f9830a735053effc888394749",
+    "ep8_rank_6.json.gz": "a24f685c4324f4adb7f07a3c8936c00986bdbc7c6bb5bc752b56cc745e1faa57",
+    "ep8_rank_7.json.gz": "3f46eff00d1682e3f793d335aa8b2b0a47cddcbf7e17efd9dcba3d267b3369d1"
+  },
+  "local": {
+    "operator": {
+      "count": 36,
+      "p50_pct": 8.741192855263163,
+      "p90_pct": 23.466942355016542,
+      "median_signed_pct": -6.4983028581128535,
+      "pmax_pct": 36.25319308426204,
+      "median_absolute_us": 7.501039846654471,
+      "p90_absolute_us": 28.604450868261402
+    },
+    "projections": {
+      "w13": {
+        "count": 36,
+        "p50_pct": 8.11611181915709,
+        "p90_pct": 33.84279430727402,
+        "median_signed_pct": 0.75964617723151,
+        "pmax_pct": 44.47475313909749,
+        "median_absolute_us": 3.4748788488238773,
+        "p90_absolute_us": 20.039923317037022
+      },
+      "w2": {
+        "count": 36,
+        "p50_pct": 16.057396016892902,
+        "p90_pct": 39.6520433304694,
+        "median_signed_pct": 14.425525565276297,
+        "pmax_pct": 48.05519645259943,
+        "median_absolute_us": 3.197931538749936,
+        "p90_absolute_us": 16.35531741333314
+      }
+    },
+    "quantization": {
+      "count": 36,
+      "p50_pct": 4.820507055016893,
+      "p90_pct": 23.907729189008965,
+      "median_signed_pct": 4.3420478527604995,
+      "pmax_pct": 25.65487583702528,
+      "median_absolute_us": 0.47357643203687516,
+      "p90_absolute_us": 1.3822021930722759
+    }
+  },
+  "by_experts": {
+    "4": {
+      "operator": {
+        "count": 12,
+        "p50_pct": 11.245077506898971,
+        "p90_pct": 20.14349853595814,
+        "median_signed_pct": -7.5236475143514,
+        "pmax_pct": 36.25319308426204,
+        "median_absolute_us": 6.49445655959803,
+        "p90_absolute_us": 26.388270044777308
+      },
+      "projections": {
+        "w13": {
+          "count": 12,
+          "p50_pct": 14.22872624021715,
+          "p90_pct": 40.39502936772756,
+          "median_signed_pct": -1.234431350933257,
+          "pmax_pct": 44.47475313909749,
+          "median_absolute_us": 3.8900881604936686,
+          "p90_absolute_us": 14.129805728296331
+        },
+        "w2": {
+          "count": 12,
+          "p50_pct": 24.469942477125038,
+          "p90_pct": 46.34343019387012,
+          "median_signed_pct": 15.675907936464984,
+          "pmax_pct": 48.05519645259943,
+          "median_absolute_us": 3.197931538749936,
+          "p90_absolute_us": 14.579589616592658
+        }
+      },
+      "quantization": {
+        "count": 12,
+        "p50_pct": 4.042294960861071,
+        "p90_pct": 14.322272283476119,
+        "median_signed_pct": 3.351971700678791,
+        "pmax_pct": 20.04067874224007,
+        "median_absolute_us": 0.3651032550994988,
+        "p90_absolute_us": 1.1532782207572223
+      }
+    },
+    "6": {
+      "operator": {
+        "count": 12,
+        "p50_pct": 9.700729884886849,
+        "p90_pct": 25.93729140861918,
+        "median_signed_pct": -6.903436738276165,
+        "pmax_pct": 26.43617856618008,
+        "median_absolute_us": 9.81775217719948,
+        "p90_absolute_us": 114.44602607385599
+      },
+      "projections": {
+        "w13": {
+          "count": 12,
+          "p50_pct": 5.584655795825322,
+          "p90_pct": 31.79763115586034,
+          "median_signed_pct": 2.1182927414441943,
+          "pmax_pct": 32.707290017952474,
+          "median_absolute_us": 3.681294998823059,
+          "p90_absolute_us": 90.91606838755557
+        },
+        "w2": {
+          "count": 12,
+          "p50_pct": 12.764895540625233,
+          "p90_pct": 39.98682389927656,
+          "median_signed_pct": 12.764895540625233,
+          "pmax_pct": 44.88864791961822,
+          "median_absolute_us": 3.648136522761524,
+          "p90_absolute_us": 56.60133699022237
+        }
+      },
+      "quantization": {
+        "count": 12,
+        "p50_pct": 5.789846972677104,
+        "p90_pct": 23.54209639515021,
+        "median_signed_pct": 5.789846972677104,
+        "pmax_pct": 24.13670032231392,
+        "median_absolute_us": 0.7497878950724348,
+        "p90_absolute_us": 1.3499192222440204
+      }
+    },
+    "32": {
+      "operator": {
+        "count": 12,
+        "p50_pct": 7.492510972588661,
+        "p90_pct": 13.613802529648336,
+        "median_signed_pct": -6.134225251337389,
+        "pmax_pct": 24.85728657333467,
+        "median_absolute_us": 7.7136414341363135,
+        "p90_absolute_us": 21.049837398438935
+      },
+      "projections": {
+        "w13": {
+          "count": 12,
+          "p50_pct": 5.245569881222384,
+          "p90_pct": 29.64890781566413,
+          "median_signed_pct": -1.9531412018993,
+          "pmax_pct": 34.97829859659556,
+          "median_absolute_us": 2.9161699155484584,
+          "p90_absolute_us": 12.672732565629657
+        },
+        "w2": {
+          "count": 12,
+          "p50_pct": 18.831539339636993,
+          "p90_pct": 34.97283362504097,
+          "median_signed_pct": 18.831539339636993,
+          "pmax_pct": 36.91830114421639,
+          "median_absolute_us": 4.61017082305845,
+          "p90_absolute_us": 15.6861018068148
+        }
+      },
+      "quantization": {
+        "count": 12,
+        "p50_pct": 6.385744255695592,
+        "p90_pct": 25.24533636853568,
+        "median_signed_pct": 6.385744255695592,
+        "pmax_pct": 25.65487583702528,
+        "median_absolute_us": 0.8364754012833222,
+        "p90_absolute_us": 1.4249224713247013
+      }
+    }
+  },
+  "matched_ep8_rank_local": {
+    "operator": {
+      "count": 16,
+      "p50_pct": 10.59012219506571,
+      "p90_pct": 18.89847762997207,
+      "median_signed_pct": -10.59012219506571,
+      "pmax_pct": 20.11452740062325,
+      "median_absolute_us": 16.787063069865084,
+      "p90_absolute_us": 27.044980467337098
+    },
+    "projections": {
+      "w13": {
+        "count": 16,
+        "p50_pct": 4.879745008644887,
+        "p90_pct": 7.23114016847291,
+        "median_signed_pct": -4.879745008644887,
+        "pmax_pct": 9.524946194348649,
+        "median_absolute_us": 5.881678682677389,
+        "p90_absolute_us": 13.580116434882484
+      },
+      "w2": {
+        "count": 16,
+        "p50_pct": 15.341040385370984,
+        "p90_pct": 23.77327777685544,
+        "median_signed_pct": 15.341040385370984,
+        "pmax_pct": 25.4326549799617,
+        "median_absolute_us": 6.058024387752187,
+        "p90_absolute_us": 11.428066420740734
+      }
+    },
+    "quantization": null
+  },
+  "gate": {
+    "p50_pct_lt": 15,
+    "p90_pct_lt": 30,
+    "passed": true
+  },
+  "rows": [
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "distribution": "balanced",
+      "measured_us": 22.92799949645996,
+      "predicted_us": 24.71908764692388,
+      "signed_error_pct": 7.81179426814127,
+      "measured_projection_us": {
+        "w13": 7.360000000000127,
+        "w2": 6.688000000000102
+      },
+      "predicted_stages_us": {
+        "routing": 3.2951305085548888,
+        "w13": 10.088566828125002,
+        "w2": 9.90193153875,
+        "weighted_combine": 6.456549638537032
+      },
+      "measured_quantize_us": 5.8559998869895935,
+      "predicted_quantize_us": 7.02958201148712
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "distribution": "skewed",
+      "measured_us": 22.52800017595291,
+      "predicted_us": 24.71908764692388,
+      "signed_error_pct": 9.726062916626766,
+      "measured_projection_us": {
+        "w13": 7.166999999999916,
+        "w2": 6.720000000000027
+      },
+      "predicted_stages_us": {
+        "routing": 3.2951305085548888,
+        "w13": 10.088566828125002,
+        "w2": 9.90193153875,
+        "weighted_combine": 6.456549638537032
+      },
+      "measured_quantize_us": 6.927999900653958,
+      "predicted_quantize_us": 7.02958201148712
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 16,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "distribution": "balanced",
+      "measured_us": 29.055999591946602,
+      "predicted_us": 27.193248695354324,
+      "signed_error_pct": -6.4108993762120425,
+      "measured_projection_us": {
+        "w13": 11.327999999999975,
+        "w2": 7.9350000000004
+      },
+      "predicted_stages_us": {
+        "routing": 3.3147155742842593,
+        "w13": 12.011925769213455,
+        "w2": 10.543315704606727,
+        "weighted_combine": 6.535489181731755
+      },
+      "measured_quantize_us": 6.832000100985169,
+      "predicted_quantize_us": 7.059991487365201
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 16,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        16,
+        6,
+        5,
+        5
+      ],
+      "distribution": "skewed",
+      "measured_us": 29.263999313116074,
+      "predicted_us": 27.193248695354324,
+      "signed_error_pct": -7.076102605133816,
+      "measured_projection_us": {
+        "w13": 11.16800000000012,
+        "w2": 7.679999999999836
+      },
+      "predicted_stages_us": {
+        "routing": 3.3147155742842593,
+        "w13": 12.011925769213455,
+        "w2": 10.543315704606727,
+        "weighted_combine": 6.535489181731755
+      },
+      "measured_quantize_us": 6.783999968320131,
+      "predicted_quantize_us": 7.059991487365201
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "distribution": "balanced",
+      "measured_us": 33.92000123858452,
+      "predicted_us": 28.88196305120982,
+      "signed_error_pct": -14.85270637798165,
+      "measured_projection_us": {
+        "w13": 15.872000000000298,
+        "w2": 11.072000000000116
+      },
+      "predicted_stages_us": {
+        "routing": 3.3773877846182447,
+        "w13": 13.071541603456794,
+        "w2": 11.073123621728396,
+        "weighted_combine": 6.788095719954867
+      },
+      "measured_quantize_us": 6.9599999114871025,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        64,
+        22,
+        21,
+        21
+      ],
+      "distribution": "skewed",
+      "measured_us": 35.00799834728241,
+      "predicted_us": 28.88196305120982,
+      "signed_error_pct": -17.498959053019213,
+      "measured_projection_us": {
+        "w13": 16.542999999999665,
+        "w2": 10.303999999999633
+      },
+      "predicted_stages_us": {
+        "routing": 3.3773877846182447,
+        "w13": 13.071541603456794,
+        "w2": 11.073123621728396,
+        "weighted_combine": 6.788095719954867
+      },
+      "measured_quantize_us": 7.536000106483698,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 256,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "distribution": "balanced",
+      "measured_us": 58.240000158548355,
+      "predicted_us": 46.33729549048509,
+      "signed_error_pct": -20.437336256284688,
+      "measured_projection_us": {
+        "w13": 33.024,
+        "w2": 20.41599999999994
+      },
+      "predicted_stages_us": {
+        "routing": 3.628076625954186,
+        "w13": 25.936889875305432,
+        "w2": 15.977870225185185,
+        "weighted_combine": 7.7985218728473145
+      },
+      "measured_quantize_us": 6.576000014320016,
+      "predicted_quantize_us": 7.546543101414499
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 256,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        256,
+        86,
+        85,
+        85
+      ],
+      "distribution": "skewed",
+      "measured_us": 70.46400010585785,
+      "predicted_us": 44.9185500925866,
+      "signed_error_pct": -36.25319308426204,
+      "measured_projection_us": {
+        "w13": 43.35699999999997,
+        "w2": 25.950000000000045
+      },
+      "predicted_stages_us": {
+        "routing": 3.628076625954186,
+        "w13": 24.074081281481483,
+        "w2": 16.57439346074074,
+        "weighted_combine": 7.7985218728473145
+      },
+      "measured_quantize_us": 7.551999995484948,
+      "predicted_quantize_us": 7.546543101414499
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "distribution": "balanced",
+      "measured_us": 86.56000345945358,
+      "predicted_us": 79.23312210320519,
+      "signed_error_pct": -8.464511394896657,
+      "measured_projection_us": {
+        "w13": 51.13499999999999,
+        "w2": 32.19099999999992
+      },
+      "predicted_stages_us": {
+        "routing": 4.630831991297951,
+        "w13": 46.344282075555554,
+        "w2": 27.70949385777778,
+        "weighted_combine": 11.840226484417105
+      },
+      "measured_quantize_us": 8.75200005248189,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1024,
+        342,
+        341,
+        341
+      ],
+      "distribution": "skewed",
+      "measured_us": 86.09599992632866,
+      "predicted_us": 79.23312210320519,
+      "signed_error_pct": -7.971192423568985,
+      "measured_projection_us": {
+        "w13": 50.65300000000002,
+        "w2": 28.798000000000002
+      },
+      "predicted_stages_us": {
+        "routing": 4.630831991297951,
+        "w13": 46.344282075555554,
+        "w2": 27.70949385777778,
+        "weighted_combine": 11.840226484417105
+      },
+      "measured_quantize_us": 9.519999846816063,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 4096,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "distribution": "balanced",
+      "measured_us": 207.47199654579163,
+      "predicted_us": 233.95391326073627,
+      "signed_error_pct": 12.764092097171176,
+      "measured_projection_us": {
+        "w13": 133.69399999999996,
+        "w2": 63.45499999999993
+      },
+      "predicted_stages_us": {
+        "routing": 8.641853452673011,
+        "w13": 148.15091427703703,
+        "w2": 78.61280995851851,
+        "weighted_combine": 28.007044930696264
+      },
+      "measured_quantize_us": 14.832000248134136,
+      "predicted_quantize_us": 15.331368926203254
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 4096,
+        "num_experts": 4,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        4096,
+        1366,
+        1365,
+        1365
+      ],
+      "distribution": "skewed",
+      "measured_us": 214.9600014090538,
+      "predicted_us": 242.68516481826464,
+      "signed_error_pct": 12.897824352192755,
+      "measured_projection_us": {
+        "w13": 143.32799999999997,
+        "w2": 65.40800000000036
+      },
+      "predicted_stages_us": {
+        "routing": 8.641853452673011,
+        "w13": 154.51382878962963,
+        "w2": 81.79426721481481,
+        "weighted_combine": 28.007044930696264
+      },
+      "measured_quantize_us": 13.888000044971704,
+      "predicted_quantize_us": 15.331368926203254
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 1,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distribution": "balanced",
+      "measured_us": 28.384000062942505,
+      "predicted_us": 26.308819315886495,
+      "signed_error_pct": -7.311093371104227,
+      "measured_projection_us": {
+        "w13": 11.294999999999959,
+        "w2": 8.960000000000036
+      },
+      "predicted_stages_us": {
+        "routing": 3.3055758769438865,
+        "w13": 11.599248638917503,
+        "w2": 9.993731775567001,
+        "weighted_combine": 6.4604940477220385
+      },
+      "measured_quantize_us": 6.272000027820468,
+      "predicted_quantize_us": 7.031102485281024
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 1,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distribution": "skewed",
+      "measured_us": 26.87999978661537,
+      "predicted_us": 26.308819315886495,
+      "signed_error_pct": -2.1249273633301535,
+      "measured_projection_us": {
+        "w13": 11.423000000000002,
+        "w2": 8.767000000000053
+      },
+      "predicted_stages_us": {
+        "routing": 3.3055758769438865,
+        "w13": 11.599248638917503,
+        "w2": 9.993731775567001,
+        "weighted_combine": 6.4604940477220385
+      },
+      "measured_quantize_us": 5.663999821990728,
+      "predicted_quantize_us": 7.031102485281024
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 16,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        5,
+        6,
+        6,
+        6,
+        5,
+        4
+      ],
+      "distribution": "balanced",
+      "measured_us": 51.59999988973141,
+      "predicted_us": 48.24817736248299,
+      "signed_error_pct": -6.495780105448102,
+      "measured_projection_us": {
+        "w13": 25.918999999999983,
+        "w2": 17.823999999999955
+      },
+      "predicted_stages_us": {
+        "routing": 3.3251609426732567,
+        "w13": 27.3158372301163,
+        "w2": 18.195271435058153,
+        "weighted_combine": 6.598599728691855
+      },
+      "measured_quantize_us": 5.727999843657017,
+      "predicted_quantize_us": 7.084319068067666
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 16,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        16,
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "distribution": "skewed",
+      "measured_us": 57.8560009598732,
+      "predicted_us": 48.933954484417555,
+      "signed_error_pct": -15.42112542766938,
+      "measured_projection_us": {
+        "w13": 30.55899999999997,
+        "w2": 18.270999999999958
+      },
+      "predicted_stages_us": {
+        "routing": 3.3251609426732567,
+        "w13": 28.001614352050872,
+        "w2": 18.195271435058153,
+        "weighted_combine": 6.598599728691855
+      },
+      "measured_quantize_us": 5.791999865323305,
+      "predicted_quantize_us": 7.084319068067666
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 64,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        21,
+        22,
+        22,
+        22,
+        21,
+        20
+      ],
+      "distribution": "balanced",
+      "measured_us": 67.88800284266472,
+      "predicted_us": 60.61185060879605,
+      "signed_error_pct": -10.717876398178438,
+      "measured_projection_us": {
+        "w13": 35.327,
+        "w2": 20.12799999999993
+      },
+      "predicted_stages_us": {
+        "routing": 3.387833153007242,
+        "w13": 34.61720989809395,
+        "w2": 24.490999258856366,
+        "weighted_combine": 7.0405379077952706
+      },
+      "measured_quantize_us": 7.008000044152141,
+      "predicted_quantize_us": 7.25461213298492
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 64,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        64,
+        13,
+        13,
+        13,
+        13,
+        12
+      ],
+      "distribution": "skewed",
+      "measured_us": 80.35200089216232,
+      "predicted_us": 73.83705805784301,
+      "signed_error_pct": -8.108003238230243,
+      "measured_projection_us": {
+        "w13": 47.35799999999995,
+        "w2": 21.343000000000075
+      },
+      "predicted_stages_us": {
+        "routing": 3.387833153007242,
+        "w13": 47.84241734714091,
+        "w2": 24.490999258856366,
+        "weighted_combine": 7.0405379077952706
+      },
+      "measured_quantize_us": 7.039999822154641,
+      "predicted_quantize_us": 7.25461213298492
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 256,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        85,
+        86,
+        86,
+        86,
+        85,
+        84
+      ],
+      "distribution": "balanced",
+      "measured_us": 123.37600067257881,
+      "predicted_us": 112.6625427936355,
+      "signed_error_pct": -8.68358337159526,
+      "measured_projection_us": {
+        "w13": 83.13400000000001,
+        "w2": 37.82300000000009
+      },
+      "predicted_stages_us": {
+        "routing": 3.6385219943431832,
+        "w13": 78.328795650303,
+        "w2": 33.67472621333334,
+        "weighted_combine": 8.808290624208928
+      },
+      "measured_quantize_us": 7.488000206649303,
+      "predicted_quantize_us": 7.935784392653936
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 256,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        256,
+        52,
+        51,
+        51,
+        51,
+        51
+      ],
+      "distribution": "skewed",
+      "measured_us": 133.55199992656708,
+      "predicted_us": 104.06826159925511,
+      "signed_error_pct": -22.07659813669841,
+      "measured_projection_us": {
+        "w13": 87.423,
+        "w2": 39.77499999999998
+      },
+      "predicted_stages_us": {
+        "routing": 3.6385219943431832,
+        "w13": 66.62607208444444,
+        "w2": 37.850388862222225,
+        "weighted_combine": 8.808290624208928
+      },
+      "measured_quantize_us": 7.952000014483929,
+      "predicted_quantize_us": 7.935784392653936
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 1024,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        341,
+        342,
+        342,
+        342,
+        341,
+        340
+      ],
+      "distribution": "balanced",
+      "measured_us": 149.53599870204926,
+      "predicted_us": 167.3773644616407,
+      "signed_error_pct": 11.931150969968375,
+      "measured_projection_us": {
+        "w13": 93.56599999999992,
+        "w2": 53.629999999999995
+      },
+      "predicted_stages_us": {
+        "routing": 4.641277359686948,
+        "w13": 108.38269857333334,
+        "w2": 58.72870210666667,
+        "weighted_combine": 15.879301489863558
+      },
+      "measured_quantize_us": 9.920000098645687,
+      "predicted_quantize_us": 10.66047343133
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 1024,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1024,
+        205,
+        205,
+        205,
+        205,
+        204
+      ],
+      "distribution": "skewed",
+      "measured_us": 199.72800463438034,
+      "predicted_us": 213.21643513866456,
+      "signed_error_pct": 6.7533997192712025,
+      "measured_projection_us": {
+        "w13": 135.00400000000002,
+        "w2": 66.10900000000004
+      },
+      "predicted_stages_us": {
+        "routing": 4.641277359686948,
+        "w13": 141.78799976444446,
+        "w2": 75.43135270222223,
+        "weighted_combine": 15.879301489863558
+      },
+      "measured_quantize_us": 10.255999863147736,
+      "predicted_quantize_us": 10.66047343133
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 4096,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1365,
+        1366,
+        1366,
+        1366,
+        1365,
+        1364
+      ],
+      "distribution": "balanced",
+      "measured_us": 477.9520034790039,
+      "predicted_us": 603.9700586192785,
+      "signed_error_pct": 26.36625732772149,
+      "measured_projection_us": {
+        "w13": 308.22000000000014,
+        "w2": 147.19799999999987
+      },
+      "predicted_stages_us": {
+        "routing": 8.652298821062008,
+        "w13": 409.0304092933333,
+        "w2": 209.05255746666668,
+        "weighted_combine": 44.16334495248208
+      },
+      "measured_quantize_us": 20.608000457286835,
+      "predicted_quantize_us": 21.55922958603426
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 7168,
+        "inter_size": 3072,
+        "num_tokens": 4096,
+        "num_experts": 6,
+        "global_num_experts": 384,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        4096,
+        820,
+        819,
+        819,
+        819,
+        819
+      ],
+      "distribution": "skewed",
+      "measured_us": 468.624010682106,
+      "predicted_us": 592.5102909500224,
+      "signed_error_pct": 26.43617856618008,
+      "measured_projection_us": {
+        "w13": 301.972,
+        "w2": 141.40300000000002
+      },
+      "predicted_stages_us": {
+        "routing": 8.652298821062008,
+        "w13": 400.6790839955555,
+        "w2": 204.87689481777778,
+        "weighted_combine": 44.16334495248208
+      },
+      "measured_quantize_us": 20.416000857949257,
+      "predicted_quantize_us": 21.55922958603426
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distribution": "balanced",
+      "measured_us": 22.95999974012375,
+      "predicted_us": 24.71908764692388,
+      "signed_error_pct": 7.661532781840763,
+      "measured_projection_us": {
+        "w13": 7.8400000000001455,
+        "w2": 7.328000000000429
+      },
+      "predicted_stages_us": {
+        "routing": 3.2951305085548888,
+        "w13": 10.088566828125002,
+        "w2": 9.90193153875,
+        "weighted_combine": 6.456549638537032
+      },
+      "measured_quantize_us": 6.688000168651342,
+      "predicted_quantize_us": 7.02958201148712
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distribution": "skewed",
+      "measured_us": 22.71999977529049,
+      "predicted_us": 24.71908764692388,
+      "signed_error_pct": 8.798802338931067,
+      "measured_projection_us": {
+        "w13": 7.775000000000091,
+        "w2": 7.232000000000198
+      },
+      "predicted_stages_us": {
+        "routing": 3.2951305085548888,
+        "w13": 10.088566828125002,
+        "w2": 9.90193153875,
+        "weighted_combine": 6.456549638537032
+      },
+      "measured_quantize_us": 5.95200015231967,
+      "predicted_quantize_us": 7.02958201148712
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 16,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distribution": "balanced",
+      "measured_us": 54.06400002539158,
+      "predicted_us": 50.54939366553011,
+      "signed_error_pct": -6.500825610777605,
+      "measured_projection_us": {
+        "w13": 28.767000000000053,
+        "w2": 16.736000000000047
+      },
+      "predicted_stages_us": {
+        "routing": 3.3147155742842593,
+        "w13": 28.90980182630406,
+        "w2": 19.218899503197775,
+        "weighted_combine": 6.535489181731755
+      },
+      "measured_quantize_us": 5.95200015231967,
+      "predicted_quantize_us": 7.059991487365201
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 16,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        16,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distribution": "skewed",
+      "measured_us": 53.968001157045364,
+      "predicted_us": 50.54939366553011,
+      "signed_error_pct": -6.334508260862215,
+      "measured_projection_us": {
+        "w13": 29.216000000000008,
+        "w2": 17.216000000000008
+      },
+      "predicted_stages_us": {
+        "routing": 3.3147155742842593,
+        "w13": 28.90980182630406,
+        "w2": 19.218899503197775,
+        "weighted_combine": 6.535489181731755
+      },
+      "measured_quantize_us": 5.632000043988228,
+      "predicted_quantize_us": 7.059991487365201
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "distribution": "balanced",
+      "measured_us": 83.91999825835228,
+      "predicted_us": 76.1679137271402,
+      "signed_error_pct": -9.237469842822044,
+      "measured_projection_us": {
+        "w13": 49.02200000000005,
+        "w2": 26.655000000000086
+      },
+      "predicted_stages_us": {
+        "routing": 3.3773877846182447,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.788095719954867
+      },
+      "measured_quantize_us": 5.760000087320805,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        64,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distribution": "skewed",
+      "measured_us": 92.16000139713287,
+      "predicted_us": 79.34223231618061,
+      "signed_error_pct": -13.908169364840116,
+      "measured_projection_us": {
+        "w13": 53.82499999999993,
+        "w2": 29.537000000000035
+      },
+      "predicted_stages_us": {
+        "routing": 3.3773877846182447,
+        "w13": 47.531259069527295,
+        "w2": 32.56713847666933,
+        "weighted_combine": 6.788095719954867
+      },
+      "measured_quantize_us": 5.696000065654516,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 256,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "distribution": "balanced",
+      "measured_us": 112.04800009727478,
+      "predicted_us": 99.76249599164991,
+      "signed_error_pct": -10.96450101292229,
+      "measured_projection_us": {
+        "w13": 67.51999999999998,
+        "w2": 30.367999999999938
+      },
+      "predicted_stages_us": {
+        "routing": 3.628076625954186,
+        "w13": 64.0417006988951,
+        "w2": 36.558203169447545,
+        "weighted_combine": 7.7985218728473145
+      },
+      "measured_quantize_us": 7.327999919652939,
+      "predicted_quantize_us": 7.546543101414499
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 256,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        256,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "distribution": "skewed",
+      "measured_us": 129.34400141239166,
+      "predicted_us": 121.66880307533111,
+      "signed_error_pct": -5.933942241812562,
+      "measured_projection_us": {
+        "w13": 82.36000000000001,
+        "w2": 36.18799999999999
+      },
+      "predicted_stages_us": {
+        "routing": 3.628076625954186,
+        "w13": 80.00595947000798,
+        "w2": 44.540332555003985,
+        "weighted_combine": 7.7985218728473145
+      },
+      "measured_quantize_us": 7.264000130817294,
+      "predicted_quantize_us": 7.546543101414499
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "distribution": "balanced",
+      "measured_us": 218.51199865341187,
+      "predicted_us": 215.43931871744968,
+      "signed_error_pct": -1.4061836214476542,
+      "measured_projection_us": {
+        "w13": 164.57000000000005,
+        "w2": 52.447
+      },
+      "predicted_stages_us": {
+        "routing": 4.630831991297951,
+        "w13": 158.86710824044243,
+        "w2": 59.52406642074074,
+        "weighted_combine": 11.840226484417105
+      },
+      "measured_quantize_us": 8.832000195980072,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        1024,
+        34,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "distribution": "skewed",
+      "measured_us": 250.68800151348114,
+      "predicted_us": 188.3737665723096,
+      "signed_error_pct": -24.85728657333467,
+      "measured_projection_us": {
+        "w13": 193.59800000000007,
+        "w2": 57.535999999999945
+      },
+      "predicted_stages_us": {
+        "routing": 4.630831991297951,
+        "w13": 125.88071348296297,
+        "w2": 67.47770956148149,
+        "weighted_combine": 11.840226484417105
+      },
+      "measured_quantize_us": 9.119999594986439,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 4096,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "distribution": "balanced",
+      "measured_us": 299.344003200531,
+      "predicted_us": 321.26642883601977,
+      "signed_error_pct": 7.323489163336561,
+      "measured_projection_us": {
+        "w13": 201.04500000000007,
+        "w2": 82.65099999999995
+      },
+      "predicted_stages_us": {
+        "routing": 8.641853452673011,
+        "w13": 211.78005940296296,
+        "w2": 110.42738252148148,
+        "weighted_combine": 28.007044930696264
+      },
+      "measured_quantize_us": 14.240000396966934,
+      "predicted_quantize_us": 15.331368926203254
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 4096,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        4096,
+        133,
+        133,
+        133,
+        133,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132
+      ],
+      "distribution": "skewed",
+      "measured_us": 260.0480020046234,
+      "predicted_us": 273.24454526961387,
+      "signed_error_pct": 5.074656664639865,
+      "measured_projection_us": {
+        "w13": 163.89599999999996,
+        "w2": 76.60500000000002
+      },
+      "predicted_stages_us": {
+        "routing": 8.641853452673011,
+        "w13": 176.7840295837037,
+        "w2": 92.92936761185184,
+        "weighted_combine": 28.007044930696264
+      },
+      "measured_quantize_us": 14.73599998280406,
+      "predicted_quantize_us": 15.331368926203254
+    }
+  ],
+  "ep8_rows": [
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distribution": null,
+      "measured_us": 85.10399982333183,
+      "predicted_us": 76.07653521273907,
+      "signed_error_pct": -10.607567951368857,
+      "measured_projection_us": {
+        "w13": 48.95999999999992,
+        "w2": 25.663999999999987
+      },
+      "predicted_stages_us": {
+        "routing": 3.366942416229247,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.6757896251039925
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 0,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 0
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 245.80799788236618,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -6.882190276151922,
+      "measured_projection_us": {
+        "w13": 192.48000000000002,
+        "w2": 49.75999999999976
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 1,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 32
+      },
+      "histogram": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distribution": null,
+      "measured_us": 84.46400240063667,
+      "predicted_us": 76.07653521273907,
+      "signed_error_pct": -9.930227019214023,
+      "measured_projection_us": {
+        "w13": 47.936000000000035,
+        "w2": 25.503999999999905
+      },
+      "predicted_stages_us": {
+        "routing": 3.366942416229247,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.6757896251039925
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 1,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 32
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 243.95199865102768,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -6.173745236852957,
+      "measured_projection_us": {
+        "w13": 186.68600000000015,
+        "w2": 48.57600000000002
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 2,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 64
+      },
+      "histogram": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distribution": null,
+      "measured_us": 95.23200243711472,
+      "predicted_us": 76.07653521273907,
+      "signed_error_pct": -20.11452740062325,
+      "measured_projection_us": {
+        "w13": 48.60799999999995,
+        "w2": 25.663999999999987
+      },
+      "predicted_stages_us": {
+        "routing": 3.366942416229247,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.6757896251039925
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 2,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 64
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 260.22399961948395,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -12.040770993912453,
+      "measured_projection_us": {
+        "w13": 186.27199999999993,
+        "w2": 48.766999999999825
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 3,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 96
+      },
+      "histogram": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "distribution": null,
+      "measured_us": 86.5120030939579,
+      "predicted_us": 76.07653521273907,
+      "signed_error_pct": -12.062450883127973,
+      "measured_projection_us": {
+        "w13": 48.92800000000011,
+        "w2": 25.47199999999998
+      },
+      "predicted_stages_us": {
+        "routing": 3.366942416229247,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.6757896251039925
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 3,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 96
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 255.95200061798096,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -10.572676438762564,
+      "measured_projection_us": {
+        "w13": 188.76700000000028,
+        "w2": 49.37599999999975
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 4,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 128
+      },
+      "histogram": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distribution": null,
+      "measured_us": 85.21600067615509,
+      "predicted_us": 76.03084595553852,
+      "signed_error_pct": -10.778673779262126,
+      "measured_projection_us": {
+        "w13": 49.25,
+        "w2": 25.698000000000093
+      },
+      "predicted_stages_us": {
+        "routing": 3.3617197320347483,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.619636577678556
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 4,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 128
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 243.9199984073639,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -6.161436024676481,
+      "measured_projection_us": {
+        "w13": 183.61699999999973,
+        "w2": 47.615999999999985
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 5,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 160
+      },
+      "histogram": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distribution": null,
+      "measured_us": 92.22400188446045,
+      "predicted_us": 76.03084595553852,
+      "signed_error_pct": -17.55850494235648,
+      "measured_projection_us": {
+        "w13": 48.736000000000104,
+        "w2": 25.279999999999973
+      },
+      "predicted_stages_us": {
+        "routing": 3.3617197320347483,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.619636577678556
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 5,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 160
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 255.92000782489777,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -10.561497047659095,
+      "measured_projection_us": {
+        "w13": 186.23900000000003,
+        "w2": 49.08699999999999
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 6,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 192
+      },
+      "histogram": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distribution": null,
+      "measured_us": 92.68799796700478,
+      "predicted_us": 76.03084595553852,
+      "signed_error_pct": -17.971207035236525,
+      "measured_projection_us": {
+        "w13": 49.02300000000014,
+        "w2": 24.95900000000006
+      },
+      "predicted_stages_us": {
+        "routing": 3.3617197320347483,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.619636577678556
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 6,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 192
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 253.55200469493866,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -9.726202311240762,
+      "measured_projection_us": {
+        "w13": 185.59900000000016,
+        "w2": 50.75199999999995
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 7,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 64,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 224
+      },
+      "histogram": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "distribution": null,
+      "measured_us": 94.83199939131737,
+      "predicted_us": 76.03084595553852,
+      "signed_error_pct": -19.825748224707617,
+      "measured_projection_us": {
+        "w13": 49.82400000000007,
+        "w2": 25.50299999999993
+      },
+      "predicted_stages_us": {
+        "routing": 3.3617197320347483,
+        "w13": 47.531259069527295,
+        "w2": 28.30298235476365,
+        "weighted_combine": 6.619636577678556
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 7.157301810175061
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "rank": 7,
+      "case": {
+        "precision": "mxfp4_mxfp8",
+        "hidden_size": 4096,
+        "inter_size": 2048,
+        "num_tokens": 1024,
+        "num_experts": 32,
+        "global_num_experts": 256,
+        "topk": 6,
+        "expert_offset": 224
+      },
+      "histogram": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "distribution": null,
+      "measured_us": 251.8559992313385,
+      "predicted_us": 228.89102375410226,
+      "signed_error_pct": -9.118295989503956,
+      "measured_projection_us": {
+        "w13": 186.23699999999963,
+        "w2": 47.45499999999993
+      },
+      "predicted_stages_us": {
+        "routing": 4.421924623518,
+        "w13": 174.14638356511773,
+        "w2": 59.52406642074074,
+        "weighted_combine": 9.594104587399627
+      },
+      "measured_quantize_us": null,
+      "predicted_quantize_us": 9.10350826637225
+    }
+  ]
+}

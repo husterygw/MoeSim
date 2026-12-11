@@ -1,0 +1,756 @@
+{
+  "schema": 1,
+  "scope": "B200 vLLM 0.32 observed SM100 production kernel replay",
+  "resources": {
+    "device": {
+      "name": "NVIDIA B200",
+      "sku": "b200",
+      "architecture": "sm100a",
+      "sm_count": 148,
+      "l2_bytes": 132644864,
+      "bf16_flops_per_s": 2250000000000000,
+      "hbm_bytes_per_s": 7700000000000
+    },
+    "memory": {
+      "bandwidth": {
+        "l2": {
+          "blocks": [
+            0,
+            1,
+            32,
+            148,
+            444
+          ],
+          "bytes_per_us": [
+            0,
+            56545.29767040553,
+            1847711.013215859,
+            8508182.456140352,
+            18209001.251564458
+          ]
+        },
+        "hbm": {
+          "blocks": [
+            0,
+            1,
+            32,
+            148,
+            444
+          ],
+          "bytes_per_us": [
+            0,
+            52910.41915719158,
+            1698356.6330920686,
+            6513948.499515972,
+            7423774.051191527
+          ]
+        }
+      },
+      "tma_ready_us": {
+        "l2": 0.385625,
+        "hbm": 0.8008517450556025
+      },
+      "cache_miss": {
+        "ratios": [
+          0,
+          0.2501235177865613,
+          0.4998764822134387,
+          0.75,
+          1.0001235177865613,
+          1.2498764822134387,
+          1.9998764822134387,
+          3.0
+        ],
+        "fractions": [
+          0,
+          0.0,
+          0.000617741536940944,
+          0.5598752470355731,
+          0.9779991817957268,
+          0.9786447524458939,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "services": {
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesBlockKernel": {
+      "start_us": 3.589356521739132,
+      "multipliers": [
+        21.5625
+      ],
+      "primitive_observations": 84,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 7.253968829187207
+    },
+    "bf16/w13/static": {
+      "start_us": 2.7692307692307696,
+      "multipliers": [
+        1.1,
+        1.62,
+        1.1648,
+        0.7
+      ],
+      "primitive_observations": 12,
+      "primitive_geometries": 4,
+      "primitive_p50_pct": 2.6945911727166205
+    },
+    "bf16/w13": {
+      "start_us": 3.7739520000000004,
+      "multipliers": [
+        2.4107142857142856,
+        0.6847736625514403,
+        1.1142857142857143,
+        1.903846153846154
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 7.874772043813694
+    },
+    "bf16/w2/static": {
+      "start_us": 1.7094017094017093,
+      "multipliers": [
+        2.0,
+        2.8800000000000003,
+        1.2,
+        1.1
+      ],
+      "primitive_observations": 6,
+      "primitive_geometries": 2,
+      "primitive_p50_pct": 5.437284895677946
+    },
+    "bf16/w2": {
+      "start_us": 3.7739520000000004,
+      "multipliers": [
+        2.507142857142857,
+        0.6847736625514403,
+        1.1538461538461537,
+        1.4278846153846156
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 9.344304285758852
+    },
+    "shared/weighted_combine/moe::dev::finalize::finalizeKernel": {
+      "start_us": 4.87314285714283,
+      "multipliers": [
+        6.743042040245755
+      ],
+      "primitive_observations": 324,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 18.873531067629024
+    },
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesDynBlockKernel": {
+      "start_us": 4.66643478260868,
+      "multipliers": [
+        21.5625
+      ],
+      "primitive_observations": 84,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 7.857256007568286
+    },
+    "bf16/w13/persistent": {
+      "start_us": 2.0966400000000007,
+      "multipliers": [
+        2.4107142857142856,
+        0.6584362139917695,
+        1.1538461538461537,
+        1.9800000000000002
+      ],
+      "primitive_observations": 219,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 8.416359867199375
+    },
+    "bf16/w2/persistent": {
+      "start_us": 3.3696,
+      "multipliers": [
+        2.507142857142857,
+        0.6847736625514403,
+        1.1538461538461537,
+        1.4278846153846156
+      ],
+      "primitive_observations": 225,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 9.103760499132974
+    },
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesClusterKernel": {
+      "start_us": 4.192440000000031,
+      "multipliers": [
+        50.0
+      ],
+      "primitive_observations": 252,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 14.981682687391496
+    },
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesHistogramScoresKernel": {
+      "start_us": 3.71206956521735,
+      "multipliers": [
+        7.799614708217277
+      ],
+      "primitive_observations": 456,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 15.280725256901862
+    },
+    "shared/routing/moe::dev::routing::routingIndicesCoopKernel": {
+      "start_us": 5.536000000000057,
+      "multipliers": [
+        2.6507999032946525
+      ],
+      "primitive_observations": 504,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 6.095377411808023
+    },
+    "shared/weighted_combine/moe::dev::finalize::finalizeKernelVecLoad": {
+      "start_us": 3.9267900000000115,
+      "multipliers": [
+        1.4341778545120565
+      ],
+      "primitive_observations": 600,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 15.577063737857767
+    },
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesBlockScoresKernel": {
+      "start_us": 3.091199999999958,
+      "multipliers": [
+        15.958613263013758
+      ],
+      "primitive_observations": 156,
+      "primitive_geometries": 3,
+      "primitive_p50_pct": 7.440185024222634
+    },
+    "fp8/input_quantization/vllm::scaled_fp8_quant_kernel_strided_group_shape": {
+      "start_us": 2.350399999999843,
+      "multipliers": [
+        1.4817961329652145
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 9.396249851758931
+    },
+    "fp8/w13/static": {
+      "start_us": 2.892857142857143,
+      "multipliers": [
+        2.0,
+        1.5384615384615385,
+        1.2,
+        1.1
+      ],
+      "primitive_observations": 12,
+      "primitive_geometries": 4,
+      "primitive_p50_pct": 6.123575562679829
+    },
+    "fp8/w13": {
+      "start_us": 4.528742400000001,
+      "multipliers": [
+        1.1,
+        0.8653846153846154,
+        1.1648,
+        1.5795
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 10.558925411905307
+    },
+    "fp8/w2/static": {
+      "start_us": 2.8800000000000003,
+      "multipliers": [
+        1.1,
+        1.2923076923076924,
+        1.0,
+        0.7
+      ],
+      "primitive_observations": 6,
+      "primitive_geometries": 2,
+      "primitive_p50_pct": 3.3141928119220454
+    },
+    "fp8/w2": {
+      "start_us": 3.7739520000000004,
+      "multipliers": [
+        2.907692307692308,
+        0.8547008547008548,
+        1.1142857142857143,
+        1.2320000000000002
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 9.97796043086896
+    },
+    "fp8/w13/persistent": {
+      "start_us": 4.528742400000001,
+      "multipliers": [
+        1.1,
+        0.8653846153846154,
+        1.1648,
+        1.5795
+      ],
+      "primitive_observations": 219,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 10.469575140543952
+    },
+    "fp8/w2/persistent": {
+      "start_us": 3.7739520000000004,
+      "multipliers": [
+        2.907692307692308,
+        0.888888888888889,
+        1.1142857142857143,
+        1.2320000000000002
+      ],
+      "primitive_observations": 225,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 10.00114605133855
+    },
+    "fp8_block/input_quantization/per_token_group_quant_8bit_register_kernel": {
+      "start_us": 2.560000000000059,
+      "multipliers": [
+        2.7538820876288916
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 3.107012032084333
+    },
+    "fp8_block/w13/static": {
+      "start_us": 3.7273600000000005,
+      "multipliers": [
+        2.0,
+        2.5714285714285716,
+        1.2,
+        1.1
+      ],
+      "primitive_observations": 12,
+      "primitive_geometries": 4,
+      "primitive_p50_pct": 2.130391896120215
+    },
+    "fp8_block/w13": {
+      "start_us": 6.793113600000002,
+      "multipliers": [
+        2.0,
+        1.7920000000000003,
+        1.0714285714285714,
+        1.903846153846154
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 7.179199307289097
+    },
+    "fp8_block/activation_and_quantization/moe::dev::activation::activationDeepSeekKernel": {
+      "start_us": 7.493167701863332,
+      "multipliers": [
+        8.99609374999997
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 3.641577536661589
+    },
+    "fp8_block/w2/static": {
+      "start_us": 4.528742400000001,
+      "multipliers": [
+        1.1,
+        2.3552307692307695,
+        1.0,
+        0.7
+      ],
+      "primitive_observations": 6,
+      "primitive_geometries": 2,
+      "primitive_p50_pct": 2.4267703527631634
+    },
+    "fp8_block/w2": {
+      "start_us": 6.793113600000002,
+      "multipliers": [
+        2.0,
+        1.5384615384615385,
+        1.1538461538461537,
+        1.4278846153846156
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 8.664481854359618
+    },
+    "shared/routing_workspace/at::native::elementwise_kernel": {
+      "start_us": 1.9215238095238356,
+      "multipliers": [
+        36.75
+      ],
+      "primitive_observations": 210,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 8.762044142725733
+    },
+    "fp8_block/w13/persistent": {
+      "start_us": 6.793113600000002,
+      "multipliers": [
+        2.0,
+        1.7920000000000003,
+        1.0714285714285714,
+        1.903846153846154
+      ],
+      "primitive_observations": 219,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 6.986356181008135
+    },
+    "fp8_block/w2/persistent": {
+      "start_us": 6.793113600000002,
+      "multipliers": [
+        2.0,
+        1.5384615384615385,
+        1.1538461538461537,
+        1.4278846153846156
+      ],
+      "primitive_observations": 225,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 8.46771969237845
+    },
+    "nvfp4/input_quantization/vllm::cvt_fp16_to_fp4_sf_major": {
+      "start_us": 1.9135999999999,
+      "multipliers": [
+        1.571248911403428
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 11.227437650359207
+    },
+    "nvfp4/w13/static": {
+      "start_us": 2.484906666666667,
+      "multipliers": [
+        1.1,
+        1.62,
+        1.0,
+        0.7
+      ],
+      "primitive_observations": 12,
+      "primitive_geometries": 4,
+      "primitive_p50_pct": 4.577239190140997
+    },
+    "nvfp4/w13": {
+      "start_us": 3.3696,
+      "multipliers": [
+        2.0,
+        1.0714285714285714,
+        1.0714285714285714,
+        1.642666666666667
+      ],
+      "primitive_observations": 177,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 7.321694165723014
+    },
+    "nvfp4/w2/static": {
+      "start_us": 2.142857142857143,
+      "multipliers": [
+        2.0,
+        2.8800000000000003,
+        1.2,
+        1.1
+      ],
+      "primitive_observations": 6,
+      "primitive_geometries": 2,
+      "primitive_p50_pct": 4.821627694410113
+    },
+    "nvfp4/w2": {
+      "start_us": 3.7739520000000004,
+      "multipliers": [
+        3.0240000000000005,
+        0.9572649572649574,
+        1.0302197802197801,
+        1.3258928571428572
+      ],
+      "primitive_observations": 231,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 12.710586438725969
+    },
+    "nvfp4/w13/persistent": {
+      "start_us": 3.6102857142857148,
+      "multipliers": [
+        1.1,
+        1.0848214285714286,
+        1.04,
+        1.635576923076923
+      ],
+      "primitive_observations": 165,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 6.823834616385938
+    },
+    "nvfp4/w2/persistent": {
+      "start_us": 4.528742400000001,
+      "multipliers": [
+        1.1,
+        0.9692307692307695,
+        1.0,
+        1.3569230769230771
+      ],
+      "primitive_observations": 225,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 12.476766341403668
+    },
+    "nvfp4/w13/persistent/wide_m_tile": {
+      "start_us": 6.793113600000002,
+      "multipliers": [
+        3.6,
+        2.5714285714285716,
+        1.2,
+        1.1
+      ],
+      "primitive_observations": 54,
+      "primitive_geometries": 7,
+      "primitive_p50_pct": 42.58933964029391
+    }
+  },
+  "graph_edges": {
+    "routing/w13": {
+      "shorter_overlap_fraction": 0.0633802816901419,
+      "gap_us": 0.0,
+      "primitive_observations": 924
+    },
+    "w13/w2": {
+      "shorter_overlap_fraction": 0.047916302043833604,
+      "gap_us": 0.0,
+      "primitive_observations": 693
+    },
+    "w2/weighted_combine": {
+      "shorter_overlap_fraction": 0.2661298046226459,
+      "gap_us": 0.0,
+      "primitive_observations": 924
+    },
+    "routing/routing": {
+      "shorter_overlap_fraction": 0.08184680959348692,
+      "gap_us": 0.0,
+      "primitive_observations": 612
+    },
+    "input_quantization/routing": {
+      "shorter_overlap_fraction": 0.17187499999998787,
+      "gap_us": 0.0,
+      "primitive_observations": 483
+    },
+    "w13/activation_and_quantization": {
+      "shorter_overlap_fraction": 0.2690931910887979,
+      "gap_us": 0.0,
+      "primitive_observations": 231
+    },
+    "activation_and_quantization/w2": {
+      "shorter_overlap_fraction": 0.13871635610766064,
+      "gap_us": 0.0,
+      "primitive_observations": 231
+    },
+    "input_quantization/routing_workspace": {
+      "shorter_overlap_fraction": 0.0,
+      "gap_us": 0.1919999999998936,
+      "primitive_observations": 210
+    },
+    "routing_workspace/routing": {
+      "shorter_overlap_fraction": 0.17607313195550414,
+      "gap_us": 0.0,
+      "primitive_observations": 210
+    }
+  },
+  "catalog": {
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesBlockKernel": [
+      "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)"
+    ],
+    "bf16/w13/static": [
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x8x128u2_s6_et128x8_m128x8x16_c1x1x1_rM_BN_transOut_schedS_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ],
+    "bf16/w2/static": [
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x8x128_s6_et128x8_m128x8x16_c1x1x1_rM_BN_transOut_schedS_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x8x128u2_s6_et128x8_m128x8x16_c1x1x1_rM_BN_transOut_schedS_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "shared/weighted_combine/moe::dev::finalize::finalizeKernel": [
+      "void moe::dev::finalize::finalizeKernel<moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 2, true> >(moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 2, true>)",
+      "void moe::dev::finalize::finalizeKernel<moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 4, true> >(moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 4, true>)"
+    ],
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesDynBlockKernel": [
+      "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)"
+    ],
+    "bf16/w13/persistent": [
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x16x128u2_s6_et128x16_m128x16x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x32x128u2_s5_et128x32_m128x32x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x64x128u2_s5_et128x64_m256x64x16_c2x1x1_rM_BN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x8x128u2_s6_et128x8_m128x8x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ],
+    "bf16/w2/persistent": [
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x16x128_s6_et128x16_m128x16x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x16x128u2_s6_et128x16_m128x16x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x32x128_s4_et128x32_m128x32x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x32x128u2_s5_et128x32_m128x32x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x64x128_s5_et128x64_m256x64x16_c2x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x64x128u2_s5_et128x64_m256x64x16_c2x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x8x128_s6_et128x8_m128x8x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_Bfloat16Bfloat16_Fp32_t128x8x128u2_s6_et128x8_m128x8x16_c1x1x1_rM_BN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesClusterKernel": [
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 1024>(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 256>(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 512>(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 1024>(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 256>(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 512>(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 1024>(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 256>(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesClusterKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >, 512>(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)"
+    ],
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesHistogramScoresKernel": [
+      "void moe::dev::routing::routingCustom::routingIndicesHistogramScoresKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 4, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesHistogramScoresKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+      "void moe::dev::routing::routingCustom::routingIndicesHistogramScoresKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)"
+    ],
+    "shared/routing/moe::dev::routing::routingIndicesCoopKernel": [
+      "void moe::dev::routing::routingIndicesCoopKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::NoOpPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::NoOpPostprocess> >)",
+      "void moe::dev::routing::routingIndicesCoopKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::NoOpPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::NoOpPostprocess> >)"
+    ],
+    "shared/weighted_combine/moe::dev::finalize::finalizeKernelVecLoad": [
+      "void moe::dev::finalize::finalizeKernelVecLoad<moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 2, true> >(moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 2, true>)",
+      "void moe::dev::finalize::finalizeKernelVecLoad<moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 4, true> >(moe::dev::finalize::KernelParams<cutlass::bfloat16_t, cutlass::bfloat16_t, 4, true>)"
+    ],
+    "shared/routing/moe::dev::routing::routingCustom::routingIndicesBlockScoresKernel": [
+      "void moe::dev::routing::routingCustom::routingIndicesBlockScoresKernel<moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<float, __nv_bfloat16, 256, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)"
+    ],
+    "fp8/input_quantization/vllm::scaled_fp8_quant_kernel_strided_group_shape": [
+      "void vllm::scaled_fp8_quant_kernel_strided_group_shape<c10::BFloat16, c10::Float8_e4m3fn, true, true>(c10::Float8_e4m3fn*, c10::BFloat16 const*, float const*, int, long, long, int, int, long, long)"
+    ],
+    "fp8/w13/static": [
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x8x256u2_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ],
+    "fp8/w2/static": [
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x256_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x256u2_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "fp8/w13/persistent": [
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x16x256_s6_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x16x256u2_s6_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x32x256_s5_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x32x256u2_s5_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x64x256_s5_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_lbW8_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x64x256u2_s5_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_lbW8_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x8x256_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_BtokBfloat16_t128x8x256u2_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ],
+    "fp8/w2/persistent": [
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x16x256_s6_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x16x256u2_s6_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x32x256_s5_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x32x256u2_s5_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x64x128_s8_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x64x128u2_s8_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x256_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x256u2_s6_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "fp8_block/input_quantization/per_token_group_quant_8bit_register_kernel": [
+      "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)"
+    ],
+    "fp8_block/w13/static": [
+      "bmm_E4m3_E4m3E4m3_Fp32_t128x8x128u2_s8_et64x8_m64x8x32_c1x1x1_rM_BN_transOut_dsFp8_schedS_bN_tma_tmaSf_rgTma_clmp_lbW2_dynB_sm100f"
+    ],
+    "fp8_block/activation_and_quantization/moe::dev::activation::activationDeepSeekKernel": [
+      "void moe::dev::activation::activationDeepSeekKernel<moe::dev::activation::KernelParams<cutlass::float_e4m3_t, 1, true> >(moe::dev::activation::KernelParams<cutlass::float_e4m3_t, 1, true>)",
+      "void moe::dev::activation::activationDeepSeekKernel<moe::dev::activation::KernelParams<cutlass::float_e4m3_t, 2, true> >(moe::dev::activation::KernelParams<cutlass::float_e4m3_t, 2, true>)",
+      "void moe::dev::activation::activationDeepSeekKernel<moe::dev::activation::KernelParams<cutlass::float_e4m3_t, 4, true> >(moe::dev::activation::KernelParams<cutlass::float_e4m3_t, 4, true>)"
+    ],
+    "fp8_block/w2/static": [
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x128_s8_et64x8_m64x8x32_c1x1x1_rM_BN_transOut_dsFp8_schedS_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x128u2_s8_et64x8_m64x8x32_c1x1x1_rM_BN_transOut_dsFp8_schedS_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "shared/routing_workspace/at::native::elementwise_kernel": [
+      "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})"
+    ],
+    "fp8_block/w13/persistent": [
+      "bmm_E4m3_E4m3E4m3_Fp32_t128x16x128u2_s6_et64x16_m64x16x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_tma_tmaSf_rgTma_clmp_lbW2_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_t128x32x128u2_s6_et64x32_m64x32x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_tma_tmaSf_rgTma_clmp_lbW2_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_t128x64x128u2_s6_et64x64_m64x64x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_tma_tmaSf_rgTma_clmp_lbW4_dynB_sm100f",
+      "bmm_E4m3_E4m3E4m3_Fp32_t128x8x128u2_s8_et64x8_m64x8x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_tma_tmaSf_rgTma_clmp_lbW2_dynB_sm100f"
+    ],
+    "fp8_block/w2/persistent": [
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x16x128_s6_et64x16_m64x16x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x16x128u2_s6_et64x16_m64x16x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x32x128_s6_et64x32_m64x32x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x32x128u2_s6_et64x32_m64x32x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x64x128_s6_et64x64_m64x64x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x64x128u2_s6_et64x64_m64x64x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x128_s8_et64x8_m64x8x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E4m3E4m3_Fp32_t128x8x128u2_s8_et64x8_m64x8x32_c1x1x1_rM_BN_transOut_dsFp8_schPd4x2x2x3_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "nvfp4/input_quantization/vllm::cvt_fp16_to_fp4_sf_major": [
+      "void vllm::cvt_fp16_to_fp4_sf_major<__nv_bfloat16, false>(int, int, int, int, int, __nv_bfloat16 const*, float const*, unsigned int*, unsigned int*)"
+    ],
+    "nvfp4/w13/static": [
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x8x512_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x8x512u2_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ],
+    "nvfp4/w2/static": [
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16_t128x8x512u2_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x8x512_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "nvfp4/w13/persistent": [
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x16x512_s5_et128x16_m128x16x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x16x512_s5_et128x16_m256x16x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x16x512u2_s5_et128x16_m128x16x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x32x512_s4_et128x32_m128x32x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x32x512_s5_et128x32_m256x32x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x32x512u2_s4_et128x32_m128x32x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x64x512_s4_et128x32_m256x64x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x64x512u2_s4_et128x32_m256x64x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x8x512_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x8x512_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x8x512u2_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_ldgsts_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ],
+    "nvfp4/w2/persistent": [
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16_t128x192x256_s3_et128x64_m128x192x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16_t128x192x256u2_s3_et128x64_m128x192x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16_t128x8x512_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16_t128x8x512_s5_et128x8_m128x8x64_c1x1x2_rM_splitK2_TN_transOut_schPdx3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16_t128x8x512u2_s5_et128x8_m128x8x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x16x512_s5_et128x16_m256x16x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x16x512u2_s5_et128x16_m128x16x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x32x512_s5_et128x32_m256x32x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x32x512u2_s4_et128x32_m256x32x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x64x512_s3_et128x64_m128x64x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+      "bmm_Bfloat16_E2m1E2m1_Fp32_Ab16_Bb16tokFp32_t128x64x512u2_s3_et128x64_m128x64x64_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f"
+    ],
+    "nvfp4/w13/persistent/wide_m_tile": [
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x192x256_s3_et128x64_m256x192x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f",
+      "bmm_E2m1_E2m1E2m1_Fp32_Ab16_Bb16_Cb16_t128x192x256u2_s3_et128x64_m256x192x64_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_tmaSf_rgTma_clmp_swiGlu_dynB_sm100f"
+    ]
+  },
+  "evidence": {
+    "primitive_cases": 616,
+    "excluded": {},
+    "timing_input": "per-kernel CUDA Graph times from independent fixture traces",
+    "production_full_operator_latency_used": false,
+    "raw_sha256": {
+      "production_primitive_bf16.jsonl": "35df85971e0210eb17d49caddfb9cbb2d2c918e0f6daa2f9d07909b8b40c94d4",
+      "production_primitive_fp8.jsonl": "4a9a2da9c0a72b981df275f3922afb548d12bb78a63eac1296c7256a1c3b4946",
+      "production_primitive_fp8_block.jsonl": "7a6abd8116c145c1eb80a403ac9cf1a29b0a488bfdde98f9a676c45a820d0e9a",
+      "production_primitive_nvfp4.jsonl": "574d189abb3ce0a4f8532d03c7d50451e9426ceb157d38f4cc73a6a30246c1df"
+    }
+  },
+  "nvfp4_wide_w13": {
+    "activation_reuse": 0.6569152275341053,
+    "service": {
+      "start_us": 6.793113600000002,
+      "multipliers": [
+        1.0,
+        0.9640119103867236,
+        1.2,
+        1.1
+      ],
+      "cluster_turn_us": 9.75
+    },
+    "masked_row_cluster_us": 0.655,
+    "masked_overlap_fraction": 0.55,
+    "masked_k_saturation_steps": 17
+  },
+  "nvfp4_m64_w13": {
+    "service": {
+      "start_us": 3.6102857142857148,
+      "multipliers": [
+        1.1,
+        0.8900000000000002,
+        1.04,
+        1.635576923076923
+      ],
+      "cluster_turn_us": 2.875
+    },
+    "masked_row_cluster_k_step_us": 0.03499999999999998,
+    "masked_overlap_fraction": 0.35000000000000003
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "route": {
+      "model": "DeepSeek-V4-Pro",
+      "checkpoint_sha256": "6fccb45a06b59a94033d0c74ec23bf860e67bc0f4ebc18ea1e33d357fac3336c",
+      "vllm": "0.32.0",
+      "flashinfer": "0.7.0.post1",
+      "torch": "2.13.0+cu130",
+      "device": "NVIDIA B200",
+      "hidden_size": 5120,
+      "intermediate_size": 2560,
+      "global_experts": 384,
+      "local_experts": 6,
+      "global_topk": 6,
+      "shared_experts": 1,
+      "weight_format": "MXFP4",
+      "activation_format": "MXFP8",
+      "requested_moe_backend": "auto",
+      "quant_config": "DeepseekV4FP8Config",
+      "quant_method": "Mxfp4MoEMethod",
+      "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+      "expert_class": "TrtLlmMxfp4ExpertsModular",
+      "parallel": {
+        "tp_size": 1,
+        "pcp_size": 1,
+        "dp_size": 64,
+        "ep_size": 64,
+        "tp_rank": 0,
+        "pcp_rank": 0,
+        "dp_rank": 0,
+        "ep_rank": 0,
+        "sp_size": 1,
+        "use_ep": true,
+        "all2all_backend": "allgather_reducescatter",
+        "enable_eplb": false
+      },
+      "explicit_fused_backends": [
+        {
+          "backend": "deep_gemm_mega_moe",
+          "scope": "native DeepseekV4MegaMoEExperts with EP"
+        },
+        {
+          "backend": "flashinfer_moe_ep_cutedsl",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        },
+        {
+          "backend": "flashinfer_moe_ep_mega_deep_gemm",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        }
+      ],
+      "split": "mxfp4_primitive"
+    },
+    "rows": [
+      {
+        "tokens_at_experts": 48,
+        "distribution": "balanced",
+        "histogram": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "rank": 0,
+        "local_assignments": 96
+      }
+    ]
+  }
+]

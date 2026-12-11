@@ -1,0 +1,12 @@
+{
+  "hidden_size": 2048,
+  "intermediate_size": 768,
+  "tokens": 19,
+  "top_k": 8,
+  "num_experts": 128,
+  "distribution": "balanced",
+  "seed": 1728,
+  "precision": "bf16",
+  "cache": "hot",
+  "sensitivity": true
+}

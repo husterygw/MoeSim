@@ -1,0 +1,8 @@
+{
+  "architecture": "sm100a",
+  "compute_capability": [10, 0],
+  "input_transfer": "TMA",
+  "input_storage": "SMEM",
+  "issue": "tcgen05.mma.cta_group::1.kind::f16",
+  "accumulator_storage": "TMEM"
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moe-sim"
+version = "0.1.0"
+description = "Microbenchmark-driven local inference MoE simulator"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+archive = ["pyarrow"]
+test = ["pytest"]
+
+[project.scripts]
+moe-sim = "moe_sim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["moe_sim*"]
+
+[tool.setuptools.package-data]
+moe_sim = ["profiles/b200/*.json"]

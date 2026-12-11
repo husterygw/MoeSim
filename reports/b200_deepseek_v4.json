@@ -1,0 +1,1927 @@
+{
+  "route_audit": [
+    {
+      "model": "DeepSeek-V4-Flash",
+      "checkpoint_sha256": "1821e692ca68149e482538400dfb4fc5a0b4dc5da9d6659952c8a4934d5763f4",
+      "vllm": "0.32.0",
+      "flashinfer": "0.7.0.post1",
+      "torch": "2.13.0+cu130",
+      "device": "NVIDIA B200",
+      "hidden_size": 4096,
+      "intermediate_size": 2048,
+      "global_experts": 256,
+      "local_experts": 4,
+      "global_topk": 6,
+      "shared_experts": 1,
+      "weight_format": "MXFP4",
+      "activation_format": "MXFP8",
+      "requested_moe_backend": "auto",
+      "quant_config": "DeepseekV4FP8Config",
+      "quant_method": "Mxfp4MoEMethod",
+      "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+      "expert_class": "TrtLlmMxfp4ExpertsModular",
+      "parallel": {
+        "tp_size": 1,
+        "pcp_size": 1,
+        "dp_size": 64,
+        "ep_size": 64,
+        "tp_rank": 0,
+        "pcp_rank": 0,
+        "dp_rank": 0,
+        "ep_rank": 0,
+        "sp_size": 1,
+        "use_ep": true,
+        "all2all_backend": "allgather_reducescatter",
+        "enable_eplb": false
+      },
+      "explicit_fused_backends": [
+        {
+          "backend": "deep_gemm_mega_moe",
+          "scope": "native DeepseekV4MegaMoEExperts with EP"
+        },
+        {
+          "backend": "flashinfer_moe_ep_cutedsl",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        },
+        {
+          "backend": "flashinfer_moe_ep_mega_deep_gemm",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        }
+      ]
+    },
+    {
+      "model": "DeepSeek-V4-Pro",
+      "checkpoint_sha256": "6fccb45a06b59a94033d0c74ec23bf860e67bc0f4ebc18ea1e33d357fac3336c",
+      "vllm": "0.32.0",
+      "flashinfer": "0.7.0.post1",
+      "torch": "2.13.0+cu130",
+      "device": "NVIDIA B200",
+      "hidden_size": 7168,
+      "intermediate_size": 3072,
+      "global_experts": 384,
+      "local_experts": 6,
+      "global_topk": 6,
+      "shared_experts": 1,
+      "weight_format": "MXFP4",
+      "activation_format": "MXFP8",
+      "requested_moe_backend": "auto",
+      "quant_config": "DeepseekV4FP8Config",
+      "quant_method": "Mxfp4MoEMethod",
+      "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+      "expert_class": "TrtLlmMxfp4ExpertsModular",
+      "parallel": {
+        "tp_size": 1,
+        "pcp_size": 1,
+        "dp_size": 64,
+        "ep_size": 64,
+        "tp_rank": 0,
+        "pcp_rank": 0,
+        "dp_rank": 0,
+        "ep_rank": 0,
+        "sp_size": 1,
+        "use_ep": true,
+        "all2all_backend": "allgather_reducescatter",
+        "enable_eplb": false
+      },
+      "explicit_fused_backends": [
+        {
+          "backend": "deep_gemm_mega_moe",
+          "scope": "native DeepseekV4MegaMoEExperts with EP"
+        },
+        {
+          "backend": "flashinfer_moe_ep_cutedsl",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        },
+        {
+          "backend": "flashinfer_moe_ep_mega_deep_gemm",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        }
+      ]
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "checkpoint_sha256": "1821e692ca68149e482538400dfb4fc5a0b4dc5da9d6659952c8a4934d5763f4",
+      "vllm": "0.32.0",
+      "flashinfer": "0.7.0.post1",
+      "torch": "2.13.0+cu130",
+      "device": "NVIDIA B200",
+      "hidden_size": 4096,
+      "intermediate_size": 2048,
+      "global_experts": 256,
+      "local_experts": 32,
+      "global_topk": 6,
+      "shared_experts": 1,
+      "weight_format": "MXFP4",
+      "activation_format": "MXFP8",
+      "requested_moe_backend": "auto",
+      "quant_config": "DeepseekV4FP8Config",
+      "quant_method": "Mxfp4MoEMethod",
+      "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+      "expert_class": "TrtLlmMxfp4ExpertsModular",
+      "parallel": {
+        "tp_size": 1,
+        "pcp_size": 1,
+        "dp_size": 8,
+        "ep_size": 8,
+        "tp_rank": 0,
+        "pcp_rank": 0,
+        "dp_rank": 0,
+        "ep_rank": 0,
+        "sp_size": 1,
+        "use_ep": true,
+        "all2all_backend": "allgather_reducescatter",
+        "enable_eplb": false
+      },
+      "explicit_fused_backends": [
+        {
+          "backend": "deep_gemm_mega_moe",
+          "scope": "native DeepseekV4MegaMoEExperts with EP"
+        },
+        {
+          "backend": "flashinfer_moe_ep_cutedsl",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        },
+        {
+          "backend": "flashinfer_moe_ep_mega_deep_gemm",
+          "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+          "transport": "passthrough"
+        }
+      ]
+    }
+  ],
+  "local": [
+    {
+      "route": {
+        "model": "DeepSeek-V4-Flash",
+        "checkpoint_sha256": "1821e692ca68149e482538400dfb4fc5a0b4dc5da9d6659952c8a4934d5763f4",
+        "vllm": "0.32.0",
+        "flashinfer": "0.7.0.post1",
+        "torch": "2.13.0+cu130",
+        "device": "NVIDIA B200",
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "global_experts": 256,
+        "local_experts": 4,
+        "global_topk": 6,
+        "shared_experts": 1,
+        "weight_format": "MXFP4",
+        "activation_format": "MXFP8",
+        "requested_moe_backend": "auto",
+        "quant_config": "DeepseekV4FP8Config",
+        "quant_method": "Mxfp4MoEMethod",
+        "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+        "expert_class": "TrtLlmMxfp4ExpertsModular",
+        "parallel": {
+          "tp_size": 1,
+          "pcp_size": 1,
+          "dp_size": 64,
+          "ep_size": 64,
+          "tp_rank": 0,
+          "pcp_rank": 0,
+          "dp_rank": 0,
+          "ep_rank": 0,
+          "sp_size": 1,
+          "use_ep": true,
+          "all2all_backend": "allgather_reducescatter",
+          "enable_eplb": false
+        },
+        "explicit_fused_backends": [
+          {
+            "backend": "deep_gemm_mega_moe",
+            "scope": "native DeepseekV4MegaMoEExperts with EP"
+          },
+          {
+            "backend": "flashinfer_moe_ep_cutedsl",
+            "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+            "transport": "passthrough"
+          },
+          {
+            "backend": "flashinfer_moe_ep_mega_deep_gemm",
+            "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+            "transport": "passthrough"
+          }
+        ],
+        "rank_offset_check": {
+          "ranks": [
+            0,
+            1
+          ],
+          "shifted_ids_match": true,
+          "partial_sum_relative_l2": 0.0022716682869940996
+        }
+      },
+      "rows": [
+        {
+          "tokens_at_experts": 1,
+          "distribution": "balanced",
+          "histogram": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "quantize_us": 5.8559998869895935,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 22.92799949645996,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 2.2399999999997817,
+          "weighted_finalize_trace_us": 4.480000000000018,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 7.360000000000127
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 6.688000000000102
+          }
+        },
+        {
+          "tokens_at_experts": 1,
+          "distribution": "skewed",
+          "histogram": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "quantize_us": 6.927999900653958,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 22.52800017595291,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 2.2719999999999345,
+          "weighted_finalize_trace_us": 4.4789999999998145,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 7.166999999999916
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schedS_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 6.720000000000027
+          }
+        },
+        {
+          "tokens_at_experts": 16,
+          "distribution": "balanced",
+          "histogram": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "quantize_us": 6.832000100985169,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 29.055999591946602,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 3.77599999999984,
+          "weighted_finalize_trace_us": 5.086999999999989,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x16x256u2_s3_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 11.327999999999975
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x16x256u2_s3_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 7.9350000000004
+          }
+        },
+        {
+          "tokens_at_experts": 16,
+          "distribution": "skewed",
+          "histogram": [
+            16,
+            6,
+            5,
+            5
+          ],
+          "quantize_us": 6.783999968320131,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 29.263999313116074,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 3.711999999999989,
+          "weighted_finalize_trace_us": 4.862999999999829,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x16x256u2_s3_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 11.16800000000012
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x16x256u2_s3_et128x16_m128x16x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 7.679999999999836
+          }
+        },
+        {
+          "tokens_at_experts": 64,
+          "distribution": "balanced",
+          "histogram": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "quantize_us": 6.9599999114871025,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 33.92000123858452,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 3.199999999999818,
+          "weighted_finalize_trace_us": 4.576000000000022,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x64x256u2_s4_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW1_lsfbW1_dynB_sm100f",
+            "trace_us": 15.872000000000298
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x64x256u2_s4_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 11.072000000000116
+          }
+        },
+        {
+          "tokens_at_experts": 64,
+          "distribution": "skewed",
+          "histogram": [
+            64,
+            22,
+            21,
+            21
+          ],
+          "quantize_us": 7.536000106483698,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 35.00799834728241,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 3.456000000000131,
+          "weighted_finalize_trace_us": 4.83199999999988,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x64x256u2_s4_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW1_lsfbW1_dynB_sm100f",
+            "trace_us": 16.542999999999665
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x64x256u2_s4_et128x64_m256x64x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 10.303999999999633
+          }
+        },
+        {
+          "tokens_at_experts": 256,
+          "distribution": "balanced",
+          "histogram": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "quantize_us": 6.576000014320016,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 58.240000158548355,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.350999999999999,
+          "weighted_finalize_trace_us": 11.200000000000045,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 33.024
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 20.41599999999994
+          }
+        },
+        {
+          "tokens_at_experts": 256,
+          "distribution": "skewed",
+          "histogram": [
+            256,
+            86,
+            85,
+            85
+          ],
+          "quantize_us": 7.551999995484948,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 70.46400010585785,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.448000000000093,
+          "weighted_finalize_trace_us": 9.310999999999922,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 43.35699999999997
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 25.950000000000045
+          }
+        },
+        {
+          "tokens_at_experts": 1024,
+          "distribution": "balanced",
+          "histogram": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "quantize_us": 8.75200005248189,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 86.56000345945358,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.024000000000001,
+          "weighted_finalize_trace_us": 11.743000000000052,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 51.13499999999999
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 32.19099999999992
+          }
+        },
+        {
+          "tokens_at_experts": 1024,
+          "distribution": "skewed",
+          "histogram": [
+            1024,
+            342,
+            341,
+            341
+          ],
+          "quantize_us": 9.519999846816063,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 86.09599992632866,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.9920000000000755,
+          "weighted_finalize_trace_us": 11.678999999999974,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 50.65300000000002
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 28.798000000000002
+          }
+        },
+        {
+          "tokens_at_experts": 4096,
+          "distribution": "balanced",
+          "histogram": [
+            2048,
+            2048,
+            2048,
+            2048
+          ],
+          "quantize_us": 14.832000248134136,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 207.47199654579163,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 7.231999999999971,
+          "weighted_finalize_trace_us": 26.20799999999963,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 133.69399999999996
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 63.45499999999993
+          }
+        },
+        {
+          "tokens_at_experts": 4096,
+          "distribution": "skewed",
+          "histogram": [
+            4096,
+            1366,
+            1365,
+            1365
+          ],
+          "quantize_us": 13.888000044971704,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 214.9600014090538,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 7.423999999999978,
+          "weighted_finalize_trace_us": 26.528000000000247,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 143.32799999999997
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 65.40800000000036
+          }
+        }
+      ]
+    },
+    {
+      "route": {
+        "model": "DeepSeek-V4-Pro",
+        "checkpoint_sha256": "6fccb45a06b59a94033d0c74ec23bf860e67bc0f4ebc18ea1e33d357fac3336c",
+        "vllm": "0.32.0",
+        "flashinfer": "0.7.0.post1",
+        "torch": "2.13.0+cu130",
+        "device": "NVIDIA B200",
+        "hidden_size": 7168,
+        "intermediate_size": 3072,
+        "global_experts": 384,
+        "local_experts": 6,
+        "global_topk": 6,
+        "shared_experts": 1,
+        "weight_format": "MXFP4",
+        "activation_format": "MXFP8",
+        "requested_moe_backend": "auto",
+        "quant_config": "DeepseekV4FP8Config",
+        "quant_method": "Mxfp4MoEMethod",
+        "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+        "expert_class": "TrtLlmMxfp4ExpertsModular",
+        "parallel": {
+          "tp_size": 1,
+          "pcp_size": 1,
+          "dp_size": 64,
+          "ep_size": 64,
+          "tp_rank": 0,
+          "pcp_rank": 0,
+          "dp_rank": 0,
+          "ep_rank": 0,
+          "sp_size": 1,
+          "use_ep": true,
+          "all2all_backend": "allgather_reducescatter",
+          "enable_eplb": false
+        },
+        "explicit_fused_backends": [
+          {
+            "backend": "deep_gemm_mega_moe",
+            "scope": "native DeepseekV4MegaMoEExperts with EP"
+          },
+          {
+            "backend": "flashinfer_moe_ep_cutedsl",
+            "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+            "transport": "passthrough"
+          },
+          {
+            "backend": "flashinfer_moe_ep_mega_deep_gemm",
+            "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+            "transport": "passthrough"
+          }
+        ],
+        "rank_offset_check": {
+          "ranks": [
+            0,
+            1
+          ],
+          "shifted_ids_match": true,
+          "partial_sum_relative_l2": 0.002254326594993472
+        }
+      },
+      "rows": [
+        {
+          "tokens_at_experts": 1,
+          "distribution": "balanced",
+          "histogram": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantize_us": 6.272000027820468,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 28.384000062942505,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 2.52800000000002,
+          "weighted_finalize_trace_us": 5.216000000000008,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 11.294999999999959
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 8.960000000000036
+          }
+        },
+        {
+          "tokens_at_experts": 1,
+          "distribution": "skewed",
+          "histogram": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantize_us": 5.663999821990728,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 26.87999978661537,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 2.6240000000000236,
+          "weighted_finalize_trace_us": 4.895999999999958,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 11.423000000000002
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 8.767000000000053
+          }
+        },
+        {
+          "tokens_at_experts": 16,
+          "distribution": "balanced",
+          "histogram": [
+            5,
+            6,
+            6,
+            6,
+            5,
+            4
+          ],
+          "quantize_us": 5.727999843657017,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 51.59999988973141,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.192000000000007,
+          "weighted_finalize_trace_us": 6.527999999999906,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 25.918999999999983
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 17.823999999999955
+          }
+        },
+        {
+          "tokens_at_experts": 16,
+          "distribution": "skewed",
+          "histogram": [
+            16,
+            4,
+            3,
+            3,
+            3,
+            3
+          ],
+          "quantize_us": 5.791999865323305,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 57.8560009598732,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.480000000000018,
+          "weighted_finalize_trace_us": 6.366999999999962,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 30.55899999999997
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 18.270999999999958
+          }
+        },
+        {
+          "tokens_at_experts": 64,
+          "distribution": "balanced",
+          "histogram": [
+            21,
+            22,
+            22,
+            22,
+            21,
+            20
+          ],
+          "quantize_us": 7.008000044152141,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 67.88800284266472,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.0,
+          "weighted_finalize_trace_us": 7.648000000000025,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 35.327
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 20.12799999999993
+          }
+        },
+        {
+          "tokens_at_experts": 64,
+          "distribution": "skewed",
+          "histogram": [
+            64,
+            13,
+            13,
+            13,
+            13,
+            12
+          ],
+          "quantize_us": 7.039999822154641,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 80.35200089216232,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.319999999999936,
+          "weighted_finalize_trace_us": 8.319999999999936,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 47.35799999999995
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 21.343000000000075
+          }
+        },
+        {
+          "tokens_at_experts": 256,
+          "distribution": "balanced",
+          "histogram": [
+            85,
+            86,
+            86,
+            86,
+            85,
+            84
+          ],
+          "quantize_us": 7.488000206649303,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 123.37600067257881,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.83199999999988,
+          "weighted_finalize_trace_us": 10.52800000000002,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 83.13400000000001
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 37.82300000000009
+          }
+        },
+        {
+          "tokens_at_experts": 256,
+          "distribution": "skewed",
+          "histogram": [
+            256,
+            52,
+            51,
+            51,
+            51,
+            51
+          ],
+          "quantize_us": 7.952000014483929,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 133.55199992656708,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.183999999999969,
+          "weighted_finalize_trace_us": 12.0,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 87.423
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 39.77499999999998
+          }
+        },
+        {
+          "tokens_at_experts": 1024,
+          "distribution": "balanced",
+          "histogram": [
+            341,
+            342,
+            342,
+            342,
+            341,
+            340
+          ],
+          "quantize_us": 9.920000098645687,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 149.53599870204926,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.248000000000047,
+          "weighted_finalize_trace_us": 17.055999999999926,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 93.56599999999992
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 53.629999999999995
+          }
+        },
+        {
+          "tokens_at_experts": 1024,
+          "distribution": "skewed",
+          "histogram": [
+            1024,
+            205,
+            205,
+            205,
+            205,
+            204
+          ],
+          "quantize_us": 10.255999863147736,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 199.72800463438034,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.248000000000047,
+          "weighted_finalize_trace_us": 15.58400000000006,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 135.00400000000002
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 66.10900000000004
+          }
+        },
+        {
+          "tokens_at_experts": 4096,
+          "distribution": "balanced",
+          "histogram": [
+            1365,
+            1366,
+            1366,
+            1366,
+            1365,
+            1364
+          ],
+          "quantize_us": 20.608000457286835,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 477.9520034790039,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 7.231999999999971,
+          "weighted_finalize_trace_us": 41.66300000000001,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 308.22000000000014
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 147.19799999999987
+          }
+        },
+        {
+          "tokens_at_experts": 4096,
+          "distribution": "skewed",
+          "histogram": [
+            4096,
+            820,
+            819,
+            819,
+            819,
+            819
+          ],
+          "quantize_us": 20.416000857949257,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 468.624010682106,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 7.488000000000056,
+          "weighted_finalize_trace_us": 41.662000000000035,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 301.972
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 141.40300000000002
+          }
+        }
+      ]
+    },
+    {
+      "route": {
+        "model": "DeepSeek-V4-Flash",
+        "checkpoint_sha256": "1821e692ca68149e482538400dfb4fc5a0b4dc5da9d6659952c8a4934d5763f4",
+        "vllm": "0.32.0",
+        "flashinfer": "0.7.0.post1",
+        "torch": "2.13.0+cu130",
+        "device": "NVIDIA B200",
+        "hidden_size": 4096,
+        "intermediate_size": 2048,
+        "global_experts": 256,
+        "local_experts": 32,
+        "global_topk": 6,
+        "shared_experts": 1,
+        "weight_format": "MXFP4",
+        "activation_format": "MXFP8",
+        "requested_moe_backend": "auto",
+        "quant_config": "DeepseekV4FP8Config",
+        "quant_method": "Mxfp4MoEMethod",
+        "moe_backend": "FLASHINFER_TRTLLM_MXFP4_MXFP8",
+        "expert_class": "TrtLlmMxfp4ExpertsModular",
+        "parallel": {
+          "tp_size": 1,
+          "pcp_size": 1,
+          "dp_size": 8,
+          "ep_size": 8,
+          "tp_rank": 0,
+          "pcp_rank": 0,
+          "dp_rank": 0,
+          "ep_rank": 0,
+          "sp_size": 1,
+          "use_ep": true,
+          "all2all_backend": "allgather_reducescatter",
+          "enable_eplb": false
+        },
+        "explicit_fused_backends": [
+          {
+            "backend": "deep_gemm_mega_moe",
+            "scope": "native DeepseekV4MegaMoEExperts with EP"
+          },
+          {
+            "backend": "flashinfer_moe_ep_cutedsl",
+            "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+            "transport": "passthrough"
+          },
+          {
+            "backend": "flashinfer_moe_ep_mega_deep_gemm",
+            "scope": "FlashInfer MoE-EP, owns dispatch and combine",
+            "transport": "passthrough"
+          }
+        ],
+        "rank_offset_check": {
+          "ranks": [
+            0,
+            1
+          ],
+          "shifted_ids_match": true,
+          "partial_sum_relative_l2": 0.002262623980641365
+        }
+      },
+      "rows": [
+        {
+          "tokens_at_experts": 1,
+          "distribution": "balanced",
+          "histogram": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantize_us": 6.688000168651342,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 22.95999974012375,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 2.33600000000024,
+          "weighted_finalize_trace_us": 3.3600000000001273,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 7.8400000000001455
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 7.328000000000429
+          }
+        },
+        {
+          "tokens_at_experts": 1,
+          "distribution": "skewed",
+          "histogram": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantize_us": 5.95200015231967,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 22.71999977529049,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 2.2719999999999345,
+          "weighted_finalize_trace_us": 3.3600000000001273,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 7.775000000000091
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 7.232000000000198
+          }
+        },
+        {
+          "tokens_at_experts": 16,
+          "distribution": "balanced",
+          "histogram": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantize_us": 5.95200015231967,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 54.06400002539158,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.096000000000004,
+          "weighted_finalize_trace_us": 7.104000000000042,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 28.767000000000053
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 16.736000000000047
+          }
+        },
+        {
+          "tokens_at_experts": 16,
+          "distribution": "skewed",
+          "histogram": [
+            16,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantize_us": 5.632000043988228,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 53.968001157045364,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 4.096000000000004,
+          "weighted_finalize_trace_us": 7.232000000000085,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 29.216000000000008
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 17.216000000000008
+          }
+        },
+        {
+          "tokens_at_experts": 64,
+          "distribution": "balanced",
+          "histogram": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "quantize_us": 5.760000087320805,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 83.91999825835228,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 3.8079999999999927,
+          "weighted_finalize_trace_us": 7.934999999999945,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 49.02200000000005
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 26.655000000000086
+          }
+        },
+        {
+          "tokens_at_experts": 64,
+          "distribution": "skewed",
+          "histogram": [
+            64,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "quantize_us": 5.696000065654516,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 92.16000139713287,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 3.808999999999969,
+          "weighted_finalize_trace_us": 7.456000000000017,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 53.82499999999993
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 29.537000000000035
+          }
+        },
+        {
+          "tokens_at_experts": 256,
+          "distribution": "balanced",
+          "histogram": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "quantize_us": 7.327999919652939,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 112.04800009727478,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.119999999999891,
+          "weighted_finalize_trace_us": 9.791999999999916,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 67.51999999999998
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 30.367999999999938
+          }
+        },
+        {
+          "tokens_at_experts": 256,
+          "distribution": "skewed",
+          "histogram": [
+            256,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "quantize_us": 7.264000130817294,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 129.34400141239166,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.310999999999979,
+          "weighted_finalize_trace_us": 7.807000000000016,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+            "trace_us": 82.36000000000001
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x32x256u2_s3_et128x32_m128x32x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 36.18799999999999
+          }
+        },
+        {
+          "tokens_at_experts": 1024,
+          "distribution": "balanced",
+          "histogram": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "quantize_us": 8.832000195980072,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 218.51199865341187,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.087999999999965,
+          "weighted_finalize_trace_us": 11.93500000000006,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 164.57000000000005
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 52.447
+          }
+        },
+        {
+          "tokens_at_experts": 1024,
+          "distribution": "skewed",
+          "histogram": [
+            1024,
+            34,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          "quantize_us": 9.119999594986439,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 250.68800151348114,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 5.088000000000022,
+          "weighted_finalize_trace_us": 11.936000000000035,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 193.59800000000007
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 57.535999999999945
+          }
+        },
+        {
+          "tokens_at_experts": 4096,
+          "distribution": "balanced",
+          "histogram": [
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256
+          ],
+          "quantize_us": 14.240000396966934,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 299.344003200531,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 6.942999999999984,
+          "weighted_finalize_trace_us": 26.206000000000017,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 201.04500000000007
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 82.65099999999995
+          }
+        },
+        {
+          "tokens_at_experts": 4096,
+          "distribution": "skewed",
+          "histogram": [
+            4096,
+            133,
+            133,
+            133,
+            133,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132,
+            132
+          ],
+          "quantize_us": 14.73599998280406,
+          "quantize_protocol": "cuda_graph",
+          "routed_experts_us": 260.0480020046234,
+          "routed_experts_protocol": "cuda_graph",
+          "expert_preparation_trace_us": 7.263999999999896,
+          "weighted_finalize_trace_us": 26.814999999999827,
+          "w13": {
+            "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+            "trace_us": 163.89599999999996
+          },
+          "w2": {
+            "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+            "trace_us": 76.60500000000002
+          }
+        }
+      ]
+    }
+  ],
+  "ep8": {
+    "prepare_finalize": "MoEPrepareAndFinalizeNaiveDPEPModular",
+    "cases": [
+      {
+        "input_tokens_per_rank": 8,
+        "max_rank_median_distributed_us": 166.57599806785583,
+        "max_rank_median_local_us": 95.23200243711472,
+        "median_rank_dispatch_us": 47.455999068915844,
+        "median_rank_combine_us": 28.7279998883605,
+        "ranks": [
+          {
+            "rank": 0,
+            "local_assignments": 64,
+            "distributed_us": 165.6159982085228,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 85.10399982333183,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 52.94400081038475,
+            "combine_us": 28.76799926161766,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 48.95999999999992
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.663999999999987
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "local_assignments": 64,
+            "distributed_us": 166.57599806785583,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 84.46400240063667,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 49.18399825692177,
+            "combine_us": 32.68799930810928,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 47.936000000000035
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.503999999999905
+              }
+            }
+          },
+          {
+            "rank": 2,
+            "local_assignments": 64,
+            "distributed_us": 160.67200154066086,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 95.23200243711472,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 39.824001491069794,
+            "combine_us": 28.672000393271446,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 48.60799999999995
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.663999999999987
+              }
+            }
+          },
+          {
+            "rank": 3,
+            "local_assignments": 64,
+            "distributed_us": 164.5760014653206,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 86.5120030939579,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 49.95200037956238,
+            "combine_us": 28.656000271439552,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 48.92800000000011
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.47199999999998
+              }
+            }
+          },
+          {
+            "rank": 4,
+            "local_assignments": 32,
+            "distributed_us": 165.42399674654007,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 85.21600067615509,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 51.13600008189678,
+            "combine_us": 30.608000233769417,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 49.25
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.698000000000093
+              }
+            }
+          },
+          {
+            "rank": 5,
+            "local_assignments": 32,
+            "distributed_us": 163.02400082349777,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 92.22400188446045,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 45.72799988090992,
+            "combine_us": 28.384000062942505,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 48.736000000000104
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.279999999999973
+              }
+            }
+          },
+          {
+            "rank": 6,
+            "local_assignments": 32,
+            "distributed_us": 162.1440052986145,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 92.68799796700478,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 45.60000076889992,
+            "combine_us": 28.68800051510334,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 49.02300000000014
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 24.95900000000006
+              }
+            }
+          },
+          {
+            "rank": 7,
+            "local_assignments": 32,
+            "distributed_us": 162.3999997973442,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 94.83199939131737,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 44.784000143408775,
+            "combine_us": 28.880000114440918,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_dynB_sm100f",
+                "trace_us": 49.82400000000007
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x8x512u2_s3_et128x8_m128x8x32_c1x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 25.50299999999993
+              }
+            }
+          }
+        ]
+      },
+      {
+        "input_tokens_per_rank": 128,
+        "max_rank_median_distributed_us": 372.5440055131912,
+        "max_rank_median_local_us": 260.22399961948395,
+        "median_rank_dispatch_us": 58.49600024521351,
+        "median_rank_combine_us": 56.81600049138069,
+        "ranks": [
+          {
+            "rank": 0,
+            "local_assignments": 768,
+            "distributed_us": 368.1119978427887,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 245.80799788236618,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 59.47200022637844,
+            "combine_us": 57.34400078654289,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 192.48000000000002
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 49.75999999999976
+              }
+            }
+          },
+          {
+            "rank": 1,
+            "local_assignments": 768,
+            "distributed_us": 369.9840009212494,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 243.95199865102768,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 63.02399933338165,
+            "combine_us": 54.99199964106083,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 186.68600000000015
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 48.57600000000002
+              }
+            }
+          },
+          {
+            "rank": 2,
+            "local_assignments": 768,
+            "distributed_us": 364.3040060997009,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 260.22399961948395,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 53.74399945139885,
+            "combine_us": 56.28800019621849,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 186.27199999999993
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 48.766999999999825
+              }
+            }
+          },
+          {
+            "rank": 3,
+            "local_assignments": 768,
+            "distributed_us": 367.7919954061508,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 255.95200061798096,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 60.22400036454201,
+            "combine_us": 53.408000618219376,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 188.76700000000028
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 49.37599999999975
+              }
+            }
+          },
+          {
+            "rank": 4,
+            "local_assignments": 768,
+            "distributed_us": 372.5440055131912,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 243.9199984073639,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 63.66400048136711,
+            "combine_us": 59.39200147986412,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 183.61699999999973
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 47.615999999999985
+              }
+            }
+          },
+          {
+            "rank": 5,
+            "local_assignments": 768,
+            "distributed_us": 367.8719997406006,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 255.92000782489777,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 51.90400034189224,
+            "combine_us": 55.32800033688545,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 186.23900000000003
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 49.08699999999999
+              }
+            }
+          },
+          {
+            "rank": 6,
+            "local_assignments": 768,
+            "distributed_us": 366.2559986114502,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 253.55200469493866,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 54.19200100004673,
+            "combine_us": 59.37600135803223,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 185.59900000000016
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 50.75199999999995
+              }
+            }
+          },
+          {
+            "rank": 7,
+            "local_assignments": 768,
+            "distributed_us": 367.5519973039627,
+            "distributed_protocol": "cuda_graph",
+            "matched_local_us": 251.8559992313385,
+            "matched_local_protocol": "cuda_graph",
+            "dispatch_us": 57.520000264048576,
+            "combine_us": 57.34400078654289,
+            "local_w13_w2_cuda_trace": {
+              "w13": {
+                "kernel": "bmm_MxE4m3_MxE2m1MxE4m3_Fp32_Ab32_Bb32_Cb32_t128x192x256u2_s3_et128x32_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_tma_ldgstsSf_rgTma_clmp_swiGlu_lbW8_lsfbW4_dynB_sm100f",
+                "trace_us": 186.23699999999963
+              },
+              "w2": {
+                "kernel": "bmm_Bfloat16_MxE2m1MxE4m3_Fp32_Ab32_Bb32_t128x192x256u2_s3_et128x64_m256x192x32_c2x1x1_rM_TN_transOut_schPd2x1x2x3_biasFp32M_bN_rgTma_clmp_dynB_sm100f",
+                "trace_us": 47.45499999999993
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "raw_sha256": {
+    "audit.json": "261506e1dbc874c5fe638b2940c7323afec49768cbb4552fdbb6cb29756557bc",
+    "local_all.json.gz": "883905f2208a654a804b1c5376384d7ef2879d56e584ed1658b382a442e17be0",
+    "ep8_rank_0.json.gz": "8e8c9d5331066b1441f42cb6c1b369295dd92ddc4593107f38f8ce6350ee6df3",
+    "ep8_rank_1.json.gz": "6fc663c759fc1e80df376a0d01e7abb4fae1c2e5a0e34554c42a67780e93d098",
+    "ep8_rank_2.json.gz": "006ff4612cce450bc60f638ec9365786c3238c0bcf09ed9aa77050f26d401f59",
+    "ep8_rank_3.json.gz": "11d0e0e5430e3f442d980cecdbb3c51b93b45576679d8f7f41b1f836af09b95a",
+    "ep8_rank_4.json.gz": "787f15b4478db142da1ae6e9b9947048004d78128176f000f984b2877fca4c90",
+    "ep8_rank_5.json.gz": "39998e62ff34ece00ca97fb2feb9f2354c66809f9830a735053effc888394749",
+    "ep8_rank_6.json.gz": "a24f685c4324f4adb7f07a3c8936c00986bdbc7c6bb5bc752b56cc745e1faa57",
+    "ep8_rank_7.json.gz": "3f46eff00d1682e3f793d335aa8b2b0a47cddcbf7e17efd9dcba3d267b3369d1"
+  }
+}

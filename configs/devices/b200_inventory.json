@@ -1,0 +1,8 @@
+{
+  "name": "NVIDIA B200",
+  "uuid": "GPU-6c73cf23-7823-89b2-6935-606cdcacd19a",
+  "compute_capability": "10.0",
+  "memory_mib": "183359",
+  "driver": "595.71.05",
+  "pci_bus": "00000000:5F:00.0"
+}

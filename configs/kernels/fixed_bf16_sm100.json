@@ -1,0 +1,12 @@
+{
+  "template": "fixed_bf16_sm100",
+  "architecture": "sm100a",
+  "precision": "bf16",
+  "tile": [128, 64, 64],
+  "mma_instruction_k": 16,
+  "ring_stages": 2,
+  "cluster_shape": [1, 1, 1],
+  "split_k": 1,
+  "layout": "pointer_array",
+  "schedule": ["direct", "static_strided"]
+}

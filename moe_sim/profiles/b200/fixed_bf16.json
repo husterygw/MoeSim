@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "scope": {
+    "template": "fixed_bf16_sm100",
+    "precision": "bf16",
+    "layout": "pointer_array",
+    "status": "diagnostic_b200"
+  },
+  "device": {
+    "name": "NVIDIA B200",
+    "sku": "b200",
+    "architecture": "sm100a",
+    "sm_count": 148,
+    "l2_bytes": 132644864,
+    "bf16_flops_per_s": 2250000000000000,
+    "hbm_bytes_per_s": 7700000000000
+  },
+  "memory": {
+    "bandwidth": {
+      "l2": {
+        "blocks": [
+          0,
+          1,
+          32,
+          148,
+          444
+        ],
+        "bytes_per_us": [
+          0,
+          56545.29767040553,
+          1847711.013215859,
+          8508182.456140352,
+          18209001.251564458
+        ]
+      },
+      "hbm": {
+        "blocks": [
+          0,
+          1,
+          32,
+          148,
+          444
+        ],
+        "bytes_per_us": [
+          0,
+          52910.41915719158,
+          1698356.6330920686,
+          6513948.499515972,
+          7423774.051191527
+        ]
+      }
+    },
+    "tma_ready_us": {
+      "l2": 0.385625,
+      "hbm": 0.8008517450556025
+    },
+    "cache_miss": {
+      "ratios": [
+        0,
+        0.2501235177865613,
+        0.4998764822134387,
+        0.75,
+        1.0001235177865613,
+        1.2498764822134387,
+        1.9998764822134387,
+        3.0
+      ],
+      "fractions": [
+        0,
+        0.0,
+        0.000617741536940944,
+        0.5598752470355731,
+        0.9779991817957268,
+        0.9786447524458939,
+        1,
+        1
+      ]
+    }
+  },
+  "template_resources": {
+    "threads": 128,
+    "tmem_columns": 64,
+    "resident_ctas": 1,
+    "smem_bytes": 49280,
+    "registers_per_thread": 40
+  },
+  "evidence": {
+    "device": {
+      "path": "data/profiles/b200/v1/device.json",
+      "sha256": "31bd35602d4031b10e3bdb0766b4d9c606793fb9204d1bbd8930635b9fb13a02"
+    },
+    "memory": {
+      "path": "data/profiles/b200/v1/primitives/memory.json",
+      "sha256": "369898d791e59385e759f375430b753cf13ea8cfc0c722a67b48b90a6211510c"
+    },
+    "fixed": {
+      "path": "data/profiles/b200/v1/operators/gemm/bf16_fixed.json",
+      "sha256": "ee57697981043c00337f19be89debca55c0c4a5eb427527ebe33ab3f9c612a47"
+    },
+    "calibration": {
+      "file": "fixed_primitive.jsonl",
+      "sha256": "e3291bcce15e88b2a1441ef3ad39afb0b82a5e7b0deb4454b4bddecd73264545",
+      "samples": 250,
+      "uses": [
+        "idle",
+        "indexed",
+        "lookup",
+        "mma",
+        "copy",
+        "output",
+        "fixed ring"
+      ],
+      "ring_train_subset": [
+        "ring-1-1-384-384-hot",
+        "ring-1-1-384-384-cold",
+        "ring-1-1-384-1536-hot",
+        "ring-1-1-384-1536-cold",
+        "ring-1-128-384-384-hot",
+        "ring-1-128-384-384-cold",
+        "ring-1-128-384-1536-hot",
+        "ring-1-128-384-1536-cold",
+        "ring-8-1-384-384-hot",
+        "ring-8-1-384-384-cold",
+        "ring-8-1-384-1536-hot",
+        "ring-8-1-384-1536-cold",
+        "ring-8-128-384-384-hot",
+        "ring-8-128-384-384-cold",
+        "ring-8-128-384-1536-hot",
+        "ring-8-128-384-1536-cold",
+        "wide-8-3-704-3200-hot",
+        "wide-8-3-704-3200-cold",
+        "wide-8-3-1920-1024-hot",
+        "wide-8-3-1920-1024-cold",
+        "wide-8-97-704-3200-hot",
+        "wide-8-97-704-3200-cold",
+        "wide-8-97-1920-1024-hot",
+        "wide-8-97-1920-1024-cold",
+        "wide-64-3-704-3200-hot",
+        "wide-64-3-704-3200-cold",
+        "wide-64-3-1920-1024-hot",
+        "wide-64-3-1920-1024-cold"
+      ],
+      "cta_setup_split": "fixed partition of the MMA-only intercept; not independently identified",
+      "mma_issue": "nominal per-SM BF16 lower bound; MMA-only slope includes wait and barriers"
+    },
+    "activation": {
+      "file": "swiglu.jsonl",
+      "sha256": "478e04f7dc9d078330691685c52ddaad4680cecd540bbe8cca40b7ac2dfb3ef8",
+      "samples": 21,
+      "entry": "torch.ops._C.silu_and_mul"
+    }
+  },
+  "fixed": {
+    "launch_us": 3.248,
+    "cold_protocol_us": 6.019,
+    "task_us": 0.3836015625,
+    "lookup_level_us": 0.15133333333333338,
+    "cta_setup_us": 1.2239500000000003,
+    "mma_issue_us": 0.06897299911111111,
+    "mma_sync_us": 0.20952700088888887,
+    "epilogue_us": 1.3220500000000002,
+    "output_bytes_per_us_per_cta": 81280.0,
+    "tma_latency_us": 0.539025,
+    "tma_dram_extra_us": 0.36522674505560254
+  },
+  "activation": {
+    "launch_us": 2.519999979995191,
+    "elements_per_us": 952901.7205462105
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "wide": {
+    "count": 80,
+    "p50_pct": 3.008085837395358,
+    "p90_pct": 12.153115683061284,
+    "median_signed_pct": 0.04651886258543736,
+    "pmax_pct": 17.38339280359824,
+    "median_absolute_us": 22.95403620762309,
+    "p90_absolute_us": 82.83832434581878
+  },
+  "m64": {
+    "count": 32,
+    "p50_pct": 8.89519449317001,
+    "p90_pct": 26.24689307596333,
+    "median_signed_pct": 8.89519449317001,
+    "pmax_pct": 27.901308379204217,
+    "median_absolute_us": 21.301097486200106,
+    "p90_absolute_us": 122.18571925689469
+  },
+  "frozen_profile_sha256": "f03e58f0fcc08f4620ab83fddf1b7a299b45dbf8238862e786ecc61fa92da563"
+}
