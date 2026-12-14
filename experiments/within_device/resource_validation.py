@@ -6,8 +6,8 @@ from statistics import median
 
 import numpy as np
 
-from moe_sim.calibration import read_rows
-from moe_sim.microarch import default_profile, file_digest
+from moe_sim.calibration import evidence_digest, panels, read_rows
+from moe_sim.microarch import default_profile
 from moe_sim.resources import profile_for
 
 FIXED = Path("datasets/raw/b200/fixed_grouped")
@@ -42,11 +42,11 @@ def manifest():
         Path("datasets/raw/b200/production/calibration/compact/compact_primitive_bf16.jsonl"),
         Path("datasets/raw/b200/production/validation/blind/compact_reserve_bf16.jsonl"),
         default_profile().with_name("resource_bf16.json").relative_to(Path.cwd()),
-        *sorted(RAW.glob("*.jsonl")),
+        *panels(RAW, "*.jsonl"),
     ]
     return dict(
         splits=list(SPLITS),
-        files={str(p): file_digest(p) for p in paths},
+        files={str(p): evidence_digest(p) for p in paths},
         gates={"fixed_reserve": [5, 10], "worker_reserve": [10, 20]},
     )
 

@@ -1,21 +1,36 @@
 {
   "mode": "ported",
   "inputs_sha256": "02aee729e1cea73caafbdbd3b2fd1e7d22d79775a1d6b7ac79f159bb498ea123",
-  "sources_sha256": "b601f33bc6adbfcf3feccdb7febf1359f22009bf79f229ee9df69a1664b807ec",
+  "sources_sha256": "35dbb66a8f644785ed7b202c0d54bcfde729725c6f68cdaf958e4e51ffc26b1e",
   "files": {
-    "moe_sim/migration/resources.py": "8a5aa8589150d9b99fb46a1dcc1b540af62559e063a86614fc6f9fb660f1c918",
-    "moe_sim/migration/ported.py": "af7a55bb382f635c5488e53c0064a16cc33fd3f5b5eaa228e48f1082f84bf562",
-    "experiments/cross_device/ported.py": "d3eeb1bbdfd6a628e4a1d78d8cfe58f33bbed461350e142194ac06767308070e",
+    "moe_sim/migration/resources.py": "f6909522e5fd70946716bd2afedf1148dab391fbfd8ca1231f78cf0899e3c928",
+    "moe_sim/migration/ported.py": "4fa9397b599867555ab88da4780fb5c20a2686c8a96b7e5c059fa63ac1bd6433",
+    "experiments/cross_device/ported.py": "2c9808fb46c475761d9700f6d0d1a90d247201f22f03d1e27ad1c5917a54481f",
     "experiments/cross_device/snapshots.py": "f29b7ea29ca6380d3d75afc17f4e27b183a979c3d46d2d590a6d5ab3f0bad78f",
     "configs/devices/b200.json": "e7ba0c57c012d0ea47640adc21c7f2852e2254e295a019533342b39c13a8873e",
     "configs/devices/b300_148.json": "6876b8bc630ad2c84aa20d5095053e5b14b5a47a218ee60e01348c0af22b3131",
     "configs/devices/b300_160.json": "ed4e9a0d9217e5350365b7b0aed4cf049d70503867f5b4d1039827e9419aad5c",
     "configs/devices/dv100p.json": "49b09171e456f2c9bdfbfcad356a921b322e6ca509e49c67c9f5bd21450ff9c8",
     "configs/devices/dv105.json": "94cac7a1c522a87ef2d25ae99f5736fad8213ef6544906247892296ffa00339f",
-    "datasets/splits/resource.json": "da7039999b9f679d3dd1e7f8f2842e35ef4124792d7409fbd27a11b54c3b3e62",
-    "datasets/splits/tiles.json": "c030524aae57ae0077317d429f9daabe1688ccd958057603850ee4dcdf60c475"
+    "moe_sim/profiles/b200/auxiliary.json": "2a8c12fec875be0a72745ab1d3c66388fb4c39d3f3213b8b1502463226f076a1",
+    "moe_sim/profiles/b200/flow.json": "f5f00c48a57cd12399dcd1a0b51f86dbe3ab8b4d295947de08fd53ef0b8ba31c",
+    "moe_sim/profiles/b200/low_precision.json": "3ff5f6516f688436d12498eb198ffd6a4290dc07f2c91cae92635f56b7d3dd14",
+    "moe_sim/profiles/b200/residency.json": "984772417705c68482acba1b164fcef6b539618dc6aa468fefdaa0c27197746e",
+    "moe_sim/profiles/b200/resource_bf16.json": "23b1a92600833a6f441a9b0630d6142be0787f85a81913de136aa666ad5b5690",
+    "moe_sim/profiles/b200/signatures.json": "bd48d164a6b03a56fc587187aab875709a1dca7b6741d54bc230ae684591ddf4",
+    "moe_sim/profiles/b200/tiles.json": "57fb460f746f9f6d82ade8575a3709979e134889cdbf2caaa937b403c6dbfbc4",
+    "moe_sim/profiles/b200/transactions.json": "ef959f7f723613c70ea186ac4bbd60a941b627c57737dbc4c4eef396769be5e2",
+    "moe_sim/profiles/__init__.py": "1f9441be2e9df3e81618dc559990c3d93b818165fdffc1b4c208f608f4d66dec",
+    "moe_sim/engine/auxiliary.py": "e8a5c5854ba14bd21d92fa6e42cce94ed1459964056ddd071630813eca9cac0b",
+    "moe_sim/engine/precision.py": "419c0f64ae9dd41ed1143fa6900ce20e6cd693094cbcae5e01dcdd8d4e9d1dde",
+    "moe_sim/engine/flow.py": "9d669ed9751ba276a12da22f17f1a5c95ebb60dbaa4a711ef124b36d518a496e",
+    "moe_sim/engine/tiles.py": "5435d2af2df6037c6d177b0c6c941859c40e8f4da496d87384037aa20a7dd831",
+    "moe_sim/lowering/auxiliary.py": "38a5f90448050fd4f57cf5a6d638595c4e8a1371e9a1009e4eb25a016ebfcb4d",
+    "moe_sim/lowering/demand.py": "af74c1424fdb1829b2c23db09a7e309b35589cb28cb6392e15c84a96838038c5",
+    "moe_sim/lowering/precision.py": "2c219abd4479f60dfc541ad4728084abf4ad8f3f7ec0f4bfcc074b172eeb028d",
+    "datasets/splits/evidence.json": "2d8944b794024e4447a17020a9db533f33e51c5faab202914bade5dd86a9ba80"
   },
   "records": 5535,
   "target_timings_used": false,
-  "predictions_sha256": "6d5e430b87a4a59aede60d8541114fb3c9899c47e9dd0cdb152587f16320b5dd"
+  "predictions_sha256": "02068dbd7040f2070822f6c5ccb44fabab72da870d35a5f4720945f116ca792b"
 }

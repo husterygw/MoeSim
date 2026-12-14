@@ -9,16 +9,6 @@ from moe_sim.microarch import bandwidth, interpolated
 WEIGHT_BYTES = {"bf16": 2, "fp8": 1, "fp8_block": 1, "nvfp4": 0.5}
 DENSE_RATE_FACTOR = {"bf16": 1, "fp8": 2, "fp8_block": 2, "nvfp4": 4}
 MXFP4 = "mxfp4_mxfp8"
-RESOURCE_ORDER = ("tensor", "l2", "hbm", "pipeline")
-
-
-def graph_adjustment(profile, edge, shorter):
-    if "handoff" in edge:
-        handoff = profile["graph_handoffs"][edge["handoff"]]
-        if "lookahead_us" in handoff:
-            return -min(handoff["lookahead_us"], shorter)
-        return -handoff["shorter_overlap_fraction"] * shorter
-    return edge.get("gap_us", 0.0) - edge.get("shorter_overlap_fraction", 0.0) * shorter
 
 
 def weight_bytes(precision, n, k):
@@ -193,44 +183,6 @@ def projection_demand(case, hist, stage, resources, locality):
         "estimated_hbm_weight_bytes": hbm_bytes,
         "resident_weight_working_set_bytes": working_set,
     }
-
-
-def aux_demand(case, hist, stage, resources):
-    t, h, i, e = (case[key] for key in ("num_tokens", "hidden_size", "inter_size", "num_experts"))
-    assigned = sum(hist)
-    precision = case["precision"]
-    traffic = {
-        "routing": 4 * t * e + 8 * assigned,
-        "routing_workspace": 4 * (e + assigned),
-        "input_quantization": 2 * t * h + activation_bytes(precision, t, h),
-        "intermediate_quantization": 2 * assigned * i + activation_bytes(precision, assigned, i),
-        "activation": 6 * assigned * i,
-        "activation_and_quantization": 4 * assigned * i + activation_bytes(precision, assigned, i),
-        "weighted_combine": 2 * (assigned + t) * h + 8 * assigned,
-    }[stage.kind]
-    if precision == MXFP4 and stage.kind == "routing":
-        traffic = 8 * t * case["topk"] + 8 * assigned + 4 * case["global_num_experts"]
-    return (traffic / (resources["device"]["hbm_bytes_per_s"] / 1e6),)
-
-
-def model_key(case, stage):
-    if case["precision"] == MXFP4:
-        return shared_key(case, stage)
-    if stage.tile:
-        precision = case["precision"]
-        if precision == "nvfp4" and stage.kind == "w13" and stage.tile[0] > 128:
-            return f"{precision}/w13/{stage.scheduling}/wide_m_tile"
-        return f"{precision}/{stage.kind}/{stage.scheduling}"
-    precision = (
-        "shared"
-        if stage.kind in ("routing", "routing_workspace", "weighted_combine")
-        else case["precision"]
-    )
-    return f"{precision}/{stage.kind}/{stage.symbol}"
-
-
-def shared_key(case, stage):
-    return f"{case['precision']}/{stage.kind}"
 
 
 def check_local_workload(case, histograms):

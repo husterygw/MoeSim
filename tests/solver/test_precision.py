@@ -4,19 +4,19 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.within_device.precision_design import DTYPES, MANIFEST, MX, RAW, REPORT
-from experiments.within_device.precision_extension import (
-    FRESH,
-    check_extension,
-    extension,
-)
-from experiments.within_device.precision_profile import audit, closed_form, create, spec
-from experiments.within_device.precision_validation import check
+from experiments.within_device.datasets import FRESH, archive_rows
+from experiments.within_device.precision_design import DTYPES, MX, RAW, REPORT
+from experiments.within_device.precision_profile import audit, closed_form, spec
 from moe_sim.calibration import read_rows
 from moe_sim.cli import parser
 from moe_sim.diagnostics import dispatch
-from moe_sim.engine.precision import load_profile, reserve
-from moe_sim.engine.precision_catalog import extended_profile, replay
+from moe_sim.engine.flow import reserve
+from moe_sim.engine.tiles import predict
+from moe_sim.profiles import low_profiles, production_profile
+
+
+def replay(request):
+    return predict(request, *low_profiles())
 
 
 def example(p):
@@ -102,34 +102,15 @@ def test_closed_form_matches_credit_ring(fp4):
 
 
 def test_profile_and_counter_evidence():
-    assert create() == load_profile()
-    assert len(audit(load_profile())) == 16
-    assert len(extension()[1]) == 10
+    assert len(audit(production_profile())) == 16
     request = next(spec(r) for r in read_rows(FRESH) if "splitK2" in spec(r)["kernel_names"][0][1])
-    assert replay(request, load_profile())["status"] == "unsupported"
-    w = replay(request, extended_profile())["routes"][0]["stages"][1]
+    w = replay(request)["routes"][0]["stages"][1]
     assert sum(w["k_steps_by_partner"]) == w["k"] // 256
     assert max(w["k_steps_by_partner"]) == w["steps"]
 
 
-def test_seal_and_coverage(tmp_path):
-    check_extension()
-    manifest = json.loads(MANIFEST.read_text())
-    manifest["limits"]["fp8"][1] += 1
-    altered = tmp_path / "altered.json"
-    altered.write_text(json.dumps(manifest))
-    with pytest.raises(ValueError, match="frozen"):
-        check(altered)
-    from experiments.within_device.precision_report import archive_rows
-
+def test_coverage_and_alignment():
     assert sum(1 for _ in archive_rows()) == 3807
-
-
-def test_verified_alignment_and_unchanged_frozen_results():
-    from experiments.within_device.precision_alignment import verify_alignment
-    from experiments.within_device.precision_report import archive_rows
-
-    assert verify_alignment()["matches"] == 432
     row = next(r for r in archive_rows() if r["case"]["inter_size"] == 704)
     request = spec(row)
     assert replay(request)["time_us"] > 0
@@ -137,7 +118,7 @@ def test_verified_alignment_and_unchanged_frozen_results():
     assert replay(request)["status"] == "unsupported"
 
 
-def test_r09_to_r12_controls():
+def test_projection_controls():
     from experiments.within_device.precision_evidence import evidence
 
     report = evidence()

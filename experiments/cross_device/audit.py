@@ -118,32 +118,28 @@ def audit():
                 "graph",
                 ["worker." + k for k in ("routing_us", "combine_us", "overlap_us")],
             )
-    for p, policy in source["base"]["precision"].items():
+    for p in source["base"]["precision"]:
         for key in source["flow"]["rates"][p]:
             unit = {"startup_us": "us", "mask_us": "us/empty-row-step"}.get(key, "ratio")
-            rule = (
-                "superseded by tiles.mask_us"
-                if p == "nvfp4" and key == "mask_us"
-                else "conditional composite"
-            )
+            rule = "conditional composite"
             add("flow", unit, rule, p, [f"rates.{p}.{key}"])
-        prefix = f"precision.{p}."
-        for field, unit in (("start_us", "us"), ("per_unit", "ratio")):
-            add(
-                "base",
-                unit,
-                "conditional composite; reevaluate payload at target HBM rate",
-                p,
-                [prefix + "auxiliary." + k + "." + field for k in policy["auxiliary"]],
-            )
-        for edge, values in policy["edges"].items():
-            for k in values:
-                if k == "primitive_observations":
-                    continue
-                path = (
-                    "graph_handoffs." + values[k] if k == "handoff" else prefix + "edges." + edge + "." + k
-                )
-                add("base", "us" if k == "gap_us" else "ratio", "conditional overlap or gap", p, [path])
+    aux = source["base"]["auxiliary_model"]
+    for group, unit, rule in (
+        ("rates_per_sm", "ops/us/SM", "inherited per-SM service or explicit relative rate; exp2 is fused"),
+        ("per_sm_us", "us/item/SM", "rebuild per-SM work and preserve dependency cost"),
+        ("setup_us", "us", "conditional Graph overhead"),
+    ):
+        add("auxiliary", unit, rule, "shared", [group + "." + k for k in aux[group]])
+    add("auxiliary", "ratio", "recompute from target HBM", "streaming", ["stream_factor"])
+    add("auxiliary", "ratio", "conditional overlap", "dispatch", ["overlap"])
+    add("base", "ratio", "conditional overlap", "local MX", ["mx_overlap"])
+    add(
+        "base",
+        "us, ratio",
+        "outside measured boundary",
+        "MX input",
+        ["mx_input.start_us", "mx_input.per_unit"],
+    )
     add("flow", "us/B", "conditional composite", "accumulator", ["drain_us_per_byte"])
     add("tiles", "K elements", "conditional saturation", "nvfp4", ["mask_span_k"])
     add("tiles", "us/empty-row-step", "conditional composite", "nvfp4", ["mask_us"])
@@ -151,7 +147,8 @@ def audit():
         "files": {
             "fixed": "residency + transactions + resource_bf16",
             "worker": "resource_bf16",
-            "base": "low_precision + observed signatures",
+            "base": "resource_bf16 + low_precision + signatures",
+            "auxiliary": "auxiliary",
             "flow": "flow",
             "tiles": "tiles",
         },

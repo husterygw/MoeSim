@@ -9,7 +9,7 @@ from moe_sim import engine, fast
 from moe_sim.cli import parser
 from moe_sim.diagnostics import dispatch
 from moe_sim.engine import tiles
-from moe_sim.engine.precision_catalog import replay
+from moe_sim.engine.precision import lower
 from moe_sim.lowering import fixed, fixture
 from moe_sim.migration import ported
 from moe_sim.resources import profile_for
@@ -116,7 +116,7 @@ def test_all_low_routes(native, path):
     q = json.loads(path.read_text())
     src = ported.sources()
     base, prior, model = (src[k] for k in ("base", "flow", "tiles"))
-    assert native.low.replay(q, base, trace=True) == replay(q, base, trace=True)
+    assert native.low.lower(q, base) == lower(q, base)
     expected = tiles.predict(q, base, prior, model, trace=True)
     assert expected["time_us"] is not None
     assert native.low.predict(q, base, prior, model, trace=True) == expected
@@ -138,7 +138,7 @@ def test_same_shape_recomputes_route_and_rechecks_catalog(native):
     assert original["time_us"] != changed["time_us"]
     profile = json.loads(json.dumps(src["base"]))
     profile["precision"]["fp8"]["catalog"]["w13"] = []
-    assert native.low.replay(spec, profile)["status"] == "unsupported"
+    assert native.low.lower(spec, profile)["status"] == "unsupported"
 
 
 def test_predict_native_metadata_and_reference_isolation(native, tmp_path):

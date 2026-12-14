@@ -1,0 +1,27 @@
+{
+  "holdout_design": "325e34ba4194d9158ad69439e5100481d3314f33e1d96bc4138154acc68cca19",
+  "ceilings": {
+    "fp8": [
+      10,
+      20
+    ],
+    "fp8_block": [
+      10,
+      20
+    ],
+    "nvfp4": [
+      10,
+      20
+    ],
+    "mxfp4_mxfp8": [
+      15,
+      30
+    ]
+  },
+  "profile_parameter_target": 33,
+  "files": {
+    "datasets/raw/b200/auxiliary/services.jsonl": "7c91800b920605049c6fd9fb34e7d3cba4b8a79dd30fdf94ae6e7a22946803a2",
+    "datasets/raw/b200/auxiliary/holdout.jsonl": "a4c582fffd7a2341213ee04f7d6a8463f4a882b66f3f90e38bff37fbb391a5d0"
+  },
+  "calibration_sha256": "2a8c12fec875be0a72745ab1d3c66388fb4c39d3f3213b8b1502463226f076a1"
+}

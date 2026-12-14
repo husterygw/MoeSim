@@ -4,7 +4,7 @@ from functools import lru_cache
 from math import ceil
 from types import SimpleNamespace
 
-from moe_sim.engine import flow, precision, precision_catalog, tiles
+from moe_sim.engine import flow, precision, tiles
 from moe_sim.lowering import precision as lowering
 
 from . import _native
@@ -23,25 +23,12 @@ stages_for = bind(
     lowering.stages_for, lower_kernels=lambda names, boundary: symbols(tuple(names), boundary)
 )
 
-_replay = bind(
-    precision.replay,
+lower = bind(
+    precision.lower,
     stages_for=stages_for,
-    reserve=_native.reserve,
     projection=projection_work,
     locality_for=locality,
 )
-# Ported compact output never exposes intermediate profile hashes. The
-# source profile set has already been verified together by sources().
-_compact = bind(_replay, digest=lambda profile: None)
-
-
-def replay(spec, profile, *, compact=False, **options):
-    result = (_compact if compact else _replay)(spec, profile, **options)
-    for route in result.get("routes", ()):
-        for stage in route["stages"]:
-            if "cluster" in stage:
-                precision_catalog.split_k_counts(stage, stage["cluster"], stage["tile"])
-    return result
 
 
 def transactions(s, hist, p):
@@ -85,7 +72,6 @@ def work(s, hist):
 
 features = bind(flow.features, transactions=transactions, bandwidth=bandwidth)
 solve = bind(flow.solve, reserve=_native.reserve)
-predict_flow = bind(flow.predict, features=features, solve=solve, reference=replay)
-waves = SimpleNamespace(features=features, solve=solve, predict=predict_flow, verify=flow.verify)
+waves = SimpleNamespace(features=features, solve=solve, verify=flow.verify, SCOPE=flow.SCOPE)
 projection = bind(tiles.projection, flow=waves, work=work, expert_link=expert_link)
-predict = bind(tiles.predict, flow=waves, projection=projection, replay=replay)
+predict = bind(tiles.predict, flow=waves, projection=projection, lower=lower)

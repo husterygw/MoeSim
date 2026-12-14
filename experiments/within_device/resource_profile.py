@@ -5,8 +5,9 @@ from math import log2
 from pathlib import Path
 from statistics import median
 
+from moe_sim.calibration import evidence_digest, read_rows
 from moe_sim.ir import digest
-from moe_sim.microarch import default_profile, file_digest
+from moe_sim.microarch import default_profile
 
 from .resource_probes import RAW, cases
 
@@ -20,8 +21,8 @@ def calibrate():
 
     def rows(split):
         path = RAW / (split + ".jsonl")
-        evidence[str(path)] = file_digest(path)
-        return list(map(json.loads, path.read_text().splitlines()))
+        evidence[str(path)] = evidence_digest(path)
+        return read_rows(path)
 
     # Match probes by their full design. No full-kernel measurements enter this fit.
     table = {}

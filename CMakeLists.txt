@@ -19,7 +19,7 @@ set_target_properties(moe_resource_ring PROPERTIES CUDA_ARCHITECTURES OFF CUDA_S
 target_compile_options(moe_resource_ring PRIVATE -gencode=arch=compute_100a,code=sm_100a -O3 --expt-relaxed-constexpr -lineinfo -Xptxas=-v)
 target_link_libraries(moe_resource_ring PRIVATE CUDA::cudart CUDA::cuda_driver)
 
-add_executable(moe_resource_stream microbench/fixed_grouped/stream.cu)
+add_executable(moe_resource_stream microbench/primitives/stream.cu)
 set_target_properties(moe_resource_stream PROPERTIES CUDA_ARCHITECTURES 100 CUDA_STANDARD 17)
 
 # Separate SASS for the matched TMEM conversion and store controls.
@@ -29,3 +29,7 @@ target_include_directories(moe_store_probe PRIVATE "${CUTLASS_ROOT}/include")
 set_target_properties(moe_store_probe PROPERTIES CUDA_ARCHITECTURES OFF CUDA_STANDARD 20)
 target_compile_options(moe_store_probe PRIVATE -gencode=arch=compute_100a,code=sm_100a -O3 --expt-relaxed-constexpr -lineinfo -Xptxas=-v)
 target_link_libraries(moe_store_probe PRIVATE CUDA::cudart CUDA::cuda_driver)
+
+add_executable(moe_auxiliary microbench/primitives/auxiliary.cu)
+set_target_properties(moe_auxiliary PROPERTIES CUDA_ARCHITECTURES 100 CUDA_STANDARD 17)
+target_compile_options(moe_auxiliary PRIVATE -O3)

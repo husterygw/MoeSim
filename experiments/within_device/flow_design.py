@@ -8,9 +8,6 @@ from moe_sim.workload.archive import identity
 from .precision_design import DTYPES, MX
 
 RAW = Path("datasets/raw/b200/flow")
-REPORT = Path("reports/flow")
-PROFILE = Path("moe_sim/profiles/b200/flow.json")
-MANIFEST = Path("datasets/splits/flow.json")
 PROBES = ((3072, 1792), (3840, 1536), (4608, 2304), (5376, 2560))
 BLIND = ((3584, 1792), (4352, 2048), (5120, 2304))
 LOCAL = ((3840, 2304),)

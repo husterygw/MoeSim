@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
+from moe_sim.calibration import evidence_digest
 from moe_sim.ir import digest
-from moe_sim.microarch import file_digest
 from moe_sim.resources.transactions import coordinate
 
 from .transaction_probes import cases
@@ -17,7 +17,7 @@ def check(path):
     frozen = json.loads(path.read_text())
     for section in ("frozen", "measurements"):
         for name, value in frozen[section].items():
-            if file_digest(name) != value:
+            if evidence_digest(name) != value:
                 raise ValueError("changed " + name)
     if calibrate() != json.loads(TARGET.read_text()):
         raise ValueError("primitive parameters changed")

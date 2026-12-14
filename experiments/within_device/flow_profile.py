@@ -1,6 +1,5 @@
 """Calibrate on standalone W13/W2 trace events, excluding Graph totals."""
 
-import json
 from itertools import chain
 from math import prod
 
@@ -8,12 +7,11 @@ import numpy as np
 
 from moe_sim.calibration import read_rows
 from moe_sim.calibration.production import objective
-from moe_sim.diagnostics.precision import production_profile
 from moe_sim.engine.flow import SCOPE, features
-from moe_sim.engine.precision_catalog import replay
-from moe_sim.ir import digest
+from moe_sim.engine.precision import lower
 
-from .flow_design import DTYPES, MX, PROBES, PROFILE, RAW, REPORT
+from . import precision_profile
+from .flow_design import DTYPES, MX, PROBES, RAW
 from .precision_profile import spec, training
 
 
@@ -26,14 +24,14 @@ def records(p, base):
     for row in chain(training(p), new):
         if row["status"] != "ok":
             continue
-        result = replay(spec(row), base)
-        if result["time_us"] is None:
+        result = lower(spec(row), base)
+        if result["status"] == "unsupported":
             raise ValueError(result["reason"])
         for route, hist, trace in zip(result["routes"], row["histograms"], row["cuda_traces"], strict=True):
             for s, event in zip(route["stages"], trace, strict=True):
                 if "tile" not in s:
                     continue
-                parts, _ = features(s, hist, p, base["precision"][p], base["resources"], "joint")
+                parts, _ = features(s, hist, p, base["resources"])
                 yield (
                     [*parts] + [(0,) * 7] * (2 - len(parts)),
                     s["steps"],
@@ -104,31 +102,25 @@ def fit(p, data, initial, drain=0.0):
     return dict(zip(fields, best[1], strict=True))
 
 
-def create():
-    base = production_profile()
+def create(base):
+    initial = {
+        p: precision_profile.fit(p, precision_profile.observations(p, base["resources"])[0]) for p in DTYPES
+    }
     datasets = {p: arrays(records(p, base)) for p in DTYPES}
     candidates = []
     for drain in np.arange(0, 17, 4) / (192 * 128 * 4):
         rates = {}
         losses = {}
         for p, data in datasets.items():
-            rates[p] = fit(p, data, base["precision"][p]["rates"], float(drain))
+            rates[p] = fit(p, data, initial[p], float(drain))
             estimate_us = estimate(data, list(rates[p].values()), p in ("nvfp4", MX), drain)
             losses[p] = objective(estimate_us, data[-1])
         candidates.append({"drain_us_per_byte": float(drain), "losses": losses, "rates": rates})
     best = min(candidates, key=lambda c: sum(c["losses"].values()))
     model = {
         "scope": SCOPE,
-        "base_hash": digest(base),
         "rates": best["rates"],
         "drain_us_per_byte": best["drain_us_per_byte"],
-        "events": {p: len(data[-1]) for p, data in datasets.items()},
     }
-    return model, candidates
-
-
-if __name__ == "__main__":
-    model, search = create()
-    REPORT.mkdir(parents=True, exist_ok=True)
-    (REPORT / "calibration.json").write_text(json.dumps(search, indent=2) + "\n")
-    PROFILE.write_text(json.dumps(model, indent=2) + "\n")
+    seed = model["rates"]["nvfp4"].pop("mask_us")
+    return model, seed

@@ -4,7 +4,7 @@ import json
 from statistics import median
 
 from moe_sim.calibration import read_rows
-from moe_sim.microarch import file_digest
+from moe_sim.calibration import evidence_digest
 from .residency_probes import RAW, cases
 from .transaction_profile import TARGET as BASE
 
@@ -41,8 +41,8 @@ def calibrate():
     return dict(
         schema=2,
         scope="fixed_bf16_sm100_residency",
-        base_sha256=file_digest(BASE),
-        evidence={str(f): file_digest(f) for f in (sweep, idle)},
+        base_sha256=evidence_digest(BASE),
+        evidence={str(f): evidence_digest(f) for f in (sweep, idle)},
         residency=dict(l2_fraction=capacity, graph_us=launch),
     )
 

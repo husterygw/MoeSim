@@ -4,22 +4,17 @@ from math import ceil, isfinite, prod
 from statistics import mean
 
 from moe_sim.engine import flow
-from moe_sim.engine.precision_catalog import replay
+from moe_sim.engine.precision import lower
 from moe_sim.ir import digest
-from moe_sim.lowering.demand import graph_adjustment
+from moe_sim.lowering.demand import MXFP4
 
 SCOPE = "sm100_tile_service"
-MODES = ("baseline", "complete", "tail", "local", "joint")
 SUPPORTED = ("fp8", "nvfp4")
 
 
-def verify(model, base, prior):
-    flow.verify(prior, base)
-    if (
-        set(model) != {"scope", "flow_hash", "mask_span_k", "mask_us"}
-        or model["scope"] != SCOPE
-        or model["flow_hash"] != digest(prior)
-    ):
+def verify(model, base, wave_profile):
+    flow.verify(wave_profile, base)
+    if set(model) != {"scope", "mask_span_k", "mask_us"} or model["scope"] != SCOPE:
         raise ValueError("incompatible tile profile")
     for k in ("mask_span_k", "mask_us"):
         if type(model[k]) not in (float, int) or not isfinite(model[k]) or model[k] <= 0:
@@ -63,14 +58,21 @@ def apply_turn(groups, turn):
     return extra
 
 
-def projection(old, hist, p, base, prior, model, mode, trace, accelerate):
-    parts, detail = flow.features(old, hist, p, base["precision"][p], base["resources"], "joint")
-    rates = prior["rates"][p].copy()
-    tail = p == "nvfp4" and mode in ("tail", "joint") and detail["mask_steps_per_slot"] > 0
+def projection(stage, hist, p, base, wave_profile, model, trace, accelerate):
+    parts, detail = flow.features(stage, hist, p, base["resources"])
+    rates = wave_profile["rates"][p].copy()
+    if p not in SUPPORTED:
+        drain = (
+            turn_bytes(stage) * wave_profile["drain_us_per_byte"] / (1.2 if accelerate == "drain" else 1.0)
+        )
+        solved = flow.solve(stage, parts, rates, trace, accelerate)
+        solved["time_us"] += drain
+        return stage | detail | solved | {"accumulator_drain_us": drain}
+    tail = p == "nvfp4" and detail["mask_steps_per_slot"] > 0
     if tail:
         rates["mask_us"] = model["mask_us"]
-        detail["mask_active_steps"] = min(old["steps"], model["mask_span_k"] / old["tile"][2])
-    blocks = work(old, hist)
+        detail["mask_active_steps"] = min(stage["steps"], model["mask_span_k"] / stage["tile"][2])
+    blocks = work(stage, hist)
     if accelerate in ("tensor", "l2", "hbm", "ready", "gather"):
         index = ("tensor", "l2", "hbm", "ready", "gather").index(accelerate) + 2
         parts = [tuple(v / 1.2 if j == index else v for j, v in enumerate(part)) for part in parts]
@@ -81,98 +83,105 @@ def projection(old, hist, p, base, prior, model, mode, trace, accelerate):
             # A masked panel can overlap its own L2 service only. The
             # remaining, complete panels continue to occupy the link.
             fraction = sum(x > 0 for x in detail["empty_by_expert"]) / sum(blocks)
-            covered = detail["mask_active_steps"] / old["steps"]
+            covered = detail["mask_active_steps"] / stage["steps"]
             g = max(0.0, g * covered - fraction * l * rates["l2"] / rates["mask_us"])
-        if mode in ("local", "joint"):
-            hot = l * rates["l2"] + g * rates.get("mask_us", 0.0)
-            cold = h * rates["hbm"]
-            cost = max(0.0, expert_link(hot, cold, blocks) - max(hot, cold))
-            exposed += count * cost
-            if cost:
-                h = (max(hot, cold) + cost) / rates["hbm"]
+        hot = l * rates["l2"] + g * rates.get("mask_us", 0.0)
+        cold = h * rates["hbm"]
+        cost = max(0.0, expert_link(hot, cold, blocks) - max(hot, cold))
+        exposed += count * cost
+        if cost:
+            h = (max(hot, cold) + cost) / rates["hbm"]
         adjusted.append((count, active, t, l, h, r, g))
-    solved = flow.solve(old, adjusted, rates, "joint", trace, None)
+    solved = flow.solve(stage, adjusted, rates, trace, None)
     # The exposed time limits issue. Keep resource totals as pure link service.
     solved["resource_us"]["hbm"] = sum(part[0] * part[4] for part in parts) * rates["hbm"]
     solved["bottleneck"] = max(solved["resource_us"], key=solved["resource_us"].get)
-    turn = (
-        turn_bytes(old) * prior["drain_us_per_byte"]
-        if mode in ("complete", "joint") and old["fused_activation"]
-        else 0.0
-    )
+    turn = turn_bytes(stage) * wave_profile["drain_us_per_byte"] if stage["fused_activation"] else 0.0
     if accelerate == "turn":
         turn /= 1.2
     wait = apply_turn(solved["wave_groups"], turn)
-    drain = turn_bytes(old) * prior["drain_us_per_byte"] / (1.2 if accelerate == "drain" else 1.0)
+    drain = turn_bytes(stage) * wave_profile["drain_us_per_byte"] / (1.2 if accelerate == "drain" else 1.0)
     solved.update(
         time_us=solved["time_us"] + wait + drain,
         accumulator_drain_us=drain,
         turn_wait_us=wait,
         expert_link_exposure_us=exposed,
     )
-    return old | detail | solved
+    return stage | detail | solved
 
 
-def predict(spec, base, prior, model, mode="joint", *, trace=False, accelerate=None, plan=None):
-    if mode not in MODES:
-        raise ValueError("unknown tile ablation")
+def schedule(stages, stage, base, p, keys, cursor):
+    shift = 0.0
+    if stages and stage["stage"] != "routing_workspace":
+        mx = p == MXFP4
+        overlap = base["mx_overlap"] if mx else base["auxiliary_model"]["overlap"]
+        keys.add("mxfp4_local" if mx else "aux.overlap")
+        shift = -overlap * min(stages[-1]["time_us"], stage["time_us"])
+    start = cursor + shift
+    stage.update(start_us=start, end_us=start + stage["time_us"], graph_adjustment_us=shift)
+    for event in stage.get("timeline", []):
+        j = event["group"]
+        groups = stage["wave_groups"]
+        offset = start + sum(g.get("turn_wait_us", 0) * g["repeats"] for g in groups[:j])
+        event["period_us"] = groups[j].get("period_us", event["period_us"])
+        for field in ("issue_us", "ready_us", "mma_us", "release_us"):
+            event[field] += offset
+    stages.append(stage)
+    return max(cursor, stage["end_us"])
+
+
+def parameter_counts(keys, memory, p):
+    shared = sum(len(curve["bytes_per_us"]) - 1 for curve in memory["bandwidth"].values())
+    shared += len(memory["tma_ready_us"]) + len(memory["cache_miss"]["fractions"]) - 1
+    auxiliary = sum(k.startswith("aux.") or k == "mxfp4_local" for k in keys)
+    primitives = sum(k.startswith("aux.rate.") and k != "aux.rate.exp2" for k in keys)
+    return dict(
+        projection=len(keys) - auxiliary - 1 - int("mask_span_k" in keys),
+        auxiliary_and_edges=auxiliary,
+        auxiliary_primitives=primitives,
+        auxiliary_composite_and_edges=auxiliary - primitives,
+        shared_memory_profile=shared,
+        shared_drain=1,
+        total_with_shared_profile=len(keys) + shared,
+        outside_boundary=2 if p == MXFP4 else 0,
+        **({"mask_span": int("mask_span_k" in keys)} if p in SUPPORTED else {}),
+    )
+
+
+def predict(spec, base, wave_profile, model, *, trace=False, accelerate=None, plan=None):
     if plan is None:
-        verify(model, base, prior)
-    p = spec["case"]["precision"]
-    if mode == "baseline" or p not in SUPPORTED:
-        return flow.predict(spec, base, prior, trace=trace, accelerate=accelerate, plan=plan)
-    if plan is None:
-        plan = replay(spec, base)
-    if plan["time_us"] is None:
+        verify(model, base, wave_profile)
+        plan = lower(spec, base)
+    if plan["status"] == "unsupported":
         return plan
+    p = plan["precision"]
     routes = []
-    keys = set(plan["calibration_keys"]) - {"mask_us"}
+    keys = set(plan["calibration_keys"])
+    totals = {}
     for route, hist in zip(plan["routes"], spec["histograms"], strict=True):
         stages = []
         end = 0.0
-        for old in route["stages"]:
-            s = old.copy()
-            if "tile" in old:
-                s = projection(old, hist, p, base, prior, model, mode, trace, accelerate)
-                if mode in ("tail", "joint") and s["mask_steps_per_slot"]:
-                    keys.add("mask_span_k")
+        for stage in route["stages"]:
+            s = stage.copy()
+            if "tile" in s:
+                s = projection(stage, hist, p, base, wave_profile, model, trace, accelerate)
+                static = s["scheduling"] == "static" and "static_ready" in wave_profile["rates"][p]
+                keys.update(
+                    ("startup_us", "l2", "hbm", "static_ready" if static else "ready", "drain_us_per_byte")
+                )
                 if s["mask_steps_per_slot"]:
                     keys.add("mask_us")
-                keys.add("drain_us_per_byte")
-            edge = (
-                base["precision"][p]["edges"].get(stages[-1]["stage"] + "/" + s["stage"])
-                if stages
-                else None
-            )
-            shift = graph_adjustment(base, edge, min(stages[-1]["time_us"], s["time_us"])) if edge else 0.0
-            start = end + shift
-            s.update(start_us=start, end_us=start + s["time_us"], graph_adjustment_us=shift)
-            for event in s.get("timeline", []):
-                j = event["group"]
-                offset = start + sum(g["turn_wait_us"] * g["repeats"] for g in s["wave_groups"][:j])
-                event["period_us"] = s["wave_groups"][j]["period_us"]
-                for field in ("issue_us", "ready_us", "mma_us", "release_us"):
-                    event[field] += offset
-            end = max(end, s["end_us"])
-            stages.append(s)
+                    if p == "nvfp4":
+                        keys.add("mask_span_k")
+            end = schedule(stages, s, base, p, keys, end)
+            totals[s["stage"]] = totals.get(s["stage"], 0) + s["time_us"]
         routes.append({"time_us": end, "stages": stages})
-    counts = plan["parameter_counts"].copy()
-    counts.update(
-        projection=len(keys.intersection(prior["rates"][p])),
-        mask_span=int("mask_span_k" in keys),
-        shared_drain=1,
-        total_with_shared_profile=len(keys) + counts["shared_memory_profile"],
+    return plan | dict(
+        scope=SCOPE if p in SUPPORTED else flow.SCOPE,
+        profile_hash=digest([base, wave_profile, model]),
+        time_us=mean(r["time_us"] for r in routes),
+        routes=routes,
+        parameter_counts=parameter_counts(keys, base["resources"]["memory"], p),
+        calibration_keys=sorted(keys),
+        stages_us={k: v / len(routes) for k, v in totals.items()},
     )
-    return plan | {
-        "scope": SCOPE,
-        "variant": mode,
-        "profile_hash": digest(model),
-        "time_us": mean(r["time_us"] for r in routes),
-        "routes": routes,
-        "parameter_counts": counts,
-        "calibration_keys": sorted(keys),
-        "stages_us": {
-            k: sum(s["time_us"] for r in routes for s in r["stages"] if s["stage"] == k) / len(routes)
-            for k in plan["stages_us"]
-        },
-    }

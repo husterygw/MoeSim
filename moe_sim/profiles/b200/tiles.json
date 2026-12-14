@@ -1,6 +1,5 @@
 {
   "scope": "sm100_tile_service",
-  "flow_hash": "c9e083fb344051a822c69748bce848793a25623e3ab73efb224b34f8a3f95489",
   "mask_span_k": 4096,
   "mask_us": 0.04112455306624265
 }

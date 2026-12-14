@@ -7,8 +7,6 @@ from moe_sim.workload.archive import identity
 
 RAW = Path("datasets/raw/b200/precision")
 REPORT = Path("reports/precision")
-PROFILE = Path("moe_sim/profiles/b200/low_precision.json")
-MANIFEST = Path("datasets/splits/precision.json")
 MX = "mxfp4_mxfp8"
 DTYPES = ("fp8", "fp8_block", "nvfp4", MX)
 SHAPES = ((3328, 1536), (4864, 2304), (5376, 3072))

@@ -1,25 +1,23 @@
-"""Opt-in low precision wave and transaction model on the frozen Graph plan."""
+"""Sector transactions, compressed waves and per-step credit reservations."""
 
 from math import ceil, isfinite, prod
-from statistics import mean
 
-from moe_sim.engine.precision import reserve
-from moe_sim.engine.precision_catalog import replay as reference
-from moe_sim.ir import digest
+from moe_sim.lowering.demand import MXFP4
 from moe_sim.microarch import bandwidth
-from moe_sim.lowering.demand import MXFP4, graph_adjustment
 
 SCOPE = "sm100_projection_flow"
-VARIANTS = ("baseline", "tail", "waves", "traffic", "joint_fixed", "rates_only", "joint")
 
 
 def verify(profile, base):
-    if profile.get("scope") != SCOPE or profile.get("base_hash") != digest(base):
-        raise ValueError("incompatible flow profile")
-    if set(profile["rates"]) != set(base["precision"]):
+    if profile.get("scope") != SCOPE or set(profile["rates"]) != set(base["precision"]):
         raise ValueError("incomplete flow profile")
     for p, rates in profile["rates"].items():
-        if set(rates) != set(base["precision"][p]["rates"]):
+        keys = {"startup_us", "l2", "hbm", "ready"}
+        if p == MXFP4:
+            keys.add("mask_us")
+        elif p != "nvfp4":
+            keys.add("static_ready")
+        if set(rates) != keys:
             raise ValueError("unexpected calibration fields")
         for value in rates.values():
             if type(value) not in (int, float) or not isfinite(value) or value <= 0:
@@ -65,39 +63,23 @@ def transactions(s, hist, p):
     }
 
 
-def features(s, hist, p, base, resources, variant):
-    # Recover the unscaled resource totals from the immutable reference plan.
-    rates = base["rates"]
-    bound = "static_ready" if s["scheduling"] == "static" and "static_ready" in rates else "ready"
+def features(s, hist, p, resources):
     terms = s["resource_us"]
-    tensor = terms["tensor"]
-    l2 = terms["l2"] / rates["l2"]
-    hbm = terms["hbm"] / rates["hbm"]
-    ready = terms["ready"] / rates[bound]
+    tensor, l2, hbm, ready = (terms[k] for k in ("tensor", "l2", "hbm", "ready"))
     steps, depth = s["steps"], s["depth"]
     clusters, slots = s["clusters"], s["cluster_slots"]
     m, n, k = s["tile"]
     cm, cn, ck = s["cluster"]
-    tail = variant in ("joint", "tail")
-    waves = variant in ("joint", "waves")
-    traffic = variant in ("joint", "traffic")
     accounting = transactions(s, hist, p)
-    if traffic:
-        l2 *= (accounting["sector_read_bytes"] + s["output_bytes"]) / s["requested_l2_bytes"]
+    l2 *= (accounting["sector_read_bytes"] + s["output_bytes"]) / s["requested_l2_bytes"]
     # Per-expert tail rows survive when another expert spans several M tiles.
     empty = [(-x) % (m * cm) for x in hist]
-    mask = s["mask_steps_per_slot"]
-    if tail:
-        gather = s["stage"] == "w13" and s["fused_activation"] and "_rgTma_" in s["kernel"]
-        eligible = (p == MXFP4 and m > n) or (p == "nvfp4" and (m > n or (cn > 1 and m == 64)))
-        mask = (
-            sum(empty) * ceil(s["n"] / (n * cn)) * steps / min(clusters, slots)
-            if gather and eligible
-            else 0.0
-        )
+    gather = s["stage"] == "w13" and s["fused_activation"] and "_rgTma_" in s["kernel"]
+    eligible = (p == MXFP4 and m > n) or (p == "nvfp4" and (m > n or (cn > 1 and m == 64)))
+    mask = (
+        sum(empty) * ceil(s["n"] / (n * cn)) * steps / min(clusters, slots) if gather and eligible else 0.0
+    )
     accounting.update(empty_by_expert=empty, mask_steps_per_slot=mask)
-    if not waves:
-        return [(1, s["active_clusters"], tensor, l2, hbm, ready, mask)], accounting
     # Compress equal full waves. A residual wave has its own bandwidth and
     # pays one full K-loop per active cluster, including pipeline drain.
     count, last = divmod(clusters, slots)
@@ -123,7 +105,44 @@ def features(s, hist, p, base, resources, variant):
     return parts, accounting
 
 
-def solve(s, parts, rates, variant, trace, accelerate):
+def reserve(terms, work, start, trace):
+    """One homogeneous wave repeated at mean payload, with per-step credits.
+
+    Resource totals include all waves. Time here runs in summed wave time
+    so the per-wave ring restarts without serializing independent CTAs.
+    """
+    steps, depth = work["steps"], work["depth"]
+    slot = [start] * depth
+    service_end = mma_end = start
+    issue_cost = max(terms["l2"], terms["hbm"], terms["gather"]) / steps
+    latency = terms["ready"] / ceil(steps / depth)
+    compute = terms["tensor"] / steps
+    events = []
+    wait = 0.0
+    for index in range(steps):
+        pos = index % depth
+        issue = max(service_end, slot[pos])
+        service_end = issue + issue_cost
+        ready = max(service_end, issue + latency)
+        consume = max(ready, mma_end)
+        wait += consume - mma_end
+        mma_end = consume + compute
+        slot[pos] = mma_end
+        if trace:
+            events.append(
+                {
+                    "step": index,
+                    "slot": pos,
+                    "issue_us": issue,
+                    "ready_us": ready,
+                    "mma_us": consume,
+                    "release_us": mma_end,
+                }
+            )
+    return mma_end, events, wait
+
+
+def solve(s, parts, rates, trace, accelerate):
     offset = rates["startup_us"]
     wait = 0.0
     events = []
@@ -144,9 +163,7 @@ def solve(s, parts, rates, variant, trace, accelerate):
             combined[name] += value * repeats
         # Tail stalls serialize the producer of the affected slots with the
         # regular transfers. The consumer can overlap with that producer.
-        effective = terms
-        if variant in ("joint", "tail"):
-            effective = terms | {"gather": terms["l2"] + terms["gather"]}
+        effective = terms | {"gather": terms["l2"] + terms["gather"]}
         duration, timeline, stalls = reserve(effective, s, 0.0, trace)
         groups.append({"repeats": repeats, "active_clusters": active, "time_per_wave_us": duration})
         if trace:
@@ -172,75 +189,3 @@ def solve(s, parts, rates, variant, trace, accelerate):
         wave_groups=groups,
         **({"timeline": events} if trace else {}),
     )
-
-
-def predict(spec, base, profile, variant="joint", *, trace=False, accelerate=None, plan=None):
-    if variant not in VARIANTS:
-        raise ValueError("unknown ablation")
-    if plan is None:
-        verify(profile, base)
-        plan = reference(
-            spec,
-            base,
-            trace=trace and variant == "baseline",
-            accelerate=accelerate if variant == "baseline" else None,
-        )
-    if plan["time_us"] is None or variant == "baseline":
-        return plan
-    p = plan["precision"]
-    policy = base["precision"][p]
-    calibrated = variant in ("joint", "rates_only")
-    rates = profile["rates"][p] if calibrated else policy["rates"]
-    drain = profile["drain_us_per_byte"] if calibrated else 0.0
-    mechanism = "joint" if variant == "joint_fixed" else variant
-    routes = []
-    reads = set(plan["calibration_keys"]) - {"mask_us"}
-    for route, hist in zip(plan["routes"], spec["histograms"], strict=True):
-        stages = []
-        cursor = 0.0
-        for old in route["stages"]:
-            s = old.copy()
-            if "tile" in s:
-                groups, detail = features(s, hist, p, policy, base["resources"], mechanism)
-                if detail["mask_steps_per_slot"]:
-                    reads.add("mask_us")
-                s.update(detail)
-                # A final CTA consumes a tile of FP32 accumulator values once,
-                # without another wave behind which to hide its epilogue.
-                s["accumulator_drain_us"] = 4 * prod(s["tile"][:2]) * drain
-                if accelerate == "drain":
-                    s["accumulator_drain_us"] /= 1.2
-                if drain:
-                    reads.add("drain_us_per_byte")
-                s.update(solve(s, groups, rates, mechanism, trace, accelerate))
-                s["time_us"] += s["accumulator_drain_us"]
-            edge = policy["edges"].get(stages[-1]["stage"] + "/" + s["stage"]) if stages else None
-            adjustment = (
-                graph_adjustment(base, edge, min(stages[-1]["time_us"], s["time_us"])) if edge else 0.0
-            )
-            start = cursor + adjustment
-            s.update(start_us=start, end_us=start + s["time_us"], graph_adjustment_us=adjustment)
-            for event in s.get("timeline", []):
-                for key in ("issue_us", "ready_us", "mma_us", "release_us"):
-                    event[key] += start
-            cursor = max(cursor, s["end_us"])
-            stages.append(s)
-        routes.append({"time_us": cursor, "stages": stages})
-    counts = plan["parameter_counts"].copy()
-    for k in ("projection", "total_with_shared_profile"):
-        counts[k] += len(reads) - len(plan["calibration_keys"])
-    counts["projection"] -= int(bool(drain))
-    counts["shared_drain"] = int(bool(drain))
-    return plan | {
-        "scope": SCOPE,
-        "variant": variant,
-        "profile_hash": digest(profile),
-        "routes": routes,
-        "parameter_counts": counts,
-        "calibration_keys": sorted(reads),
-        "time_us": mean(q["time_us"] for q in routes),
-        "stages_us": {
-            k: sum(s["time_us"] for q in routes for s in q["stages"] if s["stage"] == k) / len(routes)
-            for k in plan["stages_us"]
-        },
-    }

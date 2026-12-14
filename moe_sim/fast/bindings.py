@@ -5,8 +5,7 @@ from types import FunctionType
 
 
 def bind(fn, **dependencies):
-    # Keep the archived validation code byte-for-byte intact. An isolated
-    # namespace lets reference and native solves run concurrently.
+    # Isolated globals let reference and native solves run concurrently.
     if dependencies.keys() - fn.__globals__.keys():
         raise RuntimeError(f"reference dependencies changed in {fn.__qualname__}")
     namespace = fn.__globals__ | dependencies

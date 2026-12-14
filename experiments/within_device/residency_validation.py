@@ -8,13 +8,12 @@ from statistics import median
 
 import numpy as np
 
-from moe_sim.calibration import read_rows
+from moe_sim.calibration import evidence_digest, read_rows
 from moe_sim.diagnostics.intervention import summarize
 from moe_sim.engine import solve
 from moe_sim.engine.residency import sequence
 from moe_sim.ir import digest
 from moe_sim.lowering import fixture
-from moe_sim.microarch import file_digest
 from moe_sim.resources import profile_for
 
 from .residency_probes import RAW, cases
@@ -31,7 +30,7 @@ def check(path):
     m = json.loads(path.read_text())
     for section in ("frozen", "measurements"):
         for name, value in m[section].items():
-            if file_digest(name) != value:
+            if evidence_digest(name) != value:
                 raise ValueError("changed " + name)
     if calibrate() != json.loads(TARGET.read_text()):
         raise ValueError("calibration differs")
@@ -86,7 +85,7 @@ def controls():
     summary["by_repeats"] = {
         str(n): stats([r for r in full if r["repeats"] == n]) for n in (1, 2, 4, 8, 16)
     }
-    return dict(profile_sha256=file_digest(TARGET), r17_full=summary, panels=panels)
+    return dict(profile_sha256=evidence_digest(TARGET), r17_full=summary, panels=panels)
 
 
 def compare(job):
@@ -160,9 +159,9 @@ def panel(split, pool, gates):
     root = RAW
     path = root / (name + ".jsonl")
     rows = read_rows(path)
-    hashes = {str(path): file_digest(path)}
+    hashes = {str(path): evidence_digest(path)}
     f = root / (name + "_counters.jsonl")
-    hashes[str(f)] = file_digest(f)
+    hashes[str(f)] = evidence_digest(f)
     counters = read_rows(f)
     if any([r["case"] for r in panel] != cases(split) for panel in (rows, counters)):
         raise ValueError("incomplete design")
@@ -210,7 +209,7 @@ def panel(split, pool, gates):
         )
         d = s["interventions"]["direction"]["order"]["latency"]
         s["order_pass"] = bool(d["resolved"] and 100 * d["correct"] >= gates["direction"] * d["resolved"])
-    return dict(split=split, hashes=hashes, profile_sha256=file_digest(TARGET), summary=s, rows=data)
+    return dict(split=split, hashes=hashes, profile_sha256=evidence_digest(TARGET), summary=s, rows=data)
 
 
 def validate(path=MANIFEST, jobs=24, output=None, splits=PANELS):

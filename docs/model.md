@@ -38,9 +38,49 @@ flowchart TD
 
 ## 低精度生产回放
 
-根据签名识别 tile、cluster、流水深度、split-K 和激活融合。对每个专家计算 M 块数、K 步数、有效与填充行，分别统计权重、激活、量化 scale 和输出字节。FP8 与 NVFP4 按专家比较 L2 重复访问和首次权重读取的服务时间，再合并到波次中。对已观测到的 NVFP4 W13 宽块和 M64 模板，部分有效的 CTA 仍会发出整块 gather。Block FP8 和 MXFP4 × MXFP8 使用聚合的流水波次模型。
+四种精度共用一套执行流程。
 
-投影模型包含就绪等待、Tensor 指令服务、访存、流水轮换和排空。阶段之间按 Graph 依赖处理空隙或重叠。一个输入有多条路由时分别求解，再对路由时间求均值。输入量化是否计入取决于样例的 `boundary`。固定 BF16 的逐事件细节不能直接推广到低精度波次结果。
+1. [生成工作量](../moe_sim/engine/precision.py)。根据签名识别 tile、cluster、流水深度、split-K 和激活融合。对每个专家计算 M 块数、K 步数、有效与填充行，分别统计权重、激活、量化 scale 和输出字节。
+2. [求解资源时间](../moe_sim/engine/flow.py)。根据活跃 cluster 数把完整波次和尾波分开，用对应并发度查带宽。FP8 与 NVFP4 按专家比较 L2 重复访问和首次权重读取的服务时间，再合并到波次中。对已观测到的 NVFP4 W13 宽块和 M64 模板，部分有效的 CTA 仍会发出整块 gather。Block FP8 和 MXFP4 × MXFP8 使用聚合的流水波次模型。投影计算包含就绪等待、Tensor 指令服务、访存、流水轮换和排空。
+3. [编排 Graph](../moe_sim/engine/tiles.py)。按依赖和交接比例计算相邻阶段重叠，逐一确定起止时间。一个输入有多条路由时分别求解，再对路由时间求均值。输入量化是否计入取决于样例的 `boundary`。固定 BF16 的逐事件细节不能直接推广到低精度波次结果。
+
+### 辅助阶段怎样计算
+
+生产入口在识别 W13、W2 和融合方式后，将其他 kernel 转成统一的工作量。记 T 为 token 数，E 为全局专家数，K 为 Top-K，A 为当前 rank 的直方图行数之和。每个 kernel 独立求出逻辑读写量、操作量和工作依赖。
+
+| 阶段 | 对应的工作量 |
+|---|---|
+| 路由 | 读 T×E 个分数，比较和归约工作量按 T×E×K 估算。协作式索引整理直接读 Top-K 结果。MX 本地路径已完成选取，只处理本地索引 |
+| 输入量化 | 读 2TH 字节，按 FP8、分组 FP8 或 NVFP4 布局写数据和 scale，区分每 128 和每 16 个元素的分组 |
+| 激活与量化 | 读 4AI 字节，写量化后的 AI 个元素及 scale。融合路径计算一次中间工作量 |
+| 加权合并 | 读取 2AH 字节及 8A 字节的权重和索引，执行 AH 次乘加，写出 2TH 字节 |
+
+对 N 次通道操作，近似并行波次数为 `ceil(N / (256 × SM数))`。每波按一个 SM 处理 256 个工作单元估算，就绪时间下界为波次数乘 256 再除以每 SM 速率。256 是原语测量粒度，实际生产 kernel 的 CTA 布局可能不同。访存下界为逻辑字节除以设备 HBM 带宽，流式量化与向量化合并共享一个修正系数。分组量化与打分额外计算每 SM 的依赖时间。
+
+```text
+阶段耗时 = 同类启动开销 + max(访存时间, 各类指令时间, 依赖服务时间)
+相邻阶段重叠 = 共享交接比例 × min(上一阶段耗时, 当前阶段耗时)
+```
+
+workspace 初始化不提前启动，MX 本地路径沿用单独交接比例。其他交接共享一个系数。由此逐阶段更新时间轴。输出的 `routes[].stages[].auxiliary` 包含工作量、各项服务时间和模型中最大的限制项。归约、原子和转换计数是工作量近似。融合激活的 `exp2` 速率使用独立探针上限和实测融合服务上限中的较小值，不能据此单独判定 SFU 饱和。
+
+### 校准与复现
+
+在 B200 上用 CUDA Graph 测量启动和不同并发度下的 FMA、指数、转换、归约、原子、跨步读取，共 91 组。转换探针包含数据依赖，输出会传给下一次转换。用 4,736 个 block 下长、短循环的耗时差估计持续吞吐。原子冲突和跨步访问对照用于诊断，当前缺少生产地址分布证据，未直接把极端冲突倍率套在每次预测上。
+
+[校准程序](../experiments/within_device/auxiliary_profile.py)只读取原语和独立训练集的分阶段事件。按工作量的低、高 20% 分组做中位数差分，再按机制共享开销。空 Graph 节点时间用作启动下限。生产预测读取 [11 项固化参数](../moe_sim/profiles/b200/auxiliary.json)，并复用 MX 的一项本地交接比例。四种精度去重后共 12 项边界内辅助参数。MX 输入量化的两项只用于边界外估计。生产签名用来核对模板和融合方式。
+
+```bash
+# 在工程根目录重建服务参数并重放分组验证
+python -m experiments.within_device.auxiliary_profile
+python -m experiments.within_device.auxiliary_validation --jobs 8 --out outputs/auxiliary.json
+
+# 如需在 B200 重新测量，保留独立输出。生产采集需要本地 vLLM、FlashInfer 和配套模型配置
+mkdir -p outputs
+nvcc -O3 -std=c++17 -arch=sm_100a microbench/primitives/auxiliary.cu -o outputs/moe_auxiliary
+outputs/moe_auxiliary > outputs/services.jsonl
+python microbench/library_moe/auxiliary_holdout.py --out outputs/holdout.jsonl
+```
 
 ## 参数与证据
 
@@ -51,16 +91,22 @@ flowchart TD
 | `resource_bf16.json` | 固定投影 14 项标量，涉及准入、任务查找、发射、等待和写出。另有 2 项激活服务、4 项生产辅助与带宽上限。共享曲线来自并发带宽、TMA 就绪和缓存探针 |
 | `transactions.json` | 4 项事务参数，描述标量写速率、写入保留比例、TMA 扇区放大、请求合并。另替换写回准备时间 |
 | `residency.json` | 两项参数为有效 L2 比例与每轮 Graph 的共享启动时间，从容量扫描和重复次数对照估计 |
-| `low_precision.json`、`mx_signatures.json`、`precision_alignment.json` | 低精度阶段、辅助开销、支持的签名和计数器核对结果 |
-| `flow.json`、`tiles.json` | 低精度投影的流水、波次与尾块服务，见[流水校准](../reports/flow/calibration.json)和[分块校准](../reports/tiles/calibration.json) |
+| `signatures.json` | 四种精度的生产内核目录。扩展模板由指令和存储计数器核对 |
+| `low_precision.json` | 固定输入。MX 的 Tensor 倍率、本地交接比例与边界外输入量化的两项参数 |
+| `auxiliary.json` | 共享的 11 项辅助服务参数 |
+| `flow.json` | [波次校准](../experiments/within_device/flow_profile.py)生成各精度的服务系数和共享排空速率 |
+| `tiles.json` | [尾块校准](../experiments/within_device/tiles_profile.py)生成 NVFP4 掩码开销与饱和范围 |
 
-BF16 表中数字是各字段组的规模，不能相加作为一次预测的参数数。低精度结果的 `parameter_counts.total_with_shared_profile` 会统计本次使用的专属参数和整组 17 项共享存储参数。在 5,463 个低精度请求中，FP8 为 31–33 项，Block FP8 为 35–40 项，NVFP4 为 31–35 项，MXFP4 × MXFP8 为 27–28 项。MX 输入量化的两项单列为 `outside_boundary`。切换 CPU 后端或迁移设备不新增拟合参数。
+BF16 表中数字是各字段组的规模，不能相加作为一次预测的参数数。低精度结果的 `parameter_counts.total_with_shared_profile` 会统计本次使用的专属参数和整组 17 项共享存储参数。在 5,703 个低精度请求中，FP8 为 30–31 项，Block FP8 为 31–33 项，NVFP4 为 30–33 项，MXFP4 × MXFP8 为 26–28 项。MX 输入量化的两项单列为 `outside_boundary`。切换 CPU 后端或迁移设备不新增拟合参数。
 
-[数据清单](../datasets/splits/)记录测量文件、校准与留出划分、代码及阈值。校准输入来自微基准、内核级时延和计数器，整图留出时延只用于评价。导入的基础曲线与辅助参数保存在 [datasets/profiles/b200](../datasets/profiles/b200/)，其中导入摘要标识最初的来源。[完整性记录](../reports/integrity.json)保留清理前后的清单摘要。更新范围涉及源码和依赖清单，实测值、预测基准和门槛保持不变。
+[测量清单](../datasets/splits/evidence.json)记录原始测量和固化参数的文件摘要。较大的 JSONL 用 gzip 无损压缩，校准程序按逻辑文件名读取。BF16 基础曲线及来源摘要见 [bf16_primitives.json](../datasets/profiles/b200/bf16_primitives.json)。低精度和 BF16 从同一份 `resource_bf16.json` 读取硬件规格、L2 与 HBM 带宽、TMA 就绪时间和缓存缺失曲线。BF16 另有独立的写出链路。
+
+[离线校准](../experiments/within_device/calibrate.py)分两步估计投影参数。先用单个投影的事件时长初始化服务系数，再根据完整波次与尾波的工作量拟合系数和共享排空速率。NVFP4 的掩码服务由成对的满块和尾块样本单独确定。校准保留导入的 MX 常数，归档样本只提供签名。独立留出的两组矩阵几何按 H/I 与校准、其他回放和投影探针隔离。
 
 从根目录运行以下命令可以重建并核对参数。需要重新编译 B200 探针时，另外准备 CUDA、CMake 和带 CuTe 头文件的 CUTLASS 源码。生产回放使用已保存的测量，无需安装 vLLM。
 
 ```bash
+python -m experiments.within_device.calibrate --out outputs/profiles
 python -m moe_sim.cli resource validate --jobs 8 --out outputs/validation.json
 cmake -S . -B build -DCUTLASS_ROOT=/path/to/cutlass
 cmake --build build -j4
@@ -69,6 +115,8 @@ cmake --build build -j4
 ## 适用限制
 
 - 固定 BF16 的 48 个投影留出 P90 为 12.38%。独立驻留验证的 144 条样本 P50 / P90 为 3.96% / 10.39%，热态和轮转分组未通过各自的门槛。36 条调度验证为 3.21% / 9.31%。18 对顺序干预中有 9 对可分辨，判对 6 对，低于 85% 目标，流量检验也未全部通过。
-- [低精度分组](../reports/tiles/validation.json)中的 456 条独立测量 P50 / P90 为 4.83% / 16.15%。小专家数的 `flow_local` 分组中，FP8 和 NVFP4 的 P90 分别为 20.20% 与 20.27%。`previous_local` 的 NVFP4 为 10.51% / 21.50%，超过 10% / 20% 门槛。
+- [辅助阶段验证](../reports/auxiliary/validation.json)采用整组和各数据划分的绝对误差门槛。FP8、Block FP8 和 NVFP4 的 P50 / P90 上限为 10% / 20%，MXFP4 × MXFP8 为 15% / 30%。专家数和内核签名细分用于诊断。
+- 240 条独立留出中，NVFP4 输入量化、路由、加权合并的绝对误差中位数分别为 0.68、1.17 和 0.97 µs。整图误差和各阶段误差需要分别看。
+- 路由倾斜有 85 对可分辨，预测方向正确 80 对。FP8 与 Block FP8 输入量化对比有 55 对差值超过两者均值的 5%，正确 53 对。量化对比包含实现差异。Graph 重叠与 PDL 开关的方向符合 10/12，模型没有独立辨识 PDL 的净耗时。
 - 敏感度逐一将资源速率提高 20% 并重算。节省时间较大说明当前模型对该资源较敏感。多项收益不能直接相加，调度顺序或实际选核改变时应重新验证。
 - B300 与 DV 的输出是同机制条件预测。DV100P、DV105 缺少已确认的 MX 支持，每个目标明确拒绝 400 条相关请求。详见[硬件映射与证据边界](ported.md)。

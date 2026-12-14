@@ -8,8 +8,9 @@ from functools import cache
 from pathlib import Path
 from statistics import median
 
+from experiments.within_device.datasets import tasks
+from experiments.within_device.precision_profile import spec
 from experiments.within_device.resource_production import inputs
-from experiments.within_device.tiles_report import spec, tasks
 from moe_sim.calibration import read_rows
 from moe_sim.ir import digest
 from moe_sim.kernel.production import UnsupportedKernel
@@ -53,7 +54,21 @@ def freeze(rows):
     paths = [Path("moe_sim/migration") / name for name in ("resources.py", "ported.py")]
     paths.extend([Path(__file__).relative_to(Path.cwd()), Path("experiments/cross_device/snapshots.py")])
     paths.extend(DEVICES / (name + ".json") for name in DEVICES_TO_RUN)
-    paths.extend([Path("datasets/splits") / name for name in ("resource.json", "tiles.json")])
+    paths.extend(sorted(Path("moe_sim/profiles/b200").glob("*.json")))
+    paths.extend(
+        Path("moe_sim") / source
+        for source in (
+            "profiles/__init__.py",
+            "engine/auxiliary.py",
+            "engine/precision.py",
+            "engine/flow.py",
+            "engine/tiles.py",
+            "lowering/auxiliary.py",
+            "lowering/demand.py",
+            "lowering/precision.py",
+        )
+    )
+    paths.append(Path("datasets/splits/evidence.json"))
     return {
         "mode": "ported",
         "inputs_sha256": digest(rows),

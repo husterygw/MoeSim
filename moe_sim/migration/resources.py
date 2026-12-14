@@ -1,15 +1,13 @@
 """Conditional SM100 mapping. Target latency never enters profile construction."""
 
-import json
 from functools import cache
 from math import ceil, isfinite, prod
 
-from moe_sim.diagnostics.precision import production_profile
-from moe_sim.engine import tiles
+from moe_sim import profiles
 from moe_sim.kernel.production import UnsupportedKernel
+from moe_sim.lowering.demand import MXFP4, weight_bytes
 from moe_sim.microarch import default_profile
 from moe_sim.resources import profile_for
-from moe_sim.lowering.demand import MXFP4, weight_bytes
 
 LIMITS = (
     "smem_per_sm_bytes",
@@ -30,9 +28,7 @@ ARCHITECTURES = {"sm100a", "sm103", "dv100p", "dv105"}
 @cache
 def sources():
     root = default_profile().parent
-    base = production_profile()
-    flow, model = (json.loads((root / f"{name}.json").read_text()) for name in ("flow", "tiles"))
-    tiles.verify(model, base, flow)
+    base, flow, model = profiles.low_profiles()
     fixed = profile_for("resource_ref", root / "residency.json")
     worker = profile_for("resource_ref")
     if fixed["device"] != worker["device"] or fixed["device"] != base["resources"]["device"]:
@@ -190,13 +186,16 @@ def low_profiles(d, p, stress):
     source = sources()
     base, flow, model = (source[k] for k in ("base", "flow", "tiles"))
     mapped = map_resources(base["resources"], d, stress=stress)
-    policy = base["precision"][p]
+    ratios = d.get("auxiliary_rate_per_sm", {})
+    if (
+        not isinstance(ratios, dict)
+        or ratios.keys() - base["auxiliary_model"]["rates_per_sm"].keys()
+        or any(type(v) not in (int, float) or not isfinite(v) or v <= 0 for v in ratios.values())
+    ):
+        raise ValueError("invalid per-SM auxiliary rate ratios")
+    mapped["device"]["auxiliary_rate_per_sm"] = ratios
+    mapped["auxiliary_stress"] = stress
     if stress != 1:
-        aux = {
-            k: v | {"start_us": v["start_us"] / stress, "per_unit": v["per_unit"] / stress}
-            for k, v in policy["auxiliary"].items()
-        }
-        policy = policy | {"auxiliary": aux}
         rates = flow["rates"][p].copy()
         for key in ("startup_us", "mask_us"):
             if key in rates:
@@ -206,4 +205,4 @@ def low_profiles(d, p, stress):
             "drain_us_per_byte": flow["drain_us_per_byte"] / stress,
         }
         model = model | {"mask_us": model["mask_us"] / stress}
-    return base | {"resources": mapped, "precision": base["precision"] | {p: policy}}, flow, model
+    return base | {"resources": mapped}, flow, model

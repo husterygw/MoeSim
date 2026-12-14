@@ -8,7 +8,7 @@ from precision_collect import bind_group, v4
 from vllm.v1.worker.workspace import init_workspace_manager
 
 from experiments.within_device.precision_design import RAW
-from experiments.within_device.precision_extension import designs
+from experiments.within_device.precision_profile import designs
 
 
 def collect(counters):
@@ -16,9 +16,9 @@ def collect(counters):
     torch.cuda.set_device(device)
     init_workspace_manager(device)
     if not counters:
-        from experiments.within_device.precision_extension import check_extension
+        from moe_sim.profiles import low_profiles
 
-        check_extension(False)
+        low_profiles()
     path = RAW / ("mx_counters.jsonl" if counters else "mx_fresh.jsonl")
     last = None
     with path.open("x") as f:

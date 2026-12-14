@@ -31,22 +31,37 @@ moe-sim resource migrate --workload configs/workloads/low_precision/nvfp4.json \
 
 ```bash
 python -m pytest -q
+python -m experiments.within_device.calibrate --out outputs/profiles
 moe-sim resource validate --jobs 8 --out outputs/validation.json
+python -m experiments.within_device.auxiliary_validation --jobs 8 --out outputs/auxiliary.json
 python -m experiments.within_device.residency_validation --jobs 8 --out outputs/residency
 ```
 
-第二条命令检查数据和参数，重算 5,535 个 B200 请求，逐项核对[冻结预测](reports/ported/manifest.json)，再按数据集与精度计算绝对百分比误差。第三条另做 BF16 缓存与调度干预，含消融分析，耗时较长。校验数据完整性与判断误差是否通过验收是两项独立检查。
+校准命令从已有测量重建 7 组参数与签名，逐项核对固化值，输出写入指定目录。日常预测直接读取包内参数。验证命令核对 [5,535 条 B200 基准预测](reports/ported/manifest.json)，另列 240 条独立留出。辅助阶段报告按精度、专家数和内核签名统计 5,703 条低精度请求，并检查干预方向。最后一条命令单独检查 BF16 缓存与调度干预，耗时较长。
 
 | [本地实测汇总](reports/fast/parity.json) | 请求数 | P50 | P90 |
 |---|---:|---:|---:|
 | 固定 BF16 投影 | 48 | 4.28% | 12.38% |
 | 生产 BF16 | 24 | 2.31% | 4.06% |
-| FP8 | 1,518 | 5.65% | 14.76% |
-| Block FP8 | 1,581 | 5.61% | 11.78% |
-| NVFP4 | 1,964 | 4.99% | 14.70% |
-| MXFP4 × MXFP8 | 400 | 7.04% | 17.20% |
+| FP8 | 1,518 | 6.02% | 14.33% |
+| Block FP8 | 1,581 | 5.48% | 11.06% |
+| NVFP4 | 1,964 | 5.80% | 14.40% |
+| MXFP4×MXFP8 | 400 | 6.69% | 15.81% |
 
-表中合并了不同用途的样本。生产数据来自本地 vLLM 0.32 路径，包含按 ops_simu 形状重测的数据。没有把归档版本的时延当作本地测量。**固定 BF16 投影 P90 超过 10% 门槛**。小专家数 FP8 和 NVFP4 也有独立分组超过门槛，详见[适用限制](docs/model.md#适用限制)。资源敏感度用于定位待验证的瓶颈。
+表中合并了不同用途的样本。生产数据来自本地 vLLM 0.32 路径，包含按 ops_simu 形状重测的数据。没有把归档版本的时延当作本地测量。**固定 BF16 投影 P90 超过 10% 门槛**。资源敏感度用于定位待验证的瓶颈。
+
+### 辅助阶段独立验证
+
+下表为两组未进入校准的矩阵几何，在 B200 使用本地 vLLM 0.32 另测 240 个 CUDA Graph 请求。参数范围统计全部 5,703 条低精度请求，包含 17 项共享存储参数。
+
+| 精度 | 新样本 | P50 | P90 | 单次参数数 |
+|---|---:|---:|---:|---:|
+| FP8 | 64 | 3.25% | 11.86% | 30–31 |
+| Block FP8 | 64 | 3.97% | 11.70% | 31–33 |
+| NVFP4 | 64 | 5.02% | 11.34% | 30–33 |
+| MXFP4×MXFP8 | 48 | 4.50% | 14.79% | 26–28 |
+
+[辅助阶段报告](reports/auxiliary/validation.json)给出了逐组误差、各阶段的绝对误差和干预结果。[建模说明](docs/model.md#适用限制)列出未达到的验收项。
 
 ## 目录
 
@@ -57,5 +72,8 @@ python -m experiments.within_device.residency_validation --jobs 8 --out outputs/
 | `moe_sim/microarch`、`resources`、`scheduler`、`engine` | 缓存、共享带宽、任务调度与时间求解 |
 | `moe_sim/profiles`、`calibration`、`migration` | 固定参数、离线校准与硬件映射 |
 | `moe_sim/diagnostics`、`analysis`、`fast` | 预测入口、误差统计与可选加速 |
-| `microbench`、`experiments` | GPU 探针、生产采集、校准及验证脚本 |
+| `microbench/primitives`、`fixed_grouped`、`library_moe` | CUDA 原语、固定模板和生产采集 |
+| `experiments/within_device`、`cross_device` | 本机校准验证与跨芯片外推 |
 | `datasets`、`reports`、`tests` | 原始证据与划分、验证报告、回归测试 |
+
+[固化配置](moe_sim/profiles/)仅支持 B200 校准的 SM100 机制。`hopper` 和 `ampere` 预留给各自的实测参数与签名，当前不能用于预测。

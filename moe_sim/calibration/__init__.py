@@ -48,8 +48,34 @@ def native_args(binary, spec, samples=12, counter=False, trace=False):
     return args
 
 
-def read_rows(path):
+def evidence_path(path):
+    """Resolve logical JSONL paths, keeping calibration hashes independent of gzip."""
     path = Path(path)
+    if path.suffix == ".jsonl":
+        compressed = path.with_suffix(".jsonl.gz")
+        if compressed.exists():
+            if path.exists():
+                raise ValueError(f"duplicate evidence: {path} and {compressed}")
+            return compressed
+    return path
+
+
+def evidence_digest(path):
+    from hashlib import sha256
+
+    path = Path(path)
+    actual = evidence_path(path)
+    data = actual.read_bytes()
+    return sha256(gzip.decompress(data) if path != actual else data).hexdigest()
+
+
+def panels(root, pattern):
+    """Return each logical JSONL name once, in stable order."""
+    return sorted(set(root.glob(pattern)) | {p.with_suffix("") for p in root.glob(pattern + ".gz")})
+
+
+def read_rows(path):
+    path = evidence_path(path)
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]

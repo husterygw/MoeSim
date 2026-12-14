@@ -2,28 +2,25 @@
 
 import json
 from collections import defaultdict
-from copy import deepcopy
 from statistics import median
 
 from moe_sim.analysis import scores
 from moe_sim.analysis.archive_replay import stage_measurements
-from moe_sim.calibration import read_rows
-from moe_sim.engine.precision_catalog import extended_profile, replay
+from moe_sim.calibration import evidence_digest, read_rows
+from moe_sim.calibration.counters import METRICS, extract_counters
+from moe_sim.engine.tiles import predict
 from moe_sim.kernel.production import lower_kernels
-from moe_sim.microarch import file_digest
+from moe_sim.profiles import low_profiles
 
+from . import flow_design, tiles_design
 from .b200 import CALIBRATION
 from .mx_counters import counter_pairs, wait_evidence
 from .precision_design import MX, RAW, REPORT
-from .precision_extension import check_extension
 from .precision_profile import audit, load_probe, mx_rows, spec, training_files
 
 
 def graph_controls(model):
     results = []
-    serial = deepcopy(model)
-    for policy in serial["precision"].values():
-        policy["edges"] = {}
     for r in read_rows(RAW / "control.jsonl"):
         if "pdl" not in r:
             continue
@@ -39,7 +36,8 @@ def graph_controls(model):
         ):
             raise ValueError("mismatched PDL control")
         saved = median(off["samples_us"]) - median(on["samples_us"])
-        modeled = replay(request, serial)["time_us"] - replay(request, model)["time_us"]
+        result = predict(request, *model)
+        modeled = sum(result["stages_us"].values()) - result["time_us"]
         results.append(
             {
                 "id": r["case"]["id"],
@@ -72,7 +70,7 @@ def mma():
         elapsed = median(long["samples_us"]) - median(short["samples_us"])
         flops = 2 * m * n * k * (blocks // 2) * (long["steps"] - short["steps"])
         rows.append({"m": m, "n": n, "k": k, "group": 2, "incremental_pflops": flops / elapsed / 1e9})
-    return {"source": file_digest(path), "results": rows}
+    return {"source": evidence_digest(path), "results": rows}
 
 
 def tail_rows(p):
@@ -90,7 +88,7 @@ def tail(p, model):
     groups = defaultdict(list)
     for r, layout in tail_rows(p):
         c = r["case"]
-        result = replay(spec(r), model)
+        result = predict(spec(r), *model)
         if result["time_us"] is None:
             continue
         w = next(a for a in result["routes"][0]["stages"] if a["stage"] == "w13")
@@ -144,7 +142,7 @@ def graph_length(mx=False):
             "id": c["id"],
             "tokens": c["num_tokens"],
             "original_us": control["median_us"],
-            "predicted_us": replay(spec(control), extended_profile())["time_us"],
+            "predicted_us": predict(spec(control), *low_profiles())["time_us"],
         }
         for repeats in ("1", "4"):
             q = r["samples"][repeats]
@@ -157,21 +155,62 @@ def graph_length(mx=False):
         rows.append(item)
     if len(rows) != (24 if mx else 8):
         raise ValueError("missing graph length controls")
-    return {"source": file_digest(path), "rows": rows}
+    return {"source": evidence_digest(path), "rows": rows}
+
+
+def projection_counters(design, model):
+    RAW = design.RAW
+    probes = read_rows(RAW / "probes.jsonl")
+    lookup = {x["case"]["id"]: x for x in probes}
+    observations = extract_counters(read_rows(RAW / "counters.jsonl"), RAW / "counters.csv")
+    checks = []
+    for case, record in zip(design.cases("counters"), observations, strict=True):
+        row = lookup[case["id"]]
+        if record["case"] != case or any(row[k] != record[k] for k in ("histograms", "route")):
+            raise ValueError("counter pair mismatch")
+        result = predict(spec(row), *model)
+        projections = [s for s in result["routes"][0]["stages"] if "tile" in s]
+        for s, obs in zip(projections, record["projections"], strict=True):
+            values = obs["metrics"]
+            if obs["symbol"] != s["kernel"] or values[METRICS[2]] != s["tensor_instructions"]:
+                raise ValueError("counter signature or instruction mismatch")
+            checks.append((32 * values[METRICS[1]], s["sector_read_bytes"]))
+    return {"matches": len(checks), "sector_error": scores(*zip(*checks))}
+
+
+def timing_controls():
+    """Check paired Graph timer protocols independently of calibration."""
+    rows = read_rows(flow_design.RAW / "timing.jsonl")
+    local = read_rows(flow_design.RAW / "local.jsonl")
+    timings = defaultdict(list)
+    for row, control in zip(rows, local, strict=True):
+        if row["id"] != control["case"]["id"]:
+            raise ValueError("unpaired timing control")
+        for key, samples in row["samples_us"].items():
+            timings[key].append(median(samples) - row["span_us"])
+    events = json.loads((tiles_design.RAW / "events.json").read_text())
+    return {
+        "graph_minus_span_median_us": {k: median(v) for k, v in timings.items()},
+        "event_median_us": {
+            name: {n: {k: median(values) for k, values in sample.items()} for n, sample in series.items()}
+            for name, series in events.items()
+        },
+    }
 
 
 def evidence():
-    model = extended_profile()
-    extension = check_extension()
+    model = low_profiles()
     files = sorted((CALIBRATION / "mxfp4/tail/counters").glob("counters_calibration_*.json"))
-    counters = audit(model)
+    counters = audit(model[0])
     if counters != json.loads((REPORT / "counters.json").read_text()):
         raise ValueError("counter report drift")
     return {
+        "timing": timing_controls(),
         "tail_calibration": {p: tail(p, model) for p in ("nvfp4", MX)},
-        "wait": wait_evidence([counter_pairs(path, model) for path in files]),
+        "wait": wait_evidence([counter_pairs(path, model[0]) for path in files]),
         "storage_and_instruction_matches": len(counters),
-        "mx_additional_instruction_matches": len(extension["evidence"]),
+        "flow": projection_counters(flow_design, model),
+        "tiles": projection_counters(tiles_design, model),
         "l2_sector_bytes_vs_requested": scores(
             [x["measured_l2_read"] for x in counters], [x["l2_read"] for x in counters]
         ),

@@ -69,9 +69,9 @@ def collect(split, device):
     path = RAW / (split + ".jsonl")
     RAW.mkdir(parents=True, exist_ok=True)
     if split in ("blind", "local"):
-        from experiments.within_device.precision_validation import check
+        from moe_sim.profiles import low_profiles
 
-        check(sealed=False)
+        low_profiles()
     groups = groupby(
         cases(split), key=lambda c: (c["precision"], c["hidden_size"], c["inter_size"], c["num_experts"])
     )

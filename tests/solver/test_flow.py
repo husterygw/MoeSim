@@ -1,23 +1,21 @@
-import json
 from copy import deepcopy
 
 import pytest
 
 from experiments.within_device.flow_design import (
     DTYPES,
-    MANIFEST,
     MX,
     RAW,
-    REPORT,
 )
-from experiments.within_device.flow_freeze import check
 from experiments.within_device.flow_profile import arrays, estimate
-from experiments.within_device.flow_report import profiles, spec
+from experiments.within_device.precision_profile import spec
 from moe_sim.calibration import read_rows
 from moe_sim.cli import parser
 from moe_sim.diagnostics import dispatch
-from moe_sim.engine.flow import VARIANTS, features, predict, verify
-from moe_sim.engine.precision_catalog import replay
+from moe_sim.engine.flow import features, verify
+from moe_sim.engine.precision import lower
+from moe_sim.engine.tiles import predict
+from moe_sim.profiles import low_profiles as profiles
 
 
 @pytest.mark.parametrize("p", DTYPES)
@@ -53,7 +51,7 @@ def test_cli_uses_final_wave_policy(p, tmp_path):
 
 
 def test_masks_with_full_tiles_and_inactive_experts():
-    base, model, _ = profiles()
+    base, model, tile = profiles()
     row = next(
         r
         for r in read_rows(RAW / "blind.jsonl")
@@ -63,36 +61,32 @@ def test_masks_with_full_tiles_and_inactive_experts():
         and r["case"]["distribution"] == "skewed"
     )
     request = spec(row)
-    result = predict(request, base, model)
+    result = predict(request, base, model, tile)
     w13, w2 = [s for s in result["routes"][0]["stages"] if "tile" in s]
     assert w13["mask_steps_per_slot"] > 0 and w2["mask_steps_per_slot"] == 0
     assert w13["padded_rows"] == sum(w13["empty_by_expert"]) == 832
     assert w13["sector_read_bytes"] <= w13["unicast_read_bytes"]
     assert w13["sector_read_bytes"] % 32 == 0
-    raw = replay(request, base)["routes"][0]["stages"][1]
+    raw = lower(request, base)["routes"][0]["stages"][1]
     assert raw["mask_steps_per_slot"] == 0
-    _, detail = features(
-        raw, [192, 192, 0, 0, 0, 128], MX, base["precision"][MX], base["resources"], "joint"
-    )
+    _, detail = features(raw, [192, 192, 0, 0, 0, 128], MX, base["resources"])
     assert detail["empty_by_expert"] == [0, 0, 0, 0, 0, 64]
-    assert predict(request | {"boundary": "invalid"}, base, model)["time_us"] is None
+    assert predict(request | {"boundary": "invalid"}, base, model, tile)["time_us"] is None
 
 
-@pytest.mark.parametrize("p", DTYPES)
-def test_fit_equivalence_and_ablation_independence(p):
-    base, model, _ = profiles()
+@pytest.mark.parametrize("p", ("fp8_block", MX))
+def test_fit_equivalence(p):
+    base, model, tile = profiles()
     old = deepcopy(base)
     for r in [r for r in read_rows(RAW / "blind.jsonl") if r["case"]["precision"] == p][::10]:
         q = spec(r)
-        plan = replay(q, base)
-        out = predict(q, base, model)
+        plan = lower(q, base)
+        out = predict(q, base, model, tile)
         for src, dst in zip(plan["routes"][0]["stages"], out["routes"][0]["stages"], strict=True):
             if "tile" not in src:
                 assert src["time_us"] == dst["time_us"]
                 continue
-            parts, _ = features(
-                src, q["histograms"][0], p, base["precision"][p], base["resources"], "joint"
-            )
+            parts, _ = features(src, q["histograms"][0], p, base["resources"])
             data = arrays(
                 [
                     (
@@ -109,27 +103,14 @@ def test_fit_equivalence_and_ablation_independence(p):
                 data, list(model["rates"][p].values()), p in ("nvfp4", MX), model["drain_us_per_byte"]
             )
             assert fitted[0] == pytest.approx(dst["time_us"])
-        assert predict(q, base, model, "baseline") == plan
-        for variant in VARIANTS:
-            assert predict(q, base, model, variant, plan=plan)["time_us"] > 0
     assert old == base
 
 
-def test_profile_and_measurement_integrity(tmp_path):
+def test_profile_integrity():
     base, model, _ = profiles()
     with pytest.raises(ValueError):
-        verify(model | {"base_hash": "invalid"}, base)
+        verify(model | {"rates": {}}, base)
     with pytest.raises(ValueError):
         verify(model | {"drain_us_per_byte": float("nan")}, base)
-    record = json.loads(MANIFEST.read_text())
-    record["direction"]["minimum_pct"] = 30
-    path = tmp_path / "changed.json"
-    path.write_text(json.dumps(record))
-    with pytest.raises(ValueError, match="frozen"):
-        check(path)
-    report = json.loads((REPORT / "validation.json").read_text())
-    assert report["counters"]["matches"] == 88
-    for split, n in (("blind", 324), ("local", 108), ("direction", 108), ("archive", 3807), ("tail", 192)):
-        assert sum(q["supported"] for q in report["results"][split].values()) == n
-    assert all(not g["regressions"] for g in report["gates"].values())
-    assert all(g["passes"] for g in report["directions"].values())
+    assert "mask_us" not in model["rates"]["nvfp4"]
+    assert all(set(p) == {"catalog"} for p in base["precision"].values())

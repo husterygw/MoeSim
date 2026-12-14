@@ -33,9 +33,9 @@ def tail_group(c, device):
 
 def collect(split):
     if split in ("local", "blind", "direction"):
-        from experiments.within_device.flow_freeze import check
+        from moe_sim.profiles import low_profiles
 
-        check(sealed=False)
+        low_profiles()
     device = torch.device("cuda", 0)
     if torch.cuda.get_device_name(device) != "NVIDIA B200" or vllm.__version__ != "0.32.0":
         raise ValueError("requires B200 and vLLM 0.32.0")

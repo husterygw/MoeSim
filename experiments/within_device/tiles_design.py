@@ -6,8 +6,6 @@ from pathlib import Path
 from .flow_design import case
 
 RAW = Path("datasets/raw/b200/tiles")
-REPORT = Path("reports/tiles")
-MANIFEST = Path("datasets/splits/tiles.json")
 PROFILE = Path("moe_sim/profiles/b200/tiles.json")
 PRECISIONS = ("fp8", "nvfp4")
 PROBES = ((2816, 1536), (4096, 1536), (4096, 2304), (5632, 1536), (5632, 2816))

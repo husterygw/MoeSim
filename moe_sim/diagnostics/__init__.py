@@ -8,9 +8,8 @@ from moe_sim.engine import tiles
 from moe_sim.lowering import LOCAL, SINGLE, fixed, restore
 from moe_sim.lowering.precision import LAYOUTS
 from moe_sim.microarch import default_profile
+from moe_sim.profiles import low_profiles
 from moe_sim.resources import profile_for
-
-from .precision import production_profile
 
 
 def register(command):
@@ -88,10 +87,7 @@ def dispatch(args, *, bf16=engine, low=tiles):
 
 
 def low_precision(args, spec, low):
-    base = production_profile()
-    root = default_profile().parent
-    prior = json.loads((root / "flow.json").read_text())
-    model = json.loads((args.profile or root / "tiles.json").read_text())
+    base, prior, model = low_profiles(args.profile)
     resources = ("tensor", "l2", "hbm", "gather", "ready", "drain")
     if spec["case"]["precision"] in tiles.SUPPORTED:
         resources += ("turn",)

@@ -1,7 +1,6 @@
 import pytest
 
 from moe_sim.kernel.production import UnsupportedKernel, lower_kernels
-from moe_sim.lowering.demand import graph_adjustment
 
 BOUNDARY = "prepared_router_logits_to_combined_tokens"
 ROUTE = "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<Config>"
@@ -17,13 +16,6 @@ def test_unknown_runtime_stage_is_not_an_estimate():
         lower_kernels([ROUTE, W13, W2_SPLIT, "opaque_kernel", FINALIZE], BOUNDARY)
 
 
-def test_shared_graph_handoff_preserves_duration_scaling():
-    shared = {"graph_handoffs": {"dispatch": {"shorter_overlap_fraction": 0.06}}}
-    assert graph_adjustment(shared, {"handoff": "dispatch"}, 100.0) == pytest.approx(-6.0)
-    assert graph_adjustment(shared, {"gap_us": 0.2}, 1.0) == pytest.approx(0.2)
-    assert graph_adjustment(shared, {}, 5.0) == 0.0
-
-
 def test_jsonl_gzip_evidence_can_be_read(tmp_path):
     import gzip
 
@@ -31,4 +23,7 @@ def test_jsonl_gzip_evidence_can_be_read(tmp_path):
 
     p = tmp_path / "sample.jsonl.gz"
     p.write_bytes(gzip.compress(b'{"status": "ok"}\n'))
-    assert read_rows(p) == [{"status": "ok"}]
+    assert read_rows(p) == read_rows(p.with_suffix("")) == [{"status": "ok"}]
+    p.with_suffix("").write_text("{}")
+    with pytest.raises(ValueError, match="duplicate evidence"):
+        read_rows(p.with_suffix(""))

@@ -1,11 +1,8 @@
 """Shape-by-shape validation against frozen B200 production measurements."""
 
 from collections import defaultdict
-from statistics import mean, median
+from statistics import mean
 
-import numpy as np
-
-from moe_sim.analysis import scores
 from moe_sim.calibration import read_rows
 from moe_sim.kernel.production import UnsupportedKernel, lower_kernels
 
@@ -26,17 +23,6 @@ def stage_measurements(traces, boundary):
         for kind, latency in work.items():
             values[kind].append(latency)
     return {key: mean(numbers) for key, numbers in values.items()}
-
-
-def metrics(observations):
-    if not observations:
-        return None
-    baseline, estimate = zip(*observations)
-    errors = [abs(a - b) for a, b in observations]
-    return scores(baseline, estimate) | {
-        "median_absolute_us": median(errors),
-        "p90_absolute_us": float(np.percentile(errors, 90)),
-    }
 
 
 def graph_trace_span(row):

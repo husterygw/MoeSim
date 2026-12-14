@@ -3,8 +3,8 @@
 import json
 from statistics import median
 
-from moe_sim.calibration import read_rows
-from moe_sim.microarch import default_profile, file_digest
+from moe_sim.calibration import evidence_digest, read_rows
+from moe_sim.microarch import default_profile
 from moe_sim.resources.transactions import local_bytes, scatter_bytes
 
 from .transaction_probes import RAW, cases
@@ -18,7 +18,7 @@ def calibrate():
 
     def panel(split, counter=False):
         path = RAW / (split + ("_counters" if counter else "") + ".jsonl")
-        evidence[str(path)] = file_digest(path)
+        evidence[str(path)] = evidence_digest(path)
         rows = read_rows(path)
         if [r["case"] for r in rows] != cases(split):
             raise ValueError("incomplete control")
@@ -87,7 +87,7 @@ def calibrate():
     return dict(
         schema=2,
         scope="fixed_bf16_sm100_transactions",
-        base_sha256=file_digest(BASE),
+        base_sha256=evidence_digest(BASE),
         evidence=evidence,
         replace_store_setup_us=setup,
         transactions=dict(

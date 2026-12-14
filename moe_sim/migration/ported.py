@@ -3,12 +3,12 @@
 from statistics import mean
 
 from moe_sim.engine import solve, tiles
-from moe_sim.engine.precision_catalog import replay
+from moe_sim.engine.precision import lower
 from moe_sim.ir import digest
 from moe_sim.kernel.production import UnsupportedKernel
 from moe_sim.lowering import LOCAL, fixed
-from moe_sim.lowering.production import production
 from moe_sim.lowering.demand import DENSE_RATE_FACTOR, MXFP4
+from moe_sim.lowering.production import production
 
 from .resources import (
     check_bf16,
@@ -86,8 +86,8 @@ def compact_low(out):
 
 def low_plan(q, profiles, rate):
     base, _, _ = profiles
-    plan = replay(q, base)
-    if plan["time_us"] is None:
+    plan = lower(q, base)
+    if plan["status"] == "unsupported":
         raise UnsupportedKernel(plan["reason"])
     # The frozen lowering expresses tensor demand in B200 BF16 multiples.
     # Convert only that term before the wave solver; never scale elapsed time.
@@ -166,6 +166,11 @@ def analyze(q, d, sensitivity=True, *, sweep=True):
     result.update(stress_time_us=stress, scenario_range_us=[min(stress.values()), max(stress.values())])
     if sensitivity:
         saved = {k: t - run(d, knob=v)["time_us"] for k, v in knobs.items()}
+        if path == "low":
+            ratios = d.get("auxiliary_rate_per_sm", {})
+            rates = sources()["base"]["auxiliary_model"]["rates_per_sm"]
+            faster = {name: ratios.get(name, 1.0) * 1.2 for name in rates}
+            saved["auxiliary_lanes"] = t - run(d | {"auxiliary_rate_per_sm": faster})["time_us"]
         # HBM also feeds quantization and combine; remap the entire path.
         saved["hbm"] = t - run(d | {"hbm_bytes_per_s": d["hbm_bytes_per_s"] * 1.2})["time_us"]
         saved["l2_capacity"] = t - run(d | {"l2_bytes": round(d["l2_bytes"] * 1.2)})["time_us"]
@@ -213,6 +218,9 @@ def migrate(q, d, *, sensitivity=False):
         assumptions.append("production RF, allocation padding and placement unverified")
     if path == "low":
         assumptions.append("Graph, gather and mask span conditional; same B200 kernel sequence")
+        assumptions.append(
+            "B200 per-SM auxiliary rates unless overridden, fused activation rate is composite"
+        )
     if d["limits_source"] == "b200_proxy":
         assumptions.append("on-chip limits borrowed from B200")
     return result | {

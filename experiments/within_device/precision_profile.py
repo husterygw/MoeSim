@@ -1,23 +1,22 @@
 """Build a fixed resource profile from independent projection and auxiliary probes."""
 
-import json
 from collections import defaultdict
 from math import prod
-from pathlib import Path
 
 import numpy as np
 
 from moe_sim.analysis.mxfp4 import load_probe
-from moe_sim.calibration import read_rows
+from moe_sim.calibration import panels, read_rows
 from moe_sim.calibration.counters import METRICS, extract_counters
 from moe_sim.calibration.mxfp4 import local_workload
 from moe_sim.calibration.production import objective
-from moe_sim.engine.precision import SCOPE, replay
-from moe_sim.kernel.production import LOCAL_EXPERT_BOUNDARY
+from moe_sim.engine.precision import lower, split_k_counts
+from moe_sim.kernel.production import LOCAL_EXPERT_BOUNDARY, lower_kernels
 from moe_sim.lowering.precision import locality_for, projection, stages_for
+from moe_sim.workload.archive import identity
 
 from .b200 import CALIBRATION, archive_measurement_paths
-from .precision_design import DTYPES, MX, PROFILE, RAW, REPORT, cases
+from .precision_design import DTYPES, MX, RAW, cases
 
 
 def spec(row):
@@ -58,8 +57,8 @@ def training_files(p):
     ]
     if p == "nvfp4":
         root = CALIBRATION / "nvfp4"
-        paths += sorted((root / "tile_tails").glob("short_primitive_*.jsonl")) + sorted(
-            (root / "full_tile").glob("primitive_*.jsonl")
+        paths += panels(root / "tile_tails", "short_primitive_*.jsonl") + panels(
+            root / "full_tile", "primitive_*.jsonl"
         )
     return paths
 
@@ -146,35 +145,12 @@ def fit(p, data):
     return dict(zip(fields, best[1], strict=True))
 
 
-def auxiliary_source(precision):
-    name = "mx_auxiliary" if precision == MX else "auxiliary"
-    return Path("datasets/profiles/b200") / (name + ".json")
-
-
-def create():
-    source = json.loads(auxiliary_source("fp8").read_text())
-    resources = source["resources"] | {"mxfp4_tensor_rate_factor": 2.0}
-    profile = {"scope": SCOPE, "schema": 1, "resources": resources, "precision": {}, "graph_handoffs": {}}
-    for p in DTYPES:
-        base = json.loads(auxiliary_source(p).read_text())
-        data, catalog = observations(p, resources)
-        rates = fit(p, data)
-        auxiliary = {
-            k: v
-            for k, v in base["auxiliary"].items()
-            if k.split("/")[0] in ("shared", p) and k.split("/")[1] not in ("w13", "w2")
-        }
-        profile["graph_handoffs"].update(base["graph_handoffs"])
-        profile["precision"][p] = {
-            "catalog": catalog,
-            "rates": rates,
-            "auxiliary": auxiliary,
-            "edges": base["graph_edges"],
-            "calibration_stages": data.shape[1],
-            "masked_stages": int((data[4] > 0).sum()),
-        }
-    # Register executed symbols from historical traces. No durations from
-    # the archive enter observations(), fit() or the new blind split.
+def signatures(resources):
+    """Only executed symbols are imported from archived cases. No elapsed times."""
+    profile = {
+        "resources": resources,
+        "precision": {p: {"catalog": observations(p, resources)[1]} for p in DTYPES},
+    }
     for path in archive_measurement_paths()[0]:
         for r in read_rows(path):
             c = r["case"]
@@ -186,7 +162,10 @@ def create():
                     symbols = catalog.setdefault(stage.kind, [])
                     if stage.symbol not in symbols:
                         symbols.append(stage.symbol)
-    return profile
+    for collect in (extension, controls):
+        for kind, symbols in collect(profile).items():
+            profile["precision"][MX]["catalog"][kind].extend(symbols)
+    return {k: v["catalog"] for k, v in profile["precision"].items()}
 
 
 def audit(profile):
@@ -199,7 +178,7 @@ def audit(profile):
         ref = lookup[c["id"]]
         if r["case"] != c or r["histograms"] != ref["histograms"] or ref["route"] != r["route"]:
             raise ValueError("unpaired NCU case")
-        result = replay(spec(ref), profile)
+        result = lower(spec(ref), profile)
         projections = [a for a in result["routes"][0]["stages"] if "tile" in a]
         for x, n in zip(projections, r["projections"], strict=True):
             q = n["metrics"]
@@ -232,10 +211,83 @@ def audit(profile):
     return records
 
 
-if __name__ == "__main__":
-    model = create()
-    print({k: q["rates"] for k, q in model["precision"].items()}, flush=True)
-    evidence = audit(model)
-    REPORT.mkdir(exist_ok=True, parents=True)
-    (REPORT / "counters.json").write_text(json.dumps(evidence, indent=2) + "\n")
-    PROFILE.write_text(json.dumps(model, indent=2) + "\n")
+def designs(counters):
+    if counters:
+        for e, t in [(4, 16), (4, 64), (4, 256), (6, 16), (6, 64)]:
+            c = {
+                "precision": MX,
+                "hidden_size": 3840,
+                "inter_size": 2048,
+                "num_tokens": t,
+                "num_experts": e,
+                "global_num_experts": 64 * e,
+                "ep": 64,
+                "expert_offset": 0,
+                "topk": 6,
+                "distribution": "balanced",
+                "split": "mx_counters",
+            }
+            yield c | {"id": identity(c)}
+    else:
+        for c in cases("blind"):
+            if c["precision"] == MX:
+                h, i = (2816, 1280) if c["hidden_size"] == 3328 else (4352, 2560)
+                c.update(hidden_size=h, inter_size=i, split="mx_fresh")
+                yield c | {"id": identity(c)}
+
+
+def extension(model):
+    resources = model["resources"]
+    result = {"w13": [], "w2": []}
+    counters = extract_counters(read_rows(RAW / "mx_counters.jsonl"), RAW / "mx_counters.csv")
+    for c, r in zip(designs(True), counters, strict=True):
+        if c != r["case"] or r["route"]["boundary"] != LOCAL_EXPERT_BOUNDARY:
+            raise ValueError("unexpected MXFP4 counter case")
+        names = [event["symbol"] for event in r["projections"]]
+        stages = lower_kernels([*names, "moe::dev::finalize::finalizeKernel"], LOCAL_EXPERT_BOUNDARY)
+        locality = locality_for(c, r["histograms"], resources)
+        for stage, event in zip(stages[:2], r["projections"], strict=True):
+            _, work = projection(c, r["histograms"][0], stage, resources, locality)
+            split_k_counts(work, stage.cluster, stage.tile)
+            count = event["metrics"][METRICS[2]]
+            if count != work["tensor_instructions"]:
+                raise ValueError(f"unverified {stage.symbol}: {count} vs {work['tensor_instructions']}")
+            symbols = result[stage.kind]
+            if (
+                stage.symbol not in model["precision"][MX]["catalog"][stage.kind]
+                and stage.symbol not in symbols
+            ):
+                symbols.append(stage.symbol)
+    return result
+
+
+def controls(model):
+    resources = model["resources"]
+    symbols = {"w13": [], "w2": []}
+    count = 0
+    for name in ("alignment", "mx_static"):
+        rows, csv = RAW / (name + ".jsonl"), RAW / (name + ".csv")
+        for r in extract_counters(read_rows(rows), csv):
+            c = r["case"]
+            p = c["precision"]
+            h = r["histograms"]
+            ctx = locality_for(c, h, resources)
+            names = [x["symbol"] for x in r["projections"]] + ["moe::dev::finalize::finalizeKernel"]
+            stages = lower_kernels(names, r["route"]["boundary"])
+            for stage, event in zip(stages[:2], r["projections"], strict=True):
+                _, work = projection(c, h[0], stage, resources, ctx)
+                observed = event["metrics"][METRICS[2]]
+                if (
+                    observed != work["tensor_instructions"]
+                    or r["storage"][stage.kind]["bytes"]
+                    != work["packed_weight_bytes_per_expert"] * c["num_experts"]
+                ):
+                    raise ValueError("counter or storage mismatch")
+                count += 1
+                if stage.symbol not in model["precision"][p]["catalog"][stage.kind]:
+                    if p != MX or c["num_tokens"] != 1 or stage.scheduling != "static":
+                        raise ValueError("unexpected kernel")
+                    symbols[stage.kind].append(stage.symbol)
+    if count != 10:
+        raise ValueError("incomplete alignment controls")
+    return symbols
