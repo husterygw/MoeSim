@@ -1,0 +1,13 @@
+{
+  "hidden_size": 1920,
+  "intermediate_size": 704,
+  "histogram": [6, 11, 16, 8],
+  "cache": "rotating",
+  "banks": 2,
+  "execution": {
+    "warmup_cycles": 3,
+    "repeats": 8,
+    "weight_sequence": [0, 1],
+    "reuse_activation": true
+  }
+}

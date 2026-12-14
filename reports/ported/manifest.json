@@ -1,0 +1,21 @@
+{
+  "mode": "ported",
+  "inputs_sha256": "02aee729e1cea73caafbdbd3b2fd1e7d22d79775a1d6b7ac79f159bb498ea123",
+  "sources_sha256": "b601f33bc6adbfcf3feccdb7febf1359f22009bf79f229ee9df69a1664b807ec",
+  "files": {
+    "moe_sim/migration/resources.py": "8a5aa8589150d9b99fb46a1dcc1b540af62559e063a86614fc6f9fb660f1c918",
+    "moe_sim/migration/ported.py": "af7a55bb382f635c5488e53c0064a16cc33fd3f5b5eaa228e48f1082f84bf562",
+    "experiments/cross_device/ported.py": "d3eeb1bbdfd6a628e4a1d78d8cfe58f33bbed461350e142194ac06767308070e",
+    "experiments/cross_device/snapshots.py": "f29b7ea29ca6380d3d75afc17f4e27b183a979c3d46d2d590a6d5ab3f0bad78f",
+    "configs/devices/b200.json": "e7ba0c57c012d0ea47640adc21c7f2852e2254e295a019533342b39c13a8873e",
+    "configs/devices/b300_148.json": "6876b8bc630ad2c84aa20d5095053e5b14b5a47a218ee60e01348c0af22b3131",
+    "configs/devices/b300_160.json": "ed4e9a0d9217e5350365b7b0aed4cf049d70503867f5b4d1039827e9419aad5c",
+    "configs/devices/dv100p.json": "49b09171e456f2c9bdfbfcad356a921b322e6ca509e49c67c9f5bd21450ff9c8",
+    "configs/devices/dv105.json": "94cac7a1c522a87ef2d25ae99f5736fad8213ef6544906247892296ffa00339f",
+    "datasets/splits/resource.json": "da7039999b9f679d3dd1e7f8f2842e35ef4124792d7409fbd27a11b54c3b3e62",
+    "datasets/splits/tiles.json": "c030524aae57ae0077317d429f9daabe1688ccd958057603850ee4dcdf60c475"
+  },
+  "records": 5535,
+  "target_timings_used": false,
+  "predictions_sha256": "6d5e430b87a4a59aede60d8541114fb3c9899c47e9dd0cdb152587f16320b5dd"
+}

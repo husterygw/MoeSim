@@ -10,3 +10,22 @@ target_include_directories(moe_fixed_grouped PRIVATE "${CUTLASS_ROOT}/include")
 set_target_properties(moe_fixed_grouped PROPERTIES CUDA_ARCHITECTURES OFF CUDA_STANDARD 20)
 target_compile_options(moe_fixed_grouped PRIVATE -gencode=arch=compute_100a,code=sm_100a -O3 --expt-relaxed-constexpr -lineinfo -Xptxas=-v)
 target_link_libraries(moe_fixed_grouped PRIVATE CUDA::cudart CUDA::cuda_driver)
+
+# Keep the original compiled control separate from instrumented ring variants.
+add_executable(moe_resource_ring microbench/fixed_grouped/grouped.cu)
+target_compile_definitions(moe_resource_ring PRIVATE RESOURCE_PROBES)
+target_include_directories(moe_resource_ring PRIVATE "${CUTLASS_ROOT}/include")
+set_target_properties(moe_resource_ring PROPERTIES CUDA_ARCHITECTURES OFF CUDA_STANDARD 20)
+target_compile_options(moe_resource_ring PRIVATE -gencode=arch=compute_100a,code=sm_100a -O3 --expt-relaxed-constexpr -lineinfo -Xptxas=-v)
+target_link_libraries(moe_resource_ring PRIVATE CUDA::cudart CUDA::cuda_driver)
+
+add_executable(moe_resource_stream microbench/fixed_grouped/stream.cu)
+set_target_properties(moe_resource_stream PROPERTIES CUDA_ARCHITECTURES 100 CUDA_STANDARD 17)
+
+# Separate SASS for the matched TMEM conversion and store controls.
+add_executable(moe_store_probe microbench/fixed_grouped/grouped.cu)
+target_compile_definitions(moe_store_probe PRIVATE STORE_PROBES)
+target_include_directories(moe_store_probe PRIVATE "${CUTLASS_ROOT}/include")
+set_target_properties(moe_store_probe PROPERTIES CUDA_ARCHITECTURES OFF CUDA_STANDARD 20)
+target_compile_options(moe_store_probe PRIVATE -gencode=arch=compute_100a,code=sm_100a -O3 --expt-relaxed-constexpr -lineinfo -Xptxas=-v)
+target_link_libraries(moe_store_probe PRIVATE CUDA::cudart CUDA::cuda_driver)

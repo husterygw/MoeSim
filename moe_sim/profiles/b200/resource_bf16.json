@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "scope": "b200_sm100a_bf16_graph",
+  "device": {
+    "name": "NVIDIA B200",
+    "sku": "b200",
+    "architecture": "sm100a",
+    "sm_count": 148,
+    "l2_bytes": 132644864,
+    "bf16_flops_per_s": 2250000000000000,
+    "hbm_bytes_per_s": 7700000000000
+  },
+  "memory": {
+    "bandwidth": {
+      "l2": {
+        "blocks": [
+          0,
+          1,
+          32,
+          148,
+          444
+        ],
+        "bytes_per_us": [
+          0,
+          56545.29767040553,
+          1847711.013215859,
+          8508182.456140352,
+          18209001.251564458
+        ]
+      },
+      "hbm": {
+        "blocks": [
+          0,
+          1,
+          32,
+          148,
+          444
+        ],
+        "bytes_per_us": [
+          0,
+          52910.41915719158,
+          1698356.6330920686,
+          6513948.499515972,
+          7423774.051191527
+        ]
+      },
+      "store": {
+        "blocks": [
+          0,
+          1,
+          8,
+          32,
+          74,
+          148
+        ],
+        "bytes_per_us": [
+          0,
+          95490.0282305801,
+          658653.2663316582,
+          1804777.969018933,
+          2424832.0,
+          2722491.0179640716
+        ]
+      }
+    },
+    "tma_ready_us": {
+      "l2": 0.385625,
+      "hbm": 0.8008517450556025
+    },
+    "cache_miss": {
+      "ratios": [
+        0,
+        0.2501235177865613,
+        0.4998764822134387,
+        0.75,
+        1.0001235177865613,
+        1.2498764822134387,
+        1.9998764822134387,
+        3.0
+      ],
+      "fractions": [
+        0,
+        0.0,
+        0.000617741536940944,
+        0.5598752470355731,
+        0.9779991817957268,
+        0.9786447524458939,
+        1,
+        1
+      ]
+    }
+  },
+  "template_resources": {
+    "threads": 128,
+    "tmem_columns": 64,
+    "resident_ctas": 1,
+    "smem_bytes": 49280,
+    "registers_per_thread": 40
+  },
+  "activation": {
+    "launch_us": 2.519999979995191,
+    "elements_per_us": 952901.7205462105
+  },
+  "fixed": {
+    "direct_readmit_us": 1.1266663306451612,
+    "launch_us": 2.924,
+    "cold_protocol_us": 5.73,
+    "task_us": 0.35165625,
+    "lookup_level_us": 0.06542857142857142,
+    "cta_setup_us": 0.2650000000000001,
+    "mma_issue_us": 0.10318650793650792,
+    "mma_sync_us": 0.19831349206349208,
+    "refill_us": 0.09361309523809536,
+    "store_setup_us": 1.5994015748031498,
+    "epilogue_us": 1.244000000000001,
+    "output_bytes_per_us_per_cta": 81280.0,
+    "tma_latency_us": 0.2649166666666666,
+    "tma_dram_extra_us": 0.5112750000000001
+  },
+  "worker": {
+    "signature_hashes": [
+      "0f25f75845af3f1063917f01d4349ce82e43f3015e3d75730c8b40ba98ecfba7",
+      "4095f9fa197c85cda864b9a0427951c9c71bcfff01c54f139c3a49ec5c44faf3",
+      "8a5a0d9f3889015a7338a6c5491f78c1ebbdc641e1b0560bae62bb061733ae51",
+      "b549f32803dc283b87735f6e7ec9641eefdecbe42a83c472d2ae1c13d0ed569a",
+      "b9fa7a00dd5969005578463559431cd095a8732ea0e0ecd253f67415d83cda8f"
+    ],
+    "routing_us": 5.599999999999909,
+    "combine_us": 6.305000000000177,
+    "overlap_us": 2.240000000000009,
+    "hbm_bytes_per_us": 7214190.198165981
+  },
+  "evidence": {
+    "moe_sim/profiles/b200/fixed_bf16.json": "0176a4ccfc35524e70d7a9a09a62ffc87f82fa34a9a20f0e1517101225b7e648",
+    "datasets/raw/b200/resource/primitive_train.jsonl": "235391951a07c9162fddaeb7eb4c9a69859875ad3e6d1dd21d039e3e7e40be4c",
+    "datasets/raw/b200/resource/joint_calibration.jsonl": "3c00a96ce06a03c1dcb791b02da1fc6312cc28e9588add15d81d35b47ac6e1b6",
+    "datasets/raw/b200/resource/ready_control.jsonl": "3ea0d3fc5572569a5cd7a3dc572532b42604c96f836da5329512cdc28de3a0e8",
+    "datasets/raw/b200/resource/stream.jsonl": "23aab5369942b342050e31395df2c19b3456fcf53b56b0c680d3bafb540dfd82",
+    "datasets/raw/b200/resource/worker_train.jsonl": "37b24452b0613d4cc4b29a03848e3bd1c4b8d837ff98e79eb4e80c6d6c6e0902"
+  },
+  "provenance": {
+    "fixed": "ring_control_differences_and_slopes",
+    "mma_issue_us": "dependent_burst_proxy",
+    "worker": "stage_composites_no_total_latency",
+    "bandwidth": "imported_tma_and_mixed_ldg_store",
+    "output_bytes_per_us_per_cta": "fixed_prior",
+    "cache_miss": "imported_gemm"
+  }
+}

@@ -1,34 +1,47 @@
 from dataclasses import replace
 
-import pytest
-
 from moe_sim.kernel.production import Stage
-from moe_sim.microarch import load
-from moe_sim.simulator.production import is_nvfp4_m64, masked_service_us, projection_demand, route_context
-from moe_sim.workload.archive import SERVICE_HISTOGRAMS, primitive_cases, service_cases, short_service_cases, wide_cases
-
+from moe_sim.lowering.demand import is_nvfp4_m64, projection_demand, route_context
+from moe_sim.resources import profile_for
+from moe_sim.workload.archive import (
+    SERVICE_HISTOGRAMS,
+    primitive_cases,
+    service_cases,
+    short_service_cases,
+    wide_cases,
+)
 
 WIDE = Stage("w13", "test", (192, 128, 256), (1, 2, 1), 3, "persistent", True)
 
 
-def demands(rows, *, stage=WIDE, correction=None):
-    case = dict(precision="nvfp4", hidden_size=3584, inter_size=1024, num_experts=len(rows),
-                num_tokens=sum(rows), topk=1)
-    resources = load()
-    return projection_demand(case, rows, stage, resources, route_context(case, [rows], resources),
-                             wide_activation_reuse=correction)
+def demands(rows, *, stage=WIDE):
+    case = dict(
+        precision="nvfp4",
+        hidden_size=3584,
+        inter_size=1024,
+        num_experts=len(rows),
+        num_tokens=sum(rows),
+        topk=1,
+    )
+    resources = profile_for("resource_ref")
+    return projection_demand(
+        case,
+        rows,
+        stage,
+        resources,
+        route_context(case, [rows], resources),
+    )
 
 
 def test_masked_and_full_ctas_issue_same_work_but_read_full_gather_packets():
     full = [384] * 64
     tails = [193] * 64
-    _, original = demands(tails)
-    _, matched_full = demands(full, correction=.6237)
-    _, corrected = demands(tails, correction=.6237)
-    assert corrected["issued_flops"] == matched_full["issued_flops"]
-    assert corrected["requested_l2_read_bytes"] == pytest.approx(matched_full["requested_l2_read_bytes"])
-    assert corrected["requested_l2_read_bytes"] > original["requested_l2_read_bytes"]
-    assert corrected["wide_masked_gather_slots"] > 0
+    _, matched_full = demands(full)
+    _, masked = demands(tails)
+    assert masked["logical_flops"] < matched_full["logical_flops"]
+    assert masked["issued_flops"] == matched_full["issued_flops"]
+    assert masked["requested_l2_read_bytes"] == matched_full["requested_l2_read_bytes"]
+    assert masked["wide_masked_gather_slots"] > 0
     assert matched_full["wide_masked_gather_slots"] == 0
 
 
@@ -40,9 +53,11 @@ def test_varied_tail_masks_have_less_coincident_mask_exposure():
     assert ragged["wide_masked_gather_slots"] < uniform["wide_masked_gather_slots"]
 
 
-def test_unrelated_projection_never_uses_wide_correction():
+def test_w2_gathers_only_valid_rows():
     stage = replace(WIDE, kind="w2", fused_activation=False)
-    assert demands([256] * 64, stage=stage) == demands([256] * 64, stage=stage, correction=.6237)
+    _, full = demands([384] * 64, stage=stage)
+    _, tails = demands([193] * 64, stage=stage)
+    assert tails["requested_activation_bytes"] < full["requested_activation_bytes"]
 
 
 def test_blind_wide_geometries_are_disjoint():
@@ -61,22 +76,13 @@ def test_blind_wide_geometries_are_disjoint():
 
 
 def test_service_mask_controls_conserve_issued_tiles_and_valid_rows():
-    ref = demands([256] * 64, correction=.65)[1]
+    ref = demands([256] * 64)[1]
     for key in ("paired224_288", "paired193_319", "spread_32", "single_hot", "range_hot"):
         pattern = SERVICE_HISTOGRAMS[key]
-        matched = demands(list(pattern) * (64 // len(pattern)), correction=.65)[1]
+        matched = demands(list(pattern) * (64 // len(pattern)))[1]
         assert matched["logical_flops"] == ref["logical_flops"]
         assert matched["issued_flops"] == ref["issued_flops"]
         assert matched["wide_masked_rows_per_cluster_slot"] == ref["wide_masked_rows_per_cluster_slot"]
-
-
-def test_nvfp4_mask_ramp_caps_at_the_measured_k_depth():
-    work = {"masked_rows_per_cluster_slot": 1000., "projection_k_steps": 8}
-    model = {"masked_row_cluster_us": .65, "masked_overlap_fraction": .5, "masked_k_saturation_steps": 16}
-    assert masked_service_us(100., work, model) == pytest.approx(275.)
-    assert masked_service_us(100., work | {"projection_k_steps": 16}, model) == pytest.approx(600.)
-    assert masked_service_us(100., work | {"projection_k_steps": 24}, model) == pytest.approx(600.)
-    assert masked_service_us(100., work | {"masked_rows_per_cluster_slot": 0.}, model) == 0.
 
 
 def test_m64_gather_model_is_scoped_to_the_observed_unrolled_w13():

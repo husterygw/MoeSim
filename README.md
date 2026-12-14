@@ -1,82 +1,61 @@
 # MoE-Sim
 
-独立的本地 MoE 微架构仿真工程。输入包括 rank 内逐 expert 的有效行数、存储容量和权重对象。输出包括 W13、SwiGLU、W2 的时间、逻辑与实发工作量以及资源敏感度。CPU 预测加载已固化的 B200 profile。
+MoE-Sim 在 CPU 上预测单个 GPU rank 执行专家计算的耗时，输出 GPU 时间（µs）、各阶段工作量和资源诊断。校准和验证以 B200 上的 CUDA Graph 为准。生产回放需要提供实际选择的内核和各专家收到的行数。跨卡分发、All-to-All、跨卡归并及其与计算的重叠在模型范围之外。
 
-| 范围 | B200 实测 | 当前状态 |
-|---|---:|---|
-| 固定 BF16 Grouped GEMM | 48 个留出配置 | P50 10.43%，P90 20.15%，放行指标为 5% / 10% |
-| Tensor 指令与 worker 映射 | 7 个 Nsight 样例，3 个 CTA trace | 指令计数和映射全部一致 |
-| vLLM 生产路径 | 5,022 条 B200 归档 shape | 四种精度均达到 P50≤10%、P90≤20%，NVFP4 为 5.84% / 19.61% |
-| B300 | 冻结 B200 源 profile 加目标规格 | 可计算同机制迁移场景，当前无同边界 B300 实测进行验收 |
+## 开始使用
 
-详见 [B200 实验说明](docs/b200.md)、[固定模板报告](reports/b200_fixed_validation.json) 、[vLLM 路径报告](reports/b200_vllm_library.json) 和 [归档 shape 验收](docs/b200_archive_replay.md)。
-
-共享 Tensor 服务率、Graph 参数与最新盲验见 [生产参数精简](docs/b200_moe_compact.md)。NVFP4 尾块校准见 [NVFP4 验收](docs/b200_nvfp4_routing.md)。
-
-每 rank 4、6、32 个专家的单卡外推结果见 [B200 小专家数验证](docs/b200_small_experts.md)。
-
-DeepSeek V4 的 MXFP4×MXFP8 本地专家仿真、留出误差与 8 卡 EP 实测见 [B200 DeepSeek V4 MoE 执行路径](docs/b200_deepseek_v4.md)。
-
-## 预测
+在工程根目录使用 Python 3.10 或更高版本。普通预测只需安装 NumPy，所有校准参数已经固化。
 
 ```bash
-python -m pip install -e .
-moe-sim predict --workload configs/workloads/bf16_example.json
-moe-sim migrate --workload configs/workloads/bf16_example.json \
-  --target configs/devices/b300.json
+python -m pip install -e '.[test]'
+moe-sim resource export-plan --workload configs/workloads/bf16_residency.json --out outputs/plan.json
+moe-sim resource predict --plan outputs/plan.json --sensitivity --out outputs/fixed.json
+moe-sim resource replay-production --workload configs/workloads/bf16_observed.json --out outputs/worker.json
+moe-sim resource replay-production --workload configs/workloads/low_precision/fp8.json --out outputs/fp8.json
+moe-sim resource migrate --workload configs/workloads/low_precision/nvfp4.json \
+  --target configs/devices/b300_148.json --sensitivity --out outputs/target.json
+```
+
+省略 `--out` 可直接查看 JSON。预测和生产回放支持 `--trace outputs/events.jsonl`。固定模板的 trace 记录事件，低精度记录阶段或波次。默认运行 Python 参考解。需要批量运行时可以编译[可选 C++ 后端](docs/fast.md)，再指定 `--solver resource_fast`。
+
+| 输入 | 计算范围 | 选择方式 |
+|---|---|---|
+| [固定 BF16](configs/workloads/bf16_residency.json) | 已分配的专家行 → W13 → SwiGLU → W2，输出尚未合并 | 先导出计划，默认启用事务与跨调用驻留。单投影可指定 `--boundary prepared_w13` 或 `prepared_w2` |
+| [生产 BF16](configs/workloads/bf16_observed.json) | 已准备的路由 logits 到合并后的 token | 按观测签名重放持久化 worker |
+| [FP8、Block FP8、NVFP4](configs/workloads/low_precision/) | 已准备的 logits 和 BF16 激活到合并后的 token，含路径内量化 | 自动选择 FP8 / NVFP4 的分块服务模型或 Block FP8 的流水模型 |
+| [MXFP4 × MXFP8](configs/workloads/low_precision/mxfp4_mxfp8.json) | 已量化的 MXFP8 输入到本地合并输出 | 流水模型。输入量化在计时边界外 |
+
+[建模原理与参数](docs/model.md)说明如何从专家行数得到资源需求。使用 [B300、DV100P 和 DV105 规格](docs/ported.md)时，迁移结果以相同内核机制为前提。目标机精度尚未验证。
+
+## 离线验证
+
+```bash
 python -m pytest -q
+moe-sim resource validate --jobs 8 --out outputs/validation.json
+python -m experiments.within_device.residency_validation --jobs 8 --out outputs/residency
 ```
 
-输入支持 histogram、逐项 experts 或显式种子的合成分布。每个 expert 可提供 id、rows、capacity 和 weight。schedule 可选 direct 或 static_strided。BF16、FP8、Block FP8 和 NVFP4 都可查询逻辑存储和 scale。通用 predict 入口使用固定 BF16 模板。生产路径用 `replay-production --workload` 接收实际 kernel 签名和 histogram，并直接加载固化的 B200 生产 profile。可用 `--profile` 指定其他生产参数。缺少对应模板会返回 unsupported。
+第二条命令检查数据和参数，重算 5,535 个 B200 请求，逐项核对[冻结预测](reports/ported/manifest.json)，再按数据集与精度计算绝对百分比误差。第三条另做 BF16 缓存与调度干预，含消融分析，耗时较长。校验数据完整性与判断误差是否通过验收是两项独立检查。
 
-```mermaid
-flowchart LR
-    H[逐 expert 有效行与权重对象] --> G[W13 和 W2 tile]
-    G --> S[CTA 分配与任务队列]
-    S --> A[A / B 物理面板]
-    A --> L[L2 和 HBM]
-    L --> T[TMA 搬入 SMEM 双缓冲]
-    T --> M[tcgen05 MMA 累加到 TMEM]
-    M --> E[TMEM 读出和写回]
-    E --> P[时延、实发工作量、资源敏感度]
-```
+| [本地实测汇总](reports/fast/parity.json) | 请求数 | P50 | P90 |
+|---|---:|---:|---:|
+| 固定 BF16 投影 | 48 | 4.28% | 12.38% |
+| 生产 BF16 | 24 | 2.31% | 4.06% |
+| FP8 | 1,518 | 5.65% | 14.76% |
+| Block FP8 | 1,581 | 5.61% | 11.78% |
+| NVFP4 | 1,964 | 4.99% | 14.70% |
+| MXFP4 × MXFP8 | 400 | 7.04% | 17.20% |
 
-## 工程目录
+表中合并了不同用途的样本。生产数据来自本地 vLLM 0.32 路径，包含按 ops_simu 形状重测的数据。没有把归档版本的时延当作本地测量。**固定 BF16 投影 P90 超过 10% 门槛**。小专家数 FP8 和 NVFP4 也有独立分组超过门槛，详见[适用限制](docs/model.md#适用限制)。资源敏感度用于定位待验证的瓶颈。
 
-```text
-configs/{architectures,devices,kernels,workloads}/  设备规格、模板和示例输入
-moe_sim/                                          仿真、校准、迁移与 CLI
-  profiles/b200/                                  随 Python 包发布的固定 BF16、生产路径和 MXFP4 参数
-microbench/{fixed_grouped,library_moe}/             固定模板和实际 vLLM 路径探针
-datasets/
-  raw/b200/fixed_grouped/                          固定模板、计数器和 SwiGLU 数据
-  raw/b200/production/{routes,calibration,validation,diagnostics}/
-    routes/deepseek_v4/                            V4 选核记录
-    calibration/mxfp4/                            基础原语、计数器和尾块校准
-    validation/mxfp4/{deepseek_v4,tail}/            V4 与 EP8 实测、尾块独立盲验
-    diagnostics/mxfp4_tail/                       固定签名的尾块对照
-  processed/                                      B200、B300 归档 shape 清单
-  profiles/b200/references/                        参数复算所用的参考快照
-experiments/{within_device,cross_device}/           B200 校准与验收、B200→B300 同模板回放
-tests/{unit,geometry,solver,integration,regression}/
-reports/                                          验收报告与来源记录
-docs/                                             实测范围、计时边界和复现命令
-```
+## 目录
 
-固定模板的调度和权重局部性探针实现在 `microbench/fixed_grouped/grouped.cu`。低精度、PDL 和实际选核采集集中在 `microbench/library_moe/`。GEMM 公共原语通过 `import-gemm-profile` 导入。
-
-新增架构将规格放在 `configs/architectures/`，每款设备的规格放在 `configs/devices/`。测量数据和参考快照按设备放在 `datasets/`，可发布的默认参数按设备放在 `moe_sim/profiles/`，并在打包配置中登记。
-
-## 复现
-
-在工程根目录执行。校准需要同级 `gemm-sim` 的 B200 微基准 profile，验收需要 PyArrow 及同级 `ops_simu` 的归档 Parquet。可通过 `--gemm-sim` 和 `--archive` 指定其他位置。
-
-```bash
-python -m pip install -e '.[archive,test]'
-python -m experiments.within_device.b200 calibrate --out-dir outputs/calibration
-python -m experiments.within_device.b200 validate --out-dir outputs/validation
-python -m experiments.within_device.b200_mxfp4 reproduce --out-dir outputs/mxfp4
-python -m experiments.cross_device.b200_to_b300 --out outputs/b200_to_b300.json
-```
-
-验收读取保留的本机 B200 实测数据，可在 CPU 上复算。重新采集固定模板和生产数据的入口见 [B200 实验说明](docs/b200.md) 与 [NVFP4 验收](docs/b200_nvfp4_routing.md)。
+| 位置 | 用途 |
+|---|---|
+| `configs/workloads`、`configs/devices` | 输入样例与硬件快照 |
+| `moe_sim/workload`、`kernel`、`ir`、`geometry`、`lowering` | 工作负载、签名识别、执行计划与资源需求 |
+| `moe_sim/microarch`、`resources`、`scheduler`、`engine` | 缓存、共享带宽、任务调度与时间求解 |
+| `moe_sim/profiles`、`calibration`、`migration` | 固定参数、离线校准与硬件映射 |
+| `moe_sim/diagnostics`、`analysis`、`fast` | 预测入口、误差统计与可选加速 |
+| `microbench`、`experiments` | GPU 探针、生产采集、校准及验证脚本 |
+| `datasets`、`reports`、`tests` | 原始证据与划分、验证报告、回归测试 |

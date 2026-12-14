@@ -145,7 +145,7 @@ def reference(x, w13, w2, ids, router):
 
 
 def activation_cases():
-    from vllm import _custom_ops  # Registers torch.ops._C kernels.
+    from vllm import _custom_ops  # noqa: F401  # Registers torch.ops._C kernels.
 
     for rows, intermediate in product((1, 8, 64, 256, 1024, 4096, 12288), (768, 1536, 2048)):
         x = torch.ones((rows, 2 * intermediate), dtype=torch.bfloat16, device="cuda")

@@ -21,7 +21,9 @@ def projection_kind(name):
         return "flashinfer_trtllm"
     if lower == "fused_moe_kernel":
         return "triton"
-    if "cutlass" in lower and ("gemmuniversal" in lower or "gemm_kernel" in lower or "cutlass_3x_group_gemm" in lower):
+    if "cutlass" in lower and (
+        "gemmuniversal" in lower or "gemm_kernel" in lower or "cutlass_3x_group_gemm" in lower
+    ):
         return "cutlass"
     return None
 
@@ -35,8 +37,7 @@ def trace_stages(row):
     """Use the launched kernel, including runtime fallback, as the route evidence."""
     stages = []
     events = row.get("cuda_kernel_trace", [])
-    projection_positions = [index for index, event in enumerate(events)
-                            if projection_kind(event["name"])]
+    projection_positions = [index for index, event in enumerate(events) if projection_kind(event["name"])]
     projections = dict(zip(projection_positions, ("w13", "w2"))) if len(projection_positions) == 2 else {}
     for index, event in enumerate(events):
         name = event["name"]
@@ -46,24 +47,45 @@ def trace_stages(row):
             n = int(match["a"] if "_transOut_" in name else match["b"])
             fused = "swiglu" in name.lower()
             stage = projections[index]
-            projection_n, projection_k = ((2 * row["intermediate_size"], row["hidden_size"]) if stage == "w13"
-                                          else (row["hidden_size"], row["intermediate_size"]))
+            projection_n, projection_k = (
+                (2 * row["intermediate_size"], row["hidden_size"])
+                if stage == "w13"
+                else (row["hidden_size"], row["intermediate_size"])
+            )
             tasks = sum(ceil(rows / m) for rows in row["histogram"]) * ceil(projection_n / n)
-            stages.append(dict(stage=stage, tile=[m, n, int(match["k"])], stages=int(match["stages"]),
-                               cluster=[int(match[coordinate]) for coordinate in ("c0", "c1", "c2")],
-                               swiglu_fused=fused, duration_us=event["duration_us"], kernel=name,
-                               geometric_output_tiles=tasks, logical_flops=2 * sum(row["histogram"]) *
-                               projection_n * projection_k))
+            stages.append(
+                dict(
+                    stage=stage,
+                    tile=[m, n, int(match["k"])],
+                    stages=int(match["stages"]),
+                    cluster=[int(match[coordinate]) for coordinate in ("c0", "c1", "c2")],
+                    swiglu_fused=fused,
+                    duration_us=event["duration_us"],
+                    kernel=name,
+                    geometric_output_tiles=tasks,
+                    logical_flops=2 * sum(row["histogram"]) * projection_n * projection_k,
+                )
+            )
         elif index in projections:
             stages.append(dict(stage=projections[index], duration_us=event["duration_us"], kernel=name))
         elif "routing" in name.lower() and "finalize" not in name.lower():
             stages.append(dict(stage="routing_and_dispatch", duration_us=event["duration_us"], kernel=name))
         elif "activationdeepseek" in name.lower():
-            stages.append(dict(stage="swiglu_and_intermediate_quantization", duration_us=event["duration_us"], kernel=name))
+            stages.append(
+                dict(
+                    stage="swiglu_and_intermediate_quantization",
+                    duration_us=event["duration_us"],
+                    kernel=name,
+                )
+            )
         elif "act_and_mul_kernel" in name.lower():
             stages.append(dict(stage="swiglu", duration_us=event["duration_us"], kernel=name))
         elif any(term in name.lower() for term in ("quant", "cvt_fp16_to_fp4", "absmax_reduction")):
-            phase = "input_quantization" if not projection_positions or index < projection_positions[0] else "intermediate_quantization"
+            phase = (
+                "input_quantization"
+                if not projection_positions or index < projection_positions[0]
+                else "intermediate_quantization"
+            )
             stages.append(dict(stage=phase, duration_us=event["duration_us"], kernel=name))
         elif "finalize" in name.lower() or "moe_sum" in name.lower():
             stages.append(dict(stage="weighted_combine", duration_us=event["duration_us"], kernel=name))
@@ -80,8 +102,13 @@ def audit(paths):
         for row in read_rows(path):
             if row["kind"] != "library_moe":
                 raise ValueError("library report requires production MoE records")
-            key = (row["precision"], row.get("selected_backend", row["backend"]), observed_backend(row),
-                   row["boundary"], row["protocol"])
+            key = (
+                row["precision"],
+                row.get("selected_backend", row["backend"]),
+                observed_backend(row),
+                row["boundary"],
+                row["protocol"],
+            )
             groups[key].append(row)
     result = []
     for (precision, backend, observed, boundary, protocol), rows in groups.items():
@@ -92,20 +119,38 @@ def audit(paths):
             traced = trace_stages(row)
             by_stage = {stage["stage"]: stage for stage in traced if "tile" in stage}
             if "w13" in by_stage and "w2" in by_stage:
-                joint.update(((
-                    tuple(by_stage["w13"]["tile"]), by_stage["w13"]["stages"],
-                    tuple(by_stage["w2"]["tile"]), by_stage["w2"]["stages"],
-                ),))
+                joint.update(
+                    (
+                        (
+                            tuple(by_stage["w13"]["tile"]),
+                            by_stage["w13"]["stages"],
+                            tuple(by_stage["w2"]["tile"]),
+                            by_stage["w2"]["stages"],
+                        ),
+                    )
+                )
             for stage in traced:
                 intervals[stage["stage"]].append(stage["duration_us"])
-        result.append({
-            "precision": precision, "backend": backend, "observed_backend": observed, "boundary": boundary, "protocol": protocol, "samples": len(rows),
-            "phase_counts": dict(phase_counts), "trace_count": sum(bool(row.get("cuda_kernel_trace")) for row in rows),
-            "gate": "requires_backend_specific_calibration",
-            "median_graph_us": {phase: median(row["median_us"] for row in rows if row["stage"] == phase)
-                                for phase in phase_counts},
-            "profiled_eager_median_us": {stage: median(values) for stage, values in intervals.items()},
-            "observed_templates": [{"w13_tile": a, "w13_stages": sa, "w2_tile": b, "w2_stages": sb, "count": count}
-                                   for (a, sa, b, sb), count in sorted(joint.items())],
-        })
+        result.append(
+            {
+                "precision": precision,
+                "backend": backend,
+                "observed_backend": observed,
+                "boundary": boundary,
+                "protocol": protocol,
+                "samples": len(rows),
+                "phase_counts": dict(phase_counts),
+                "trace_count": sum(bool(row.get("cuda_kernel_trace")) for row in rows),
+                "gate": "requires_backend_specific_calibration",
+                "median_graph_us": {
+                    phase: median(row["median_us"] for row in rows if row["stage"] == phase)
+                    for phase in phase_counts
+                },
+                "profiled_eager_median_us": {stage: median(values) for stage, values in intervals.items()},
+                "observed_templates": [
+                    {"w13_tile": a, "w13_stages": sa, "w2_tile": b, "w2_stages": sb, "count": count}
+                    for (a, sa, b, sb), count in sorted(joint.items())
+                ],
+            }
+        )
     return {"groups": result, "datasets": sources}

@@ -1,0 +1,18 @@
+{
+  "schema": 2,
+  "scope": "fixed_bf16_sm100_transactions",
+  "base_sha256": "23b1a92600833a6f441a9b0630d6142be0787f85a81913de136aa666ad5b5690",
+  "evidence": {
+    "datasets/raw/b200/transactions/r10.jsonl": "ccd1e23030c70d92dacf8fd5932a513face939e9ef3095e5df8c9965e9d9147c",
+    "datasets/raw/b200/transactions/r11_counters.jsonl": "733dbcf22f0fb88321f1b137bc5ae8ecfaec0bd8e71a3332562b328a6f99e3c5",
+    "datasets/raw/b200/transactions/r12_counters.jsonl": "4ac2adb5e1074879be5fac29453d6173402340d9fe05b723f6164ad620aba8b1",
+    "datasets/raw/b200/transactions/reuse_counters.jsonl": "c4c23ae525fe923ace156187684ee8045f7c9d4f886486987c28dd90dafdc3e6"
+  },
+  "replace_store_setup_us": 1.9968908886389198,
+  "transactions": {
+    "scatter_bytes_per_us": 22941.935483870973,
+    "store_fraction": 0.7956856392525338,
+    "tma_sectors_per_payload_sector": 1.4854619891826921,
+    "merge_half_bytes": 205171.6339205726
+  }
+}

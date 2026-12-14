@@ -1,0 +1,53 @@
+{
+  "sku": "b300",
+  "name": "B300",
+  "architecture": "sm103",
+  "sm_count": 160,
+  "l2_bytes": 132120576,
+  "memory_capacity_bytes": 288000000000,
+  "hbm_bytes_per_s": 8000000000000.0,
+  "bf16_flops_per_s": 2250000000000000.0,
+  "tensor_flops_per_s": {
+    "fp8": 4500000000000000.0,
+    "nvfp4": 1.4e+16,
+    "mxfp4_mxfp8": 4500000000000000.0
+  },
+  "scenario": "b300_160",
+  "mechanism": "sm100a",
+  "limits": {
+    "smem_per_sm_bytes": 233472,
+    "smem_per_block_bytes": 232448,
+    "registers_per_sm": 65536,
+    "registers_per_block": 65536,
+    "register_allocation_granularity": 256,
+    "max_registers_per_thread": 255,
+    "max_blocks_per_sm": 32,
+    "max_warps_per_sm": 64,
+    "max_threads_per_sm": 2048,
+    "max_threads_per_block": 1024,
+    "async_copy_peak_Bps_per_sm": 4000000000000.0,
+    "tmem_columns_per_sm": 512
+  },
+  "limits_source": "llminfersim_physical",
+  "cluster_shapes": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "mxfp4_tensor_core": true,
+  "sources": {
+    "../llminfersim/llm_sim/hardware/profiles/b300.json": "0822f2d16aae23029018fd5727945a61431567e7c2669d83a10133fa8d35555c"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "python": "3.13.18",
+  "cpu": "Intel(R) Xeon(R) 6960P",
+  "repeat": 3,
+  "backend_import_ms": 9.415234089829028,
+  "fixed_ids": [
+    "fixed_reserve-000",
+    "fixed_reserve-002",
+    "fixed_reserve-004",
+    "fixed_reserve-006",
+    "fixed_reserve-008",
+    "fixed_reserve-009",
+    "fixed_reserve-011",
+    "fixed_reserve-013"
+  ],
+  "worker_ids": [
+    "9697b4d8854f248fa492",
+    "d7d30a57a562d1a63f8d",
+    "98aea81396ac9b5f4665"
+  ],
+  "batches": {
+    "fixed": {
+      "n": 8,
+      "batch_ms": {
+        "ref": [
+          2623.592262971215,
+          2631.5091470023617,
+          2651.608335087076
+        ],
+        "fast": [
+          166.1709180334583,
+          166.33433906827122,
+          186.83600996155292
+        ]
+      },
+      "speedup": 15.820600615260028
+    },
+    "worker": {
+      "n": 3,
+      "batch_ms": {
+        "ref": [
+          2364.765733014792,
+          2290.933632059023,
+          2194.256003946066
+        ],
+        "fast": [
+          190.25322201196104,
+          192.12318991776556,
+          165.44664604589343
+        ]
+      },
+      "speedup": 12.041497157483061
+    },
+    "fp8": {
+      "n": 1518,
+      "batch_ms": {
+        "ref": [
+          2067.581706913188,
+          2069.571219966747,
+          2065.84773294162
+        ],
+        "fast": [
+          926.7754980828613,
+          913.3037780411541,
+          914.2944830236956
+        ]
+      },
+      "speedup": 2.2613958033252213
+    },
+    "nvfp4": {
+      "n": 1964,
+      "batch_ms": {
+        "ref": [
+          2569.425699999556,
+          2577.0353979896754,
+          2565.5838609673083
+        ],
+        "fast": [
+          1151.377341011539,
+          1136.4845701027662,
+          1138.419131981209
+        ]
+      },
+      "speedup": 2.2570120510254807
+    },
+    "fp8_block": {
+      "n": 1581,
+      "batch_ms": {
+        "ref": [
+          2521.110211033374,
+          2496.2117560207844,
+          2491.9927139999345
+        ],
+        "fast": [
+          956.3705909531564,
+          940.6163969542831,
+          946.4515529107302
+        ]
+      },
+      "speedup": 2.637442717848473
+    },
+    "mxfp4_mxfp8": {
+      "n": 400,
+      "batch_ms": {
+        "ref": [
+          272.66557596158236,
+          273.19470199290663,
+          274.4511980563402
+        ],
+        "fast": [
+          73.41535098385066,
+          69.10930189769715,
+          69.879379007034
+        ]
+      },
+      "speedup": 3.909518170809833
+    }
+  },
+  "process_peak_kib_before_trace": 207360,
+  "sample_profile_self_ms": {
+    "fixed": {
+      "ref": {
+        "engine/ring.py": 66.01698300000001,
+        "resources/__init__.py": 62.44811500000001,
+        "resources/residency.py": 53.003746,
+        "builtins": 46.57574799999999,
+        "resources/cache.py": 23.862190000000005,
+        "resources/transactions.py": 8.538503,
+        "stdlib": 2.6169890000000002,
+        "geometry/__init__.py": 0.36742900000000006,
+        "engine/__init__.py": 0.34774400000000005,
+        "engine/residency.py": 0.20255000000000006
+      },
+      "fast": {
+        "fast/bf16.py": 3.9729439999999996,
+        "engine/residency.py": 3.7671110000000003,
+        "native": 3.137618,
+        "stdlib": 1.0042079999999998,
+        "builtins": 0.361162,
+        "geometry/__init__.py": 0.23360200000000003,
+        "resources/__init__.py": 0.057139,
+        "ir/__init__.py": 0.05049100000000001,
+        "workload/__init__.py": 0.028385,
+        "migration/ported.py": 0.018184000000000002
+      }
+    },
+    "worker": {
+      "ref": {
+        "engine/ring.py": 370.986081,
+        "resources/__init__.py": 368.78749200000004,
+        "builtins": 240.51524300000003,
+        "resources/cache.py": 180.52087600000004,
+        "stdlib": 16.338823999999995,
+        "engine/__init__.py": 2.931794,
+        "geometry/__init__.py": 1.888523,
+        "ir/__init__.py": 0.40885800000000005,
+        "workload/__init__.py": 0.137265,
+        "migration/ported.py": 0.11856900000000002
+      },
+      "fast": {
+        "native": 20.384463,
+        "engine/__init__.py": 4.278728,
+        "stdlib": 3.6732239999999994,
+        "fast/bf16.py": 2.241622,
+        "builtins": 2.1840599999999997,
+        "geometry/__init__.py": 1.9011090000000002,
+        "scheduler/__init__.py": 0.43784900000000004,
+        "ir/__init__.py": 0.37150700000000003,
+        "resources/__init__.py": 0.16056600000000001,
+        "workload/__init__.py": 0.13809000000000002
+      }
+    },
+    "fp8": {
+      "ref": {
+        "stdlib": 0.522541,
+        "builtins": 0.3093300000000001,
+        "engine/precision.py": 0.126805,
+        "simulator/production.py": 0.10599099999999999,
+        "engine/tiles.py": 0.10214800000000002,
+        "engine/flow.py": 0.07984899999999999,
+        "lowering/precision.py": 0.060975,
+        "kernel/production.py": 0.04581,
+        "migration/ported.py": 0.030931999999999998,
+        "microarch/__init__.py": 0.029685000000000003
+      },
+      "fast": {
+        "builtins": 0.13463900000000004,
+        "stdlib": 0.10841699999999997,
+        "engine/precision.py": 0.07144,
+        "engine/tiles.py": 0.063683,
+        "fast/demand.py": 0.052927,
+        "simulator/production.py": 0.04145700000000001,
+        "engine/flow.py": 0.033067,
+        "lowering/precision.py": 0.027827,
+        "native": 0.022211,
+        "migration/ported.py": 0.020994000000000002
+      }
+    },
+    "nvfp4": {
+      "ref": {
+        "stdlib": 0.4494540000000001,
+        "builtins": 0.24878199999999995,
+        "simulator/production.py": 0.09535499999999998,
+        "engine/precision.py": 0.093036,
+        "engine/tiles.py": 0.079805,
+        "engine/flow.py": 0.065971,
+        "lowering/precision.py": 0.042392000000000006,
+        "kernel/production.py": 0.0412,
+        "microarch/__init__.py": 0.022461000000000002,
+        "migration/ported.py": 0.020451
+      },
+      "fast": {
+        "builtins": 0.12235100000000004,
+        "stdlib": 0.10152400000000003,
+        "engine/precision.py": 0.06341,
+        "fast/demand.py": 0.06314700000000001,
+        "engine/tiles.py": 0.06134300000000001,
+        "simulator/production.py": 0.04283300000000001,
+        "engine/flow.py": 0.031380000000000005,
+        "lowering/precision.py": 0.024307000000000002,
+        "migration/ported.py": 0.018396000000000003,
+        "fast/low.py": 0.018329
+      }
+    },
+    "fp8_block": {
+      "ref": {
+        "stdlib": 0.580431,
+        "builtins": 0.396771,
+        "simulator/production.py": 0.16941000000000003,
+        "engine/flow.py": 0.15214100000000003,
+        "engine/precision.py": 0.13686800000000002,
+        "lowering/precision.py": 0.062782,
+        "kernel/production.py": 0.045448,
+        "microarch/__init__.py": 0.022628000000000002,
+        "migration/ported.py": 0.019674,
+        "engine/tiles.py": 0.011675000000000001
+      },
+      "fast": {
+        "builtins": 0.13602700000000004,
+        "stdlib": 0.117846,
+        "engine/flow.py": 0.07472300000000001,
+        "engine/precision.py": 0.07241700000000001,
+        "simulator/production.py": 0.059954,
+        "fast/demand.py": 0.04936900000000001,
+        "lowering/precision.py": 0.026665,
+        "migration/ported.py": 0.020509000000000003,
+        "native": 0.016238000000000002,
+        "fast/low.py": 0.014104
+      }
+    },
+    "mxfp4_mxfp8": {
+      "ref": {
+        "stdlib": 0.5817200000000001,
+        "builtins": 0.256982,
+        "engine/flow.py": 0.122807,
+        "engine/precision.py": 0.09364900000000001,
+        "simulator/production.py": 0.08144999999999998,
+        "lowering/precision.py": 0.04228500000000001,
+        "kernel/production.py": 0.03601900000000001,
+        "migration/ported.py": 0.022437,
+        "microarch/__init__.py": 0.019539,
+        "ir/__init__.py": 0.011082
+      },
+      "fast": {
+        "stdlib": 0.15604599999999993,
+        "builtins": 0.11430599999999998,
+        "engine/precision.py": 0.06790000000000002,
+        "engine/flow.py": 0.055904,
+        "simulator/production.py": 0.04680299999999999,
+        "fast/demand.py": 0.045972000000000006,
+        "lowering/precision.py": 0.026128000000000005,
+        "migration/ported.py": 0.018504999999999997,
+        "fast/low.py": 0.012799000000000001,
+        "native": 0.012597
+      }
+    }
+  },
+  "ordered_first_projection": {
+    "fixed": {
+      "stage": "w2",
+      "tiles": 288,
+      "k_steps": 26,
+      "events": {
+        "admit": 16,
+        "setup": 288,
+        "copy": 7488,
+        "l2_done": 7488,
+        "hbm_done": 7488,
+        "ready": 7488,
+        "mma": 7488,
+        "mma_done": 7488,
+        "refilled": 6912,
+        "readout": 288,
+        "convert": 288,
+        "scalar_store": 288,
+        "store_complete": 288,
+        "retire": 288,
+        "visit": 272
+      }
+    },
+    "worker": {
+      "stage": "w13",
+      "tiles": 1280,
+      "k_steps": 22,
+      "events": {
+        "admit": 148,
+        "setup": 1280,
+        "copy": 28160,
+        "l2_done": 28160,
+        "hbm_done": 28160,
+        "ready": 28160,
+        "mma": 28160,
+        "mma_done": 28160,
+        "store": 1280,
+        "retire": 1280,
+        "visit": 1132
+      }
+    }
+  }
+}

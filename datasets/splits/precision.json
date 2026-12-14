@@ -1,0 +1,87 @@
+{
+  "scope": "sm100_low_precision",
+  "inputs": {
+    "moe_sim/profiles/b200/low_precision.json": "a99092958c9086e0ba5a17953853374a401c868c32f2a1b2ccf1b1ad0b405b38",
+    "moe_sim/engine/precision.py": "3794e72aa34446a42dbd14c1691810f0356012a64ea55352630ec2ba2a4e9302",
+    "moe_sim/lowering/precision.py": "2c219abd4479f60dfc541ad4728084abf4ad8f3f7ec0f4bfcc074b172eeb028d",
+    "moe_sim/kernel/production.py": "d0b422a96a4c6d6641a4e1ed9277aa5a70dcc7b90cfec3fac454683429e96e8e",
+    "moe_sim/lowering/demand.py": "2ca224b7bc412b9ea62fd46440433713ba83291151f12cc11fc0ce4a0163a132",
+    "moe_sim/microarch/__init__.py": "bd5862d79cd7728edbc17662a5cdbc9ddb0425e6e13bd2ca8e3b15fb3b425fd3",
+    "moe_sim/calibration/production.py": "84f2c08017966905539b2a40458000e8138f939f24c6ace4a0fef6ea7ebd7952",
+    "experiments/within_device/precision_design.py": "8da0dc5f85b890ba398d39889bc3bf09902a698f469f013365426b51997dbb42",
+    "experiments/within_device/precision_profile.py": "05d201622f5f271125fdbbf245d338f9374db79d92bd0d40f3562e5b38822df4",
+    "experiments/within_device/precision_validation.py": "54bd02071cbb0e2056bcd4ff83d00a7578da0427d0d333336aeafbba648cc7a4",
+    "microbench/library_moe/precision_collect.py": "d271dc25fbbdf65e3046e385a01b748fb878320823bb91ebf84f643f3b20426d",
+    "microbench/library_moe/production.py": "4e3be89ff2fcf746532fd8520587b633f846f2a336494e6adfd726d06b01864d",
+    "microbench/library_moe/archive_run.py": "38b13eab04f8a0b3f6c77197926ed97df22914c5dda35f27dfa39aaa6f67f196",
+    "microbench/library_moe/deepseek_v4.py": "83790eac6ef32462a5b496cd92896aa5c9205deb48ffdc7fe6f294bf4f737487",
+    "datasets/raw/b200/precision/control.jsonl": "a8bffb4943b896b4b9db911dcc0b0f8e151cd1cc7c0790c2f0ad3641767f9d15",
+    "datasets/raw/b200/precision/counters.jsonl": "02aea8fb38b9fbeaa6166be2cf68ead928f12423ba546519bfebe5e84810a846",
+    "datasets/raw/b200/precision/counters.csv": "86e6e144a14248f66d6d36c7d6f1b4d32c5a70599fdd683d20432b0f0908bec9",
+    "datasets/raw/b200/production/validation/mxfp4/deepseek_v4/local_all.json.gz": "883905f2208a654a804b1c5376384d7ef2879d56e584ed1658b382a442e17be0",
+    "datasets/raw/b200/production/validation/archive/archive_bf16_0.jsonl.gz": "2dc4f83b2b7c1386f9f19c2677963563419a0f0678139d60d39e111ce3ab2c13",
+    "datasets/raw/b200/production/validation/archive/archive_bf16_1.jsonl.gz": "ad209cf0f25f1cf62de068996e6680a964dbafa312fd1de54af8090438cb21f3",
+    "datasets/raw/b200/production/validation/archive/archive_fp8_0.jsonl.gz": "34fa6a957c934cd26190d5d14e8a26b4216253d6d10bc8e61b9c60677af6713d",
+    "datasets/raw/b200/production/validation/archive/archive_fp8_block_0.jsonl.gz": "e0f029159061538e16bf9f603aabe513395fbc961cb476ce08fd3f4ccd8134a6",
+    "datasets/raw/b200/production/validation/archive/archive_fp8_block_1.jsonl.gz": "ccf265e73599e1ad57394bd610fc36da0e75ac1930aa45be94b0310142820d1c",
+    "datasets/raw/b200/production/validation/archive/nvfp4/archive_0.jsonl.gz": "2ee12b2cd18f7dc966b16685a54dc7827669d18a64cb020442e956e89d087f09",
+    "datasets/raw/b200/production/validation/archive/nvfp4/archive_1.jsonl.gz": "d99021a53e402f948eec3e493d41e7cf3352b3183e0d6a8d0a5b2c3aed8f3b47",
+    "datasets/raw/b200/production/validation/archive/nvfp4/archive_2.jsonl.gz": "d683c66087a65f368cd3e513ec40337f78877c042f8fa1aa95866f18cb11ba08",
+    "datasets/raw/b200/production/validation/archive/nvfp4/archive_3.jsonl.gz": "6a83b329b19a6e0210d15b234ce5cf9ba2432f55749ed05154673547669cb6e5",
+    "datasets/raw/b200/production/validation/rechecks/recheck_bf16.jsonl": "06250d2f2f71da1a529168b3751b77d31005fd8afc998186f85ad8ebe009c5f2",
+    "datasets/raw/b200/production/validation/rechecks/recheck_fp8.jsonl": "14ba58082210db3a5b41d72bacce7abaa27ad2369d75944d7a805509b46cb051",
+    "datasets/raw/b200/production/validation/rechecks/recheck_fp8_block_0.jsonl": "34d50f73a87576c93808bf293329e4d270250b8140e430c3d507f1394cfe3afc",
+    "datasets/raw/b200/production/validation/rechecks/recheck_fp8_block_1.jsonl": "5610a9ffe0808cfb7c88b3c2d52e08564ff235236ea00e54740863b9659b64a0",
+    "datasets/raw/b200/production/validation/rechecks/nvfp4/recheck_0.jsonl": "785759a18019343b7b0429c40bca7dae222e2d693a952518f4beacce3c8eaf0a",
+    "datasets/raw/b200/production/validation/rechecks/nvfp4/recheck_1.jsonl": "573cc41f2d8332400a28ec1357fe6575edb707638a09dab57f8b2e7f6a824523",
+    "datasets/raw/b200/production/validation/rechecks/nvfp4/recheck_2.jsonl": "3151af5cce80972b31e48dd0801cc858ed0b2758c719d1ce3d73924f84fd02a0",
+    "datasets/raw/b200/production/validation/rechecks/nvfp4/recheck_3.jsonl": "24b5370488aa4fa28f84522b8c2236d1ea345e4af58197b7ed41a66a985406d4",
+    "datasets/profiles/b200/auxiliary.json": "9546aaa58dd7a5169b442b069998e51f311b4085f1c13af24d3e98659917a9b1",
+    "datasets/raw/b200/production/calibration/services/production_primitive_fp8.jsonl": "4a9a2da9c0a72b981df275f3922afb548d12bb78a63eac1296c7256a1c3b4946",
+    "datasets/raw/b200/production/calibration/compact/compact_primitive_fp8.jsonl": "4078563ee4a71d0ed69c3df923d784ccf28f6e8b8ae4c71519b53a2e395408af",
+    "datasets/raw/b200/production/calibration/services/production_primitive_fp8_block.jsonl": "7a6abd8116c145c1eb80a403ac9cf1a29b0a488bfdde98f9a676c45a820d0e9a",
+    "datasets/raw/b200/production/calibration/compact/compact_primitive_fp8_block.jsonl": "da892fd8324029ea8120a4fc01f6556c2f9a28ca51e2db38959a0c8ee7e6a746",
+    "datasets/raw/b200/production/calibration/services/production_primitive_nvfp4.jsonl": "574d189abb3ce0a4f8532d03c7d50451e9426ceb157d38f4cc73a6a30246c1df",
+    "datasets/raw/b200/production/calibration/compact/compact_primitive_nvfp4.jsonl": "fa22cba6d13b14cee7bdffa8f5be00fab3f96be9bba335d02901f86ac2bb0552",
+    "datasets/raw/b200/production/calibration/nvfp4/tile_tails/short_primitive_0.jsonl": "6b2b372b0f7832b6c6f7ef646878c744cfa81e23fe4d4f03f95cc269592be1f4",
+    "datasets/raw/b200/production/calibration/nvfp4/tile_tails/short_primitive_1.jsonl": "dc20b3a4b5955484995cb49fef25d3e54b39c343177993dbd53269d0c7c52f31",
+    "datasets/raw/b200/production/calibration/nvfp4/tile_tails/short_primitive_2.jsonl": "63ab78a9dd570179469ea0c5f00bee38c2d6f6ddd505f921d3e667b856cd4bd0",
+    "datasets/raw/b200/production/calibration/nvfp4/tile_tails/short_primitive_3.jsonl": "fca6240a9f8fea56126f2289189ebf7f175eff40a745f86168351b158f4cb7a1",
+    "datasets/raw/b200/production/calibration/nvfp4/full_tile/primitive_0.jsonl": "4a271dc1086c2b100151559d2a23c8488e98871d47ed893841c9bbe7ee2a40f8",
+    "datasets/raw/b200/production/calibration/nvfp4/full_tile/primitive_1.jsonl": "95480f7ca86d727ded6f68e00ae2a931883d5dcb065bd9f14434e139f1be73e0",
+    "datasets/profiles/b200/mx_auxiliary.json": "bde671617d4db5936cbade5e6932819a6ef37c8b5e69756153977b950e7afd04",
+    "datasets/raw/b200/production/calibration/mxfp4/primitive_0.json.gz": "1e39ff3e264396b175acf80a31bbe632f7f7dd475581e16bd090df70b301887b",
+    "datasets/raw/b200/production/calibration/mxfp4/primitive_1.json.gz": "cb8913fe06c348eb0d5c8440e3ab1558537150c127d573cbbefdfeb3b741cf02",
+    "datasets/raw/b200/production/calibration/mxfp4/primitive_2.json.gz": "5d0d7445bf0ec5ef150de364787b809bd679cdedf73debd7108df148013bdd1e",
+    "datasets/raw/b200/production/calibration/mxfp4/tail/calibration_0.json.gz": "94ef3ca877654d9c7ad5290cb271a7c6ed3c692f36f3c2c0b2500d5492472ecc",
+    "datasets/raw/b200/production/calibration/mxfp4/tail/calibration_1.json.gz": "baad830223b3c2ddd9c70d07ba3442c70f2a2abeaea6876e742d8c42de5f6bd2",
+    "datasets/raw/b200/production/calibration/mxfp4/tail/calibration_2.json.gz": "ac6ab60e8d981a998a17de838145233b12c03d3fa863208fffe32b0edc08e187"
+  },
+  "splits": {
+    "blind": "0af5b9b5631a74b905e8b8f63c3c5e1ba81ece7ced9da1eed0486b4ac084cbac",
+    "local": "a4c00d11a318c39d4062ff00f0a5cb3846b71d8cda2b7dcf57bbc741eadfa080"
+  },
+  "minimum_blind": 60,
+  "limits": {
+    "fp8": [
+      10,
+      20
+    ],
+    "fp8_block": [
+      10,
+      20
+    ],
+    "nvfp4": [
+      10,
+      20
+    ],
+    "mxfp4_mxfp8": [
+      15,
+      30
+    ]
+  },
+  "measurements": {
+    "datasets/raw/b200/precision/blind.jsonl": "ee7caeea6fb2d9011bb03e59b23df767c91a89824407321cd2802bec879505e6",
+    "datasets/raw/b200/precision/local.jsonl": "ecf651032ce7b19febbd64ba5bf39fc816707cec3dc347c7b83158ca96ee15a8"
+  }
+}

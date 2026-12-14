@@ -83,9 +83,6 @@ def wide_cases(split):
         "wide_primitive": ((3584, 1024), (4608, 3584)),
         "wide_heldout": ((4864, 4608), (5632, 6144)),
         "service_heldout": ((5376, 5632), (6912, 6144)),
-        "routing_primitive": ((5120, 4608), (6400, 5632)),
-        "routing_heldout": ((4352, 4608), (5888, 5376)),
-        "routing_reserve": ((6144, 6656), (6656, 5120)),
     }[split]
     rows = []
     expert_counts = (16, 64, 256) if split == "wide_primitive" else (16, 64, 128, 192, 256)

@@ -1,0 +1,29 @@
+{
+  "sha256": "9ae238188777e3037b1774593ea1e1ef73aca1ce8e1f1c0689e0789ad6a2f176",
+  "rows": 5508,
+  "by_precision": {
+    "fp8_block": 1377,
+    "nvfp4": 1296,
+    "bf16": 1215,
+    "fp8": 1134,
+    "w4a16_mxfp4": 243,
+    "int4_wo": 81,
+    "w4a8_mxfp4_mxfp8": 162
+  },
+  "versions": {
+    "0.24.0": 5427,
+    "0.1.dev19262+gb6bbf29dd.d20260727": 81
+  },
+  "matching_low_precision_geometry": {
+    "fp8_block": 1377,
+    "nvfp4": 1296,
+    "fp8": 1134
+  },
+  "latency_used": false,
+  "paired_latency_samples": 0,
+  "exclusions": [
+    "vLLM 0.24 vs 0.32",
+    "no rank histogram",
+    "no observed projection sequence or matching timing evidence"
+  ]
+}

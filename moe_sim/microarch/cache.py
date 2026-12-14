@@ -1,7 +1,6 @@
-"""Locality of physical input and weight panels within one kernel invocation."""
+"""Initial footprint and cache miss fractions for non-resident launches."""
 
 from collections import OrderedDict
-from math import ceil
 
 from . import interpolated
 
@@ -23,34 +22,3 @@ class Panels:
         self.first = set()
         self.hbm_bytes = 0.0
         self.l2_bytes = 0
-
-    def request(self, key, value):
-        # Memory counters count 32-byte sectors. No sector is attributed to TMA zero fill.
-        size = value
-        self.l2_bytes += size
-        previous = self.entries.pop(key, 0)
-        if previous:
-            self.entries[key] = previous
-            return 0
-        initial = self.activation_first_miss if key[0] == "a" else self.first_miss
-        miss = size if key in self.first else size * initial
-        self.first.add(key)
-        self.entries[key] = size
-        self.used += size
-        while self.used > self.capacity:
-            _, old = self.entries.popitem(last=False)
-            self.used -= old
-        self.hbm_bytes += miss
-        return miss
-
-    def step(self, tile, k, bk, step):
-        extent = min(bk, k - step * bk)
-        row_bytes = 32 * ceil(2 * extent / 32)
-        a = tile.valid_m * row_bytes
-        b = tile.valid_n * row_bytes
-        miss_a = self.request(("a", tile.expert, tile.m, step), a)
-        miss_b = self.request(("b", tile.weight, tile.n, step), b)
-        # The mbarrier is ready when both TMA operations finish. The slower
-        # tier matters whenever either panel has a compulsory miss.
-        any_miss = 1 - (1 - miss_a / a) * (1 - miss_b / b)
-        return a + b, miss_a + miss_b, any_miss

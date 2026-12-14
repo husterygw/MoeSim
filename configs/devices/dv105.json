@@ -1,0 +1,53 @@
+{
+  "sku": "dv105",
+  "name": "DV105",
+  "architecture": "dv105",
+  "sm_count": 80,
+  "l2_bytes": 67108864,
+  "memory_capacity_bytes": 64000000000,
+  "hbm_bytes_per_s": 614400000000,
+  "bf16_flops_per_s": 300000000000000.0,
+  "tensor_flops_per_s": {
+    "fp8": 600000000000000.0,
+    "nvfp4": 1200000000000000.0
+  },
+  "scenario": "dv105",
+  "mechanism": "sm100a",
+  "limits": {
+    "smem_per_sm_bytes": 233472,
+    "smem_per_block_bytes": 232448,
+    "registers_per_sm": 65536,
+    "registers_per_block": 65536,
+    "register_allocation_granularity": 256,
+    "max_registers_per_thread": 255,
+    "max_blocks_per_sm": 32,
+    "max_warps_per_sm": 64,
+    "max_threads_per_sm": 2048,
+    "max_threads_per_block": 1024,
+    "async_copy_peak_Bps_per_sm": 4000000000000.0,
+    "tmem_columns_per_sm": 512
+  },
+  "limits_source": "b200_proxy",
+  "cluster_shapes": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "mxfp4_tensor_core": false,
+  "sources": {
+    "../llminfersim/llm_sim/hardware/profiles/dv105.json": "7974b2ac2c3b8a1c21923479d6c1c7b1f1d531c17fd673be0fa3f0c72e5e2791",
+    "../llminfersim/llm_sim/hardware/profiles/b200.json": "f7a8662cecdca77522fda5c8acdd1931db959a719e1d3f4f78fb4f78fa2d0c02"
+  }
+}

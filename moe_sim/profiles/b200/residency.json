@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "scope": "fixed_bf16_sm100_residency",
+  "base_sha256": "ef959f7f723613c70ea186ac4bbd60a941b627c57737dbc4c4eef396769be5e2",
+  "evidence": {
+    "datasets/raw/b200/residency/r14_counters.jsonl": "9b5a6de9907d12694faf30ae85e056f9a9c99d0263c787e44e22473013e8ff1b",
+    "datasets/raw/b200/residency/r17.jsonl": "8551a5640a063699b3e6546406c1031abc6b5f76f9d5dcea796848bc04d4b71e"
+  },
+  "residency": {
+    "l2_fraction": 0.7330280879870583,
+    "graph_us": 5.890133333333334
+  }
+}

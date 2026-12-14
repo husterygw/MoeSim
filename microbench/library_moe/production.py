@@ -62,11 +62,11 @@ def select(dtype, hidden, intermediate, experts, topk, routing="Renormalize",
     return config, backend, experts_class, route
 
 
-def prepare(dtype, w13, w2, top_k, *, allow_vllm_cutlass=False, disposable=False):
+def prepare(dtype, w13, w2, top_k, *, allow_vllm_cutlass=False, disposable=False, ep=1, storage=None):
     from collect import fp8_weight
 
     e, h, i = w2.shape
-    config, backend, experts_class, route = select(dtype, h, i, e, top_k,
+    config, backend, experts_class, route = select(dtype, h, i, e * ep, top_k, ep=ep,
                                                    allow_vllm_cutlass=allow_vllm_cutlass)
     layer = torch.nn.Module()
     layer.moe_config = config
@@ -120,17 +120,20 @@ def prepare(dtype, w13, w2, top_k, *, allow_vllm_cutlass=False, disposable=False
         q = fp8.make_fp8_moe_quant_config(backend, wa, wb, sa, sb, block_shape=block_shape)
         kernel = fp8.make_fp8_moe_kernel(q, config, experts_class, backend)
 
+    if storage is not None and dtype != "bf16":
+        for name, tensor in (("w13", a), ("w2", b), ("scale13", wa), ("scale2", wb)):
+            storage[name] = {"shape": list(tensor.shape), "bytes": tensor.nbytes, "dtype": str(tensor.dtype)}
     monolithic = route["implementation"] == "monolithic"
     route["boundary"] = ("prepared_router_logits_to_combined_tokens" if monolithic
                          else "prepared_routing_to_combined_tokens")
     route["prepare_finalize_class"] = type(kernel.impl.prepare_finalize).__name__
 
     def bind(x, ids=None, router=None, logits=None):
-        kwargs = dict(hidden_states=x, w1=a, w2=b, activation=config.activation, global_num_experts=e,
+        kwargs = dict(hidden_states=x, w1=a, w2=b, activation=config.activation, global_num_experts=e * ep,
                       expert_map=None, apply_router_weight_on_input=False)
         if monolithic:
             if logits is None:
-                logits = torch.full((x.size(0), e), -80, device=x.device, dtype=torch.float32)
+                logits = torch.full((x.size(0), e * ep), -80, device=x.device, dtype=torch.float32)
                 logits.scatter_(1, ids.long(), 0.)
             return lambda: kernel.apply_monolithic(**kwargs, router_logits=logits, routing_sink=None)
         if logits is not None and ids is None:

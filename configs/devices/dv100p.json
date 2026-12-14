@@ -1,0 +1,53 @@
+{
+  "sku": "dv100p",
+  "name": "DV100P",
+  "architecture": "dv100p",
+  "sm_count": 80,
+  "l2_bytes": 67108864,
+  "memory_capacity_bytes": 128000000000,
+  "hbm_bytes_per_s": 1826000000000.0,
+  "bf16_flops_per_s": 600000000000000.0,
+  "tensor_flops_per_s": {
+    "fp8": 1200000000000000.0,
+    "nvfp4": 2400000000000000.0
+  },
+  "scenario": "dv100p",
+  "mechanism": "sm100a",
+  "limits": {
+    "smem_per_sm_bytes": 233472,
+    "smem_per_block_bytes": 232448,
+    "registers_per_sm": 65536,
+    "registers_per_block": 65536,
+    "register_allocation_granularity": 256,
+    "max_registers_per_thread": 255,
+    "max_blocks_per_sm": 32,
+    "max_warps_per_sm": 64,
+    "max_threads_per_sm": 2048,
+    "max_threads_per_block": 1024,
+    "async_copy_peak_Bps_per_sm": 4000000000000.0,
+    "tmem_columns_per_sm": 512
+  },
+  "limits_source": "b200_proxy",
+  "cluster_shapes": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "mxfp4_tensor_core": false,
+  "sources": {
+    "../llminfersim/llm_sim/hardware/profiles/dv100p.json": "ed5eff289133c8a105cc96e952a9060c7f162cd4348492a79193b7dbcaeae4cc",
+    "../llminfersim/llm_sim/hardware/profiles/b200.json": "f7a8662cecdca77522fda5c8acdd1931db959a719e1d3f4f78fb4f78fa2d0c02"
+  }
+}

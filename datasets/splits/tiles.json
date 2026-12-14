@@ -1,0 +1,100 @@
+{
+  "scope": "sm100_tile_service",
+  "inputs": {
+    "moe_sim/profiles/b200/tiles.json": "07bc5b17edd220f78e5aec7e79f32d0d96262ef3f681218a69275d52471de8ca",
+    "datasets/splits/flow.json": "c34e721bf8f85bd4a2e4a00595bbc0c56799852dcc731eb5b5a99f398a8c16a5",
+    "reports/tiles/calibration.json": "e7d33ea4f9f0a9744f5e22e4efb3bc6b2f8de0e33cf16974c9a6cec8ebf3b399",
+    "moe_sim/engine/tiles.py": "2182c719448d02b47593174aa84b0b3910918538929e88e5e6735a2bf5bfcee8",
+    "microbench/library_moe/tiles.py": "b31d51ef696d8dbb497180a1d3419b108b8780665c5ba9826a72e295b8240b8d",
+    "microbench/library_moe/collect.py": "9b036eae544ab2a3374d5b58b10bfdc49cee1d1b43964494ef46577a448635fc",
+    "experiments/within_device/tiles_design.py": "4e29b6d7a6530b896a0aa2cbfd5301ee3a3200c89e77883ec16e6a0513706698",
+    "experiments/within_device/tiles_freeze.py": "e267331a8a467887c4772237cfe5b58925ef614e5616dea2f1361b757fd7b798",
+    "experiments/within_device/tiles_profile.py": "ce512b6edea675d2ed5b2dc1d603f9a266f41476c983b605c2dec95c4b506d61",
+    "experiments/within_device/flow_report.py": "501fe5749353fe4fc5e317e6ed5d87138193aa473d5e2427a7faf1cab448c9c8",
+    "datasets/raw/b200/tiles/probes.jsonl": "d6273aabab88e4a04848060fd180038ed87e23c84b9c1fe882b45e8bee7ba072",
+    "datasets/raw/b200/tiles/events.json": "a56c9e00e7a398a1d97f39e15f649ec103895ab9feb0038961228d09624fa3c9",
+    "datasets/raw/b200/tiles/counters.jsonl": "9310b4b6ba7ae5893eebf75af86481424076179d9a11156c6f517347b62343ed",
+    "datasets/raw/b200/tiles/counters.csv": "e3e013b396848cd24f9362364b5e3105ceee97a00862881e0266ae630a97d9ef"
+  },
+  "design": {
+    "local": "1521ea27417f90ba48ac03048ae69111aa93028ec350881f308a09842b7965c4",
+    "general": "d438e6c77e73314a2d7e8bcb8ff93138fc08ed3fbd909c462baf77d4a88070dd",
+    "tail": "fb9a4a6b6efc9a1053fc713b849293aa3a891c125bcc630990adf2555c155a4d"
+  },
+  "variants": [
+    "baseline",
+    "complete",
+    "tail",
+    "local",
+    "joint"
+  ],
+  "limits": {
+    "fp8": [
+      10,
+      20
+    ],
+    "fp8_block": [
+      10,
+      20
+    ],
+    "nvfp4": [
+      10,
+      20
+    ],
+    "mxfp4_mxfp8": [
+      15,
+      30
+    ]
+  },
+  "minimum_blind": 72,
+  "direction": {
+    "fraction": 0.05,
+    "absolute_us": 3,
+    "mad_factor": 3,
+    "minimum_pct": 85,
+    "pairs": [
+      [
+        80,
+        128
+      ],
+      [
+        96,
+        128
+      ],
+      [
+        112,
+        128
+      ],
+      [
+        144,
+        192
+      ],
+      [
+        160,
+        192
+      ],
+      [
+        193,
+        384
+      ],
+      [
+        224,
+        384
+      ],
+      [
+        256,
+        384
+      ],
+      [
+        320,
+        384
+      ]
+    ]
+  },
+  "redistribution": "skewed minus balanced; require identical kernel signatures",
+  "measurements": {
+    "datasets/raw/b200/tiles/local.jsonl": "96b84100eefb8683a275ad368131ed4d0e5ca0a13f99059d37250824306ba7d1",
+    "datasets/raw/b200/tiles/general.jsonl": "db6eacbf6c0cba412fc5a44ec1ef9c2671c453827ad873b3f875f198890d1c40",
+    "datasets/raw/b200/tiles/tail.jsonl": "7894022ea75a699d146833e49d7390699289520ce4efb54a0ca01c5836c17d2b"
+  }
+}

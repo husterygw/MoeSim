@@ -1,0 +1,65 @@
+{
+  "scope": "residency",
+  "frozen": {
+    "moe_sim/engine/__init__.py": "df9bf84724533a3fcb1f6ccf1205833b69e15bf833ac209b359ea47192bb0de4",
+    "moe_sim/engine/residency.py": "a6981e0b5224ae9885bbd102c01bfc39c723fe38a8664c63fd26b94009667fa4",
+    "moe_sim/engine/ring.py": "210f7884e19c8e013a7d855166e0171dc8fc1f38e76441937a43fec929a6ac9a",
+    "moe_sim/ir/__init__.py": "d631aa1a93cb56e112aaba32c9d6ec1ea69d560599a44742f5b1b04db42e5a7d",
+    "moe_sim/ir/execution.py": "5a7460fcf00cb9cb8bbc8e000d66e4371c377809057cd0872676a1828c059671",
+    "moe_sim/resources/__init__.py": "c7883e7de719c1cc9b35b50aeccf7db6a9906670e5aabf9e79796b1b14697271",
+    "moe_sim/resources/cache.py": "112fb1c4ca2c0639995be19b445a8ba6f8a031522237ef8607c97946b02caaf3",
+    "moe_sim/resources/residency.py": "94ca16f7c6557701888841a5d9e5342ad4fe393a83aa033f2c7bea951c54676b",
+    "moe_sim/resources/transactions.py": "f1108b6cfe4b808a2c9f418f93977f1de05747c3ac39501e265f6971c368fb8f",
+    "moe_sim/lowering/__init__.py": "4fe1260d49a1a56a4522b101f5b9241945d78d3cdea8e7646926b0b1b5bead78",
+    "moe_sim/lowering/production.py": "0b27d425d584da0aefb245231229172e058669e8ad18f26ef791b275dde15fa7",
+    "moe_sim/geometry/__init__.py": "3244904677f57272779bf71071a65e252443a1859b331607a7b18d7f9f1f70eb",
+    "moe_sim/scheduler/__init__.py": "1d98b2b5fd9f834c18decf918174f5d96cdf8839341cd3795b10890e71d1c99e",
+    "moe_sim/kernel/__init__.py": "b9a92f6b7f8528394acb65b17461d861ef5966097238162c6d1421d4ce7b9440",
+    "moe_sim/kernel/production.py": "d0b422a96a4c6d6641a4e1ed9277aa5a70dcc7b90cfec3fac454683429e96e8e",
+    "moe_sim/workload/__init__.py": "69683ae0cb776ca71ae4053c4e7c28bdb6642d69ddfba64490a1a3907e05e16d",
+    "moe_sim/workload/archive.py": "fed336670653caff92673a4eee2a00f2a82e6c5584c248dab3beb29b3663aba4",
+    "moe_sim/microarch/__init__.py": "bd5862d79cd7728edbc17662a5cdbc9ddb0425e6e13bd2ca8e3b15fb3b425fd3",
+    "moe_sim/microarch/cache.py": "71a3568a0503c6fb0a1c955496e3bdadf37bdbe6358ae47a900dc9e730a26661",
+    "moe_sim/profiles/b200/residency.json": "984772417705c68482acba1b164fcef6b539618dc6aa468fefdaa0c27197746e",
+    "moe_sim/profiles/b200/transactions.json": "ef959f7f723613c70ea186ac4bbd60a941b627c57737dbc4c4eef396769be5e2",
+    "moe_sim/profiles/b200/resource_bf16.json": "23b1a92600833a6f441a9b0630d6142be0787f85a81913de136aa666ad5b5690",
+    "microbench/fixed_grouped/grouped.cu": "c46e14308c8f5d2cad433d15838f5fd4053990597934f64cef9c9507613c7736",
+    "experiments/within_device/residency_profile.py": "644258a8c6ca51d0b085864d872d4406499351dfcd1752e784536e27146b6fcb",
+    "experiments/within_device/residency_probes.py": "d80405cd462abdd0960f0d7aa0b22550c19bcfb0e2f5656dbe3c9cabc89a74d5"
+  },
+  "design": {
+    "reserve": "fb0d049094eea5015273101d651747d6d930f80688232d7ed61c0550e758d054",
+    "schedule": "84a7778eb47c9ce944aae08ae86ea0bcd8c28219420a34487de245ed5ef95e2b"
+  },
+  "thresholds": {
+    "latency": [
+      5,
+      10
+    ],
+    "cache_p90": {
+      "cold": 6,
+      "hot": 10,
+      "rotating": 10
+    },
+    "l2_p90": 15,
+    "hbm_p90": 5,
+    "direction": 85,
+    "production": [
+      5,
+      10
+    ]
+  },
+  "measurements": {
+    "datasets/raw/b200/residency/r14.jsonl": "c711233bd1847f0b42f7ec0c2b88f8dc44551ebcf1ac2b401a49c10ab898dbd7",
+    "datasets/raw/b200/residency/r14_counters.jsonl": "9b5a6de9907d12694faf30ae85e056f9a9c99d0263c787e44e22473013e8ff1b",
+    "datasets/raw/b200/residency/r15.jsonl": "bd1a6ffe51f0e50eae8c13d5d0a5eac68587c7e8ffa0dd0df5c6d565d1d9829a",
+    "datasets/raw/b200/residency/r15_counters.jsonl": "28ec62ecbe17cb88ff7b3874b4eea7077ffee14bfd22b1694c99f6257f0a79d3",
+    "datasets/raw/b200/residency/r16.jsonl": "5efb17eac543aa9340655976bebfabc758275fa9cc3293ffeab58c5d2772e17d",
+    "datasets/raw/b200/residency/r16_counters.jsonl": "df13e8a6697bfda9d919f4cf445b4ce6a2d448131be11da8dd0a196007c4cc27",
+    "datasets/raw/b200/residency/r17.jsonl": "8551a5640a063699b3e6546406c1031abc6b5f76f9d5dcea796848bc04d4b71e",
+    "datasets/raw/b200/residency/reserve.jsonl": "62a1a8a65ff2bfed9eabff563740bda1217577e92a6ae51428fa313a5c827cd9",
+    "datasets/raw/b200/residency/reserve_counters.jsonl": "d25d004ca7671daa669a92e6c0d70138b537bb431b2c8b82f942f5cc6562e893",
+    "datasets/raw/b200/residency/schedule.jsonl": "7c7e8413a425057087cf9b82ad4b8ab9de4f5af3b4491bfcbe8719afc2aacfb8",
+    "datasets/raw/b200/residency/schedule_counters.jsonl": "94f634253f2b1820f7ac9bc650331a26feb29e659db84cbc79ff001a30425109"
+  }
+}

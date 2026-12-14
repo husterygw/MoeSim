@@ -12,12 +12,13 @@ dependencies = ["numpy>=1.23"]
 [project.optional-dependencies]
 archive = ["pyarrow"]
 test = ["pytest"]
+fast = ["pybind11>=2.11"]
 
 [project.scripts]
 moe-sim = "moe_sim.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["moe_sim*"]
+include = ["moe_sim*", "experiments.within_device", "experiments.cross_device"]
 
 [tool.setuptools.package-data]
-moe_sim = ["profiles/b200/*.json"]
+moe_sim = ["profiles/b200/*.json", "fast/*.cpp", "fast/*.hpp"]

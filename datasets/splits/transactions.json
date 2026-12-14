@@ -1,0 +1,41 @@
+{
+  "frozen": {
+    "moe_sim/resources/transactions.py": "f1108b6cfe4b808a2c9f418f93977f1de05747c3ac39501e265f6971c368fb8f",
+    "moe_sim/engine/ring.py": "210f7884e19c8e013a7d855166e0171dc8fc1f38e76441937a43fec929a6ac9a",
+    "moe_sim/resources/cache.py": "112fb1c4ca2c0639995be19b445a8ba6f8a031522237ef8607c97946b02caaf3",
+    "moe_sim/profiles/b200/transactions.json": "ef959f7f723613c70ea186ac4bbd60a941b627c57737dbc4c4eef396769be5e2"
+  },
+  "design": {
+    "schedule": "24c195965aa4a745175eef36ee1700fcc2768f3713f1881eb064f78046e2c94b",
+    "reserve": "331edd78569647bad6c04ee465561986b205a5aef23bf6465420ce3682a7c3ea"
+  },
+  "layout": "5dfff1787e4494b250334f13e0791c485ff6c828db24d1088a7aff6dc1f8d6a0",
+  "thresholds": {
+    "latency": [
+      5,
+      10
+    ],
+    "l2_p90": 15,
+    "hbm_p90": 5,
+    "direction": 85,
+    "production": [
+      5,
+      10
+    ]
+  },
+  "measurements": {
+    "datasets/raw/b200/transactions/r10.jsonl": "ccd1e23030c70d92dacf8fd5932a513face939e9ef3095e5df8c9965e9d9147c",
+    "datasets/raw/b200/transactions/r11_counters.jsonl": "733dbcf22f0fb88321f1b137bc5ae8ecfaec0bd8e71a3332562b328a6f99e3c5",
+    "datasets/raw/b200/transactions/r12_counters.jsonl": "4ac2adb5e1074879be5fac29453d6173402340d9fe05b723f6164ad620aba8b1",
+    "datasets/raw/b200/transactions/r13.jsonl": "15407e35d78957b7049886142ab421cc957d8f44a8a23ffb77e346fe8728c55b",
+    "datasets/raw/b200/transactions/r13_counters.jsonl": "bdf036543eb1b52286cfcd0dcdbd0df007c244373104d14bbe6f42f8ae1ae528",
+    "datasets/raw/b200/transactions/reserve.jsonl": "712aba758ffca15388440538250435fb38820751c1e78529c7d9523b4ae0a575",
+    "datasets/raw/b200/transactions/reuse_counters.jsonl": "c4c23ae525fe923ace156187684ee8045f7c9d4f886486987c28dd90dafdc3e6",
+    "datasets/raw/b200/transactions/ring.jsonl": "3c3881a37d89c24f59ce47b22a10396b38ae9b7afc247fb05c8df2d250984bfa",
+    "datasets/raw/b200/transactions/ring_counters.jsonl": "e1121a47e86bbfb697e721245802a90d62d17b866cd1a3d6dae6a94dc7ee910d",
+    "datasets/raw/b200/transactions/schedule.jsonl": "6cfda265cfc8146ab5ee6a04498f7041ded1926abf6ba5b7b243a5f311e49d9d",
+    "datasets/raw/b200/transactions/schedule_cold_counters.jsonl": "cb14468889245a64e93b238e835ce84c69af106396e5293a55337322f3908c9e",
+    "datasets/raw/b200/transactions/schedule_compact_counters.jsonl": "8b53467a436e4339d218edece858d276e280c3a208e955d23f9a7f3f7a355fa4",
+    "datasets/raw/b200/transactions/schedule_counters.jsonl": "51b130e8d90959eb41c9df9e5311cea660c4e0e6c6d8090693b15711e2f5bb7d"
+  }
+}

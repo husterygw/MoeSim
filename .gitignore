@@ -6,3 +6,6 @@ __pycache__/
 build/
 dist/
 outputs/
+moe_sim/fast/_native*.so
+
+.ruff_cache/

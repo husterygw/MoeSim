@@ -301,8 +301,6 @@ def collect(args):
                     graph = profiled_output = None
                     torch.cuda.empty_cache()
             del bind
-            if "fn" in locals():
-                del fn
             if "functions" in locals():
                 functions.clear()
             torch.cuda.empty_cache()
@@ -317,7 +315,6 @@ def main():
     split.add_argument("--compact-suite", choices=("compact_primitive", "compact_heldout", "compact_reserve",
                                                   "compact_pdl_small"))
     split.add_argument("--wide-suite", choices=("wide_primitive", "wide_heldout", "service_primitive", "service_heldout",
-                                               "routing_primitive", "routing_heldout", "routing_reserve",
                                                "short_primitive", "short_heldout"))
     p.add_argument("--routing-helper", type=Path, required=True)
     p.add_argument("--precision", choices=COUNTS, required=True)

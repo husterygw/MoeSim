@@ -1,0 +1,39 @@
+{
+  "splits": [
+    "fixed_heldout",
+    "mechanism_holdout",
+    "intervention",
+    "confirmation",
+    "fixed_reserve",
+    "worker_reserve"
+  ],
+  "files": {
+    "datasets/raw/b200/fixed_grouped/fixed_heldout.jsonl": "d3f8c8b254c362c7d97a62687e6a5f700247d74a86192b0c8d75efc464f7d2a9",
+    "datasets/profiles/b200/bf16_primitives.json": "fa2e96ec1279090f8e01b6d42f02c657d4b10635738bc8b05d39a5b51144ced8",
+    "datasets/raw/b200/production/calibration/compact/compact_primitive_bf16.jsonl": "120422ce101d2b99e10a34e4d3c773c287e1c0e53d3bf1651cd376efd74e61a9",
+    "datasets/raw/b200/production/validation/blind/compact_reserve_bf16.jsonl": "2e8aeb5a4919b7bd2af5cc16a9e98ca4744e15a4e07cfdf8cc64fca180ee8939",
+    "moe_sim/profiles/b200/resource_bf16.json": "23b1a92600833a6f441a9b0630d6142be0787f85a81913de136aa666ad5b5690",
+    "datasets/raw/b200/resource/confirmation.jsonl": "5075fb11f115179bb69ea4331b649a0c08f5bce4d75f01f32e826ba8d9712414",
+    "datasets/raw/b200/resource/counters.jsonl": "92d05c1d42fd9f53c4baf6df227682d5a298d713439a60810ad98e09a2b6eaa3",
+    "datasets/raw/b200/resource/fixed_reserve.jsonl": "523553dca86d3be9ad6ef9775044e1aad3c0a283790af8205f08a89236d33936",
+    "datasets/raw/b200/resource/intervention.jsonl": "9ac82f60599175d7fd0e449f7cfcf309d9c51cecd87e23d5eaac06f2993b9a44",
+    "datasets/raw/b200/resource/joint_calibration.jsonl": "3c00a96ce06a03c1dcb791b02da1fc6312cc28e9588add15d81d35b47ac6e1b6",
+    "datasets/raw/b200/resource/mechanism_holdout.jsonl": "a44bb871ca87d2890fdcd72a5dfff8878b5d9d2f15c85d8b5c445785e7348ccc",
+    "datasets/raw/b200/resource/primitive_train.jsonl": "235391951a07c9162fddaeb7eb4c9a69859875ad3e6d1dd21d039e3e7e40be4c",
+    "datasets/raw/b200/resource/ready_control.jsonl": "3ea0d3fc5572569a5cd7a3dc572532b42604c96f836da5329512cdc28de3a0e8",
+    "datasets/raw/b200/resource/stream.jsonl": "23aab5369942b342050e31395df2c19b3456fcf53b56b0c680d3bafb540dfd82",
+    "datasets/raw/b200/resource/worker_counters.jsonl": "84949b21e962a3cd6dac7db2ffef4dff58505b8c6a8b293d1baa3ecce5975a62",
+    "datasets/raw/b200/resource/worker_reserve.jsonl": "d5a1fbf93174ea92957ef9066c27f04151dfe04cb5b90eb5962227f7e6482742",
+    "datasets/raw/b200/resource/worker_train.jsonl": "37b24452b0613d4cc4b29a03848e3bd1c4b8d837ff98e79eb4e80c6d6c6e0902"
+  },
+  "gates": {
+    "fixed_reserve": [
+      5,
+      10
+    ],
+    "worker_reserve": [
+      10,
+      20
+    ]
+  }
+}
